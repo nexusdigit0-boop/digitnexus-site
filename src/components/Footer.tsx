@@ -10,13 +10,18 @@ export function Footer() {
 
   return (
     <footer className="footer">
+      <div className="footer__glow" aria-hidden="true" />
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Image src="/images/logo.png" alt="Digit Nexus" width={219} height={60} className="footer__logo" />
+          {/* Version claire du logo, faite pour les fonds sombres */}
+          <Image src="/images/logo-clair.png" alt="Digit Nexus" width={438} height={121} className="footer__logo" />
           <p>
             Plus qu&apos;une présence, une performance au service de votre croissance. Stratégie, création,
             technologie et accompagnement pour entrepreneurs et entreprises.
           </p>
+          <a className="footer__cta" href={whatsappLink()} target="_blank" rel="noopener">
+            <WhatsAppIcon size={18} /> Discutons de votre projet
+          </a>
           {socials.length > 0 && (
             <ul className="footer__socials">
               {socials.map(([name, url]) => (
