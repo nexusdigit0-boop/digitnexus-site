@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/ui";
+import { allCredits } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Mentions légales et confidentialité",
@@ -42,7 +43,23 @@ export default function LegalPage() {
           </p>
 
           <h2>Cookies</h2>
-          <p>Ce site n&apos;utilise pas de cookies publicitaires.</p>
+          <p>
+            Ce site n&apos;utilise pas de cookies publicitaires. Voir la <a href="/confidentialite/">politique de confidentialité</a>.
+          </p>
+
+          <h2>Crédits photos</h2>
+          <p>
+            Certaines photos proviennent d&apos;Unsplash et sont utilisées selon la{" "}
+            <a href="https://unsplash.com/fr/licence" target="_blank" rel="noopener">licence Unsplash</a> (usage commercial
+            autorisé). Merci à leurs photographes :
+          </p>
+          <ul>
+            {allCredits().map((c) => (
+              <li key={c.src}>
+                <a href={c.credit!} target="_blank" rel="noopener">{c.alt}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

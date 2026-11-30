@@ -2,33 +2,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
-import { whatsappLink } from "@/lib/site";
+import { images } from "@/lib/images";
+import { clients, homeFaq, mission, stats, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkCard } from "@/components/WorkCard";
+import { Faq } from "@/components/Faq";
+import { TechStack } from "@/components/TechStack";
+import { ContactSection } from "@/components/ContactSection";
 import { CtaBand, SectionHeading } from "@/components/ui";
 
 const marqueeItems = [
-  "Stratégie digitale",
-  "Réseaux sociaux",
-  "Meta Ads",
-  "Google Ads",
-  "Sites vitrines",
-  "E-commerce",
-  "Landing pages",
-  "Branding",
-  "Création de contenu",
-  "Monétisation",
-  "Formations",
-  "Intelligence artificielle",
-  "Networking",
-];
-
-const stats = [
-  { value: 7, suffix: "", label: "Domaines d'expertise" },
-  { value: 4, suffix: "", label: "Étapes de méthode claires" },
-  { value: 100, suffix: "%", label: "Solutions sur mesure" },
-  { value: 1, suffix: "", label: "Interlocuteur pour tout votre digital" },
+  "Stratégie digitale", "Réseaux sociaux", "Meta Ads", "Google Ads", "Sites vitrines", "E-commerce",
+  "Mobile Money", "Landing pages", "Branding", "Création de contenu", "Monétisation", "Formations",
+  "Intelligence artificielle", "Networking",
 ];
 
 const why = [
@@ -47,23 +34,23 @@ const steps = [
   { title: "Livraison & suivi", text: "Transfert des outils, formation de vos équipes et suivi des résultats." },
 ];
 
-const audience = [
-  { icon: "users", title: "PME & entreprises", text: "Structurer et développer votre présence digitale." },
-  { icon: "rocket", title: "Start-ups", text: "Lancer un produit, un MVP ou une marque." },
-  { icon: "megaphone", title: "Créateurs & influenceurs", text: "Monétiser votre audience durablement." },
-  { icon: "money", title: "Commerces", text: "Attirer des clients et vendre en ligne." },
-  { icon: "cap", title: "Écoles & formateurs", text: "Recruter, former et communiquer." },
-  { icon: "compass", title: "Porteurs de projets", text: "Passer de l'idée à une activité qui tourne." },
-] as const;
+const secteurs = [
+  { key: "pme", title: "PME & entreprises", text: "Structurer et développer votre présence digitale pour gagner des clients." },
+  { key: "commerce", title: "Commerces & marchés", text: "Attirer du monde, vendre sur WhatsApp et en ligne, encaisser par Mobile Money." },
+  { key: "startups", title: "Start-ups", text: "Lancer un produit, une marque ou un MVP et convaincre vos premiers clients." },
+  { key: "createurs", title: "Créateurs & influenceurs", text: "Transformer votre audience en revenus réguliers." },
+  { key: "ecoles", title: "Écoles & formateurs", text: "Recruter des apprenants, communiquer et former en ligne." },
+  { key: "porteurs", title: "Porteurs de projets", text: "Passer de l'idée à une activité qui tourne, accompagné pas à pas." },
+];
 
-const pillars = [
-  { icon: "cap", title: "Apprendre", text: "Formations en ligne, vidéos, quiz et certificats." },
-  { icon: "money", title: "Vendre", text: "Boutique, paiement Mobile Money et cartes." },
-  { icon: "rocket", title: "Entreprendre", text: "Dropshipping : fournisseurs, revendeurs, catalogue partagé." },
-  { icon: "users", title: "Se connecter", text: "Une communauté pour plus d'opportunités." },
+const trust = [
+  { icon: "check", title: "Des outils modernes et durables", text: "Des technologies populaires, maintenues sur le long terme : pas d'impasse technique." },
+  { icon: "shield", title: "Sécurisé et sauvegardé", text: "HTTPS, accès protégés, sauvegardes et suivi font partie de chaque projet." },
+  { icon: "code", title: "Le code vous appartient", text: "Fichiers sources et comptes vous sont remis une fois le projet payé." },
 ] as const;
 
 export default function HomePage() {
+  const hero = images.accueilHero;
   return (
     <>
       {/* ================= HERO ================= */}
@@ -76,12 +63,11 @@ export default function HomePage() {
               <b>Digit Nexus</b> Stratégie · Création · Technologie · IA
             </span>
             <h1 data-reveal data-delay="1">
-              Nous rendons votre projet <span className="text-grad">visible, attractif et rentable</span> grâce au
-              digital.
+              Nous rendons votre projet <span className="text-grad">visible, attractif et rentable</span> grâce au digital.
             </h1>
             <p className="hero__lead" data-reveal data-delay="2">
-              Stratégie digitale, réseaux sociaux, sites web, branding, monétisation et formations : un seul
-              partenaire pour faire grandir votre activité en ligne.
+              Stratégie digitale, réseaux sociaux, sites web, branding, monétisation et formations : un seul partenaire
+              pour faire grandir votre activité en ligne, au Cameroun et partout en Afrique.
             </p>
             <div className="hero__actions" data-reveal data-delay="3">
               <a className="btn btn--primary" href={whatsappLink()} target="_blank" rel="noopener">
@@ -106,10 +92,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Illustration animée (décorative) */}
-          <div className="hero-visual" aria-hidden="true" data-reveal data-delay="2">
-            <Image className="hero-visual__mark" src="/images/logo-mark.png" alt="" width={512} height={512} priority />
-            <div className="hcard hcard--chart">
+          {/* Photo + cartes animées */}
+          <div className="hero-visual" data-reveal data-delay="2">
+            <div className="hero-photo">
+              <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 960px) 100vw, 560px" />
+            </div>
+            <div className="hcard hcard--chart" aria-hidden="true">
               <strong>Visibilité en ligne</strong>
               Portée de vos campagnes
               <div className="bars">
@@ -118,7 +106,7 @@ export default function HomePage() {
                 <i style={{ height: "95%" }} />
               </div>
             </div>
-            <div className="hcard hcard--msg">
+            <div className="hcard hcard--msg" aria-hidden="true">
               <div className="wa">
                 <span><WhatsAppIcon size={18} /></span>
                 <div>
@@ -127,15 +115,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="hcard hcard--site">
-              <strong>votre-entreprise.com</strong>
-              Site rapide et bien référencé
-              <div className="browser">
-                <i />
-                <div><b /><b /><b /></div>
-              </div>
-            </div>
-            <div className="hcard hcard--score">
+            <div className="hcard hcard--score" aria-hidden="true">
               <div className="score-wrap">
                 <div className="score-ring" />
                 <span>A+</span>
@@ -148,13 +128,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Bandeau défilant */}
         <div className="marquee" aria-hidden="true">
           <div className="marquee__track">
             {[...marqueeItems, ...marqueeItems].map((item, i) => (
-              <span className="marquee__item" key={i}>
-                {item}
-              </span>
+              <span className="marquee__item" key={i}>{item}</span>
             ))}
           </div>
         </div>
@@ -180,9 +157,8 @@ export default function HomePage() {
       {/* ================= QUI SOMMES-NOUS ================= */}
       <section className="section">
         <div className="container about">
-          <div className="about__visual" data-reveal>
-            <div className="hero__glow" aria-hidden="true" />
-            <Image src="/images/realisations/logo-rond.webp" alt="Logo Digit Nexus" width={600} height={550} />
+          <div className="photo-frame" data-reveal>
+            <Image src={images.accueilApropos.src} alt={images.accueilApropos.alt} width={1600} height={1067} sizes="(max-width: 960px) 100vw, 560px" />
             <div className="about__badge">
               <Icon name="spark" size={22} />
               <span>
@@ -198,17 +174,18 @@ export default function HomePage() {
               Digit Nexus est un collectif d&apos;étudiants ingénieurs et de passionnés du digital. Nous accompagnons
               entreprises, professionnels et créateurs de contenu pour transformer leurs idées en succès commerciaux.
             </p>
-            <p data-reveal>
-              Nous allions rigueur académique, créativité et maîtrise des derniers outils technologiques pour
-              apporter une vision fraîche, dynamique et axée sur les résultats.
-            </p>
-            <ul className="checklist" data-reveal>
-              <li><Icon name="check" size={20} /> Stratégie, design, développement et marketing réunis</li>
-              <li><Icon name="check" size={20} /> Méthode claire en 4 étapes, avec validation à chaque étape</li>
-              <li><Icon name="check" size={20} /> Formation et suivi après la livraison</li>
-            </ul>
+            <div className="mv-grid" data-reveal>
+              <div className="mv-card">
+                <span className="mv-card__label"><Icon name="target" size={18} /> Mission</span>
+                <p>{mission.mission}</p>
+              </div>
+              <div className="mv-card">
+                <span className="mv-card__label"><Icon name="compass" size={18} /> Vision</span>
+                <p>{mission.vision}</p>
+              </div>
+            </div>
             <Link className="btn btn--outline" href="/a-propos/" data-reveal>
-              En savoir plus sur nous <Icon name="arrow" size={18} />
+              Notre histoire <Icon name="arrow" size={18} />
             </Link>
           </div>
         </div>
@@ -220,11 +197,11 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Nos services"
             title="Tout ce dont votre business a besoin pour grandir en ligne"
-            text="Stratégie, création, technologie et accompagnement, réunis chez un seul partenaire digital."
+            text="Stratégie, création, technologie et accompagnement, réunis chez un seul partenaire digital. Choisissez un service pour voir comment nous travaillons."
           />
           <div className="services-grid">
             {services.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} delay={(i % 3) + 1} />
+              <ServiceCard key={s.slug} service={s} delay={(i % 3) + 1} withImage />
             ))}
             <div className="service-card service-card--cta" data-reveal data-delay="2">
               <h3>Un besoin particulier ?</h3>
@@ -237,25 +214,56 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= SECTEURS ================= */}
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            center
+            eyebrow="Pour qui"
+            title="Nous accompagnons celles et ceux qui font avancer l'Afrique"
+            text="Des commerçants aux start-ups, des créateurs aux écoles : chaque secteur a ses codes, nous les connaissons."
+          />
+          <div className="sector-grid">
+            {secteurs.map((s, i) => {
+              const img = images.secteurs[s.key];
+              return (
+                <article className="sector-card" key={s.key} data-reveal data-delay={(i % 3) + 1}>
+                  <Image src={img.src} alt={img.alt} width={800} height={600} sizes="(max-width: 640px) 100vw, 33vw" />
+                  <div className="sector-card__body">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* ================= PLATEFORME ================= */}
-      <section className="section section--dark" style={{ position: "relative", overflow: "hidden" }}>
-        <div className="hero__glow" aria-hidden="true" style={{ left: -200, right: "auto", top: "auto", bottom: -300 }} />
+      <section className="section section--dark section--photo">
+        <Image className="section__bg" src={images.accueilPlateforme.src} alt="" fill sizes="100vw" />
         <div className="container platform" style={{ position: "relative" }}>
           <div>
             <span className="eyebrow eyebrow--light" data-reveal>Bientôt disponible</span>
             <h2 data-reveal style={{ fontSize: "clamp(28px, 4vw, 44px)", margin: "14px 0 18px" }}>
               La plateforme DigitNexus : <span className="text-grad">apprendre, vendre, entreprendre.</span>
             </h2>
-            <p data-reveal style={{ color: "#b6c7da", fontSize: 17 }}>
+            <p data-reveal style={{ color: "#c7d6e6", fontSize: 17 }}>
               Nous construisons une plateforme qui réunit formation en ligne, e-business et dropshipping pour aider
               chacun à développer ses compétences et ses revenus. Plus qu&apos;une idée : une communauté.
             </p>
             <span className="badge-soon" data-reveal>En développement — V1</span>
           </div>
           <div className="platform__pillars">
-            {pillars.map((p, i) => (
+            {[
+              { icon: "cap", title: "Apprendre", text: "Formations en ligne, vidéos, quiz et certificats." },
+              { icon: "money", title: "Vendre", text: "Boutique, paiement Mobile Money et cartes." },
+              { icon: "rocket", title: "Entreprendre", text: "Dropshipping : fournisseurs, revendeurs, catalogue partagé." },
+              { icon: "users", title: "Se connecter", text: "Une communauté pour plus d'opportunités." },
+            ].map((p, i) => (
               <div className="pillar" key={p.title} data-reveal data-delay={i + 1}>
-                <Icon name={p.icon} size={28} />
+                <Icon name={p.icon as "cap"} size={28} />
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
@@ -304,12 +312,7 @@ export default function HomePage() {
       {/* ================= RÉALISATIONS ================= */}
       <section className="section">
         <div className="container">
-          <SectionHeading
-            center
-            eyebrow="Réalisations"
-            title="Nos dernières créations"
-            text="Identité visuelle, campagnes pour les réseaux sociaux et projets digitaux."
-          />
+          <SectionHeading center eyebrow="Réalisations" title="Nos dernières créations" text="Identité visuelle, campagnes pour les réseaux sociaux et projets digitaux." />
           <div className="work-grid">
             {projects.slice(0, 6).map((p, i) => (
               <WorkCard key={p.title} project={p} delay={(i % 3) + 1} />
@@ -323,17 +326,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= POUR QUI ================= */}
+      {/* ================= CLIENTS (s'affiche quand la liste n'est pas vide) ================= */}
+      {clients.length > 0 && (
+        <section className="section section--soft">
+          <div className="container">
+            <SectionHeading center eyebrow="Clients" title="Ils nous font confiance" />
+            <div className="logos-marquee">
+              <div className="marquee__track">
+                {[...clients, ...clients].map((c, i) => (
+                  <img key={i} src={c.logo} alt={c.name} className="client-logo" loading="lazy" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ================= TECHNOLOGIES ================= */}
       <section className="section section--soft">
         <div className="container">
-          <SectionHeading center eyebrow="Pour qui" title="Nous accompagnons tous ceux qui veulent avancer" />
-          <div className="audience">
-            {audience.map((a, i) => (
-              <div className="audience__item" key={a.title} data-reveal data-delay={(i % 3) + 1}>
-                <Icon name={a.icon} size={26} />
+          <SectionHeading
+            center
+            eyebrow="Nos outils"
+            title="Les technologies derrière notre travail"
+            text="Des outils modernes et éprouvés, choisis pour leur fiabilité, leur vitesse et leur durée de vie."
+          />
+          <TechStack />
+          <div className="trust-grid">
+            {trust.map((t, i) => (
+              <div className="trust-item" key={t.title} data-reveal data-delay={i + 1}>
+                <Icon name={t.icon} size={22} />
                 <div>
-                  <h3>{a.title}</h3>
-                  <p>{a.text}</p>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
                 </div>
               </div>
             ))}
@@ -341,7 +366,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= FAQ ================= */}
+      <section className="section">
+        <div className="container faq-wrap">
+          <SectionHeading eyebrow="Questions fréquentes" title="Vous vous posez sûrement ces questions" />
+          <Faq items={homeFaq} />
+        </div>
+      </section>
+
       <CtaBand />
+      <ContactSection />
     </>
   );
 }

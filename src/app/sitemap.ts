@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
+import { posts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -13,10 +14,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/realisations/", priority: 0.8 },
     { path: "/a-propos/", priority: 0.7 },
     { path: "/contact/", priority: 0.8 },
+    { path: "/blog/", priority: 0.7 },
+    { path: "/carrieres/", priority: 0.4 },
     { path: "/mentions-legales/", priority: 0.2 },
+    { path: "/confidentialite/", priority: 0.2 },
   ];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p.path}`, lastModified: now, priority: p.priority })),
     ...services.map((s) => ({ url: `${site.url}/services/${s.slug}/`, lastModified: now, priority: 0.85 })),
+    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: new Date(p.date), priority: 0.6 })),
   ];
 }

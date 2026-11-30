@@ -1,28 +1,53 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Service } from "@/lib/services";
+import { images } from "@/lib/images";
 import { Icon } from "./Icon";
 
-export function ServiceCard({ service, delay = 0, compact = false }: { service: Service; delay?: number; compact?: boolean }) {
+export function ServiceCard({
+  service,
+  delay = 0,
+  compact = false,
+  withImage = false,
+}: {
+  service: Service;
+  delay?: number;
+  compact?: boolean;
+  withImage?: boolean;
+}) {
+  const img = images.services[service.slug];
   return (
-    <Link href={`/services/${service.slug}/`} className="service-card" data-reveal data-delay={delay}>
-      <div className="service-card__top">
-        <span className="service-card__icon">
-          <Icon name={service.icon} size={26} />
-        </span>
-        <span className="service-card__num">{service.number}</span>
-      </div>
-      <h3>{service.title}</h3>
-      <p>{service.short}</p>
-      {!compact && (
-        <ul>
-          {service.points.slice(0, 4).map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
+    <Link href={`/services/${service.slug}/`} className={`service-card ${withImage && img ? "service-card--media" : ""}`} data-reveal data-delay={delay}>
+      {withImage && img && (
+        <div className="service-card__media">
+          <Image src={img.src} alt={img.alt} width={800} height={500} sizes="(max-width: 640px) 100vw, 33vw" />
+          <span className="service-card__icon service-card__icon--float">
+            <Icon name={service.icon} size={24} />
+          </span>
+        </div>
       )}
-      <span className="service-card__link" style={compact ? { marginTop: 20 } : undefined}>
-        En savoir plus <Icon name="arrow" size={18} />
-      </span>
+      {!withImage && (
+        <div className="service-card__top">
+          <span className="service-card__icon">
+            <Icon name={service.icon} size={26} />
+          </span>
+          <span className="service-card__num">{service.number}</span>
+        </div>
+      )}
+      <div className="service-card__content">
+        <h3>{service.title}</h3>
+        <p>{service.short}</p>
+        {!compact && (
+          <ul>
+            {service.points.slice(0, 4).map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        )}
+        <span className="service-card__link" style={compact ? { marginTop: 20 } : undefined}>
+          En savoir plus <Icon name="arrow" size={18} />
+        </span>
+      </div>
     </Link>
   );
 }

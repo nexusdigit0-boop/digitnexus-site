@@ -3,14 +3,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, whatsappLink } from "@/lib/site";
+import { services } from "@/lib/services";
 import { Icon } from "./Icon";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const megaRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -19,12 +22,30 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Ferme le menu mobile à chaque changement de page.
-  useEffect(() => setOpen(false), [pathname]);
+  // Ferme les menus à chaque changement de page.
+  useEffect(() => {
+    setOpen(false);
+    setMegaOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+
+  // Ferme le menu Services au clic extérieur ou avec Échap.
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (megaRef.current && !megaRef.current.contains(e.target as Node)) setMegaOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMegaOpen(false);
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [megaOpen]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -37,13 +58,49 @@ export function Header() {
 
         <nav className={`nav ${open ? "is-open" : ""}`} aria-label="Navigation principale">
           <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) =>
+              item.href === "/services/" ? (
+                <li
+                  key={item.href}
+                  ref={megaRef}
+                  className={`nav__item ${megaOpen ? "is-open" : ""}`}
+                  onMouseEnter={() => window.matchMedia("(hover: hover)").matches && setMegaOpen(true)}
+                  onMouseLeave={() => window.matchMedia("(hover: hover)").matches && setMegaOpen(false)}
+                >
+                  <button
+                    className={`nav__drop-btn ${isActive(item.href) ? "is-active" : ""}`}
+                    aria-expanded={megaOpen}
+                    aria-controls="menu-services"
+                    onClick={() => setMegaOpen((v) => !v)}
+                  >
+                    Services
+                    <svg className="nav__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div className="mega" id="menu-services">
+                    {services.map((s) => (
+                      <Link key={s.slug} href={`/services/${s.slug}/`}>
+                        <span className="mega__icon"><Icon name={s.icon} size={20} /></span>
+                        <span>
+                          <strong>{s.title}</strong>
+                          <small>{s.short}</small>
+                        </span>
+                      </Link>
+                    ))}
+                    <Link href="/services/" className="mega__all">
+                      Voir tous les services <Icon name="arrow" size={16} />
+                    </Link>
+                  </div>
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
           <a className="btn btn--primary nav__cta" href={whatsappLink()} target="_blank" rel="noopener">
             Démarrer un projet <Icon name="arrow" size={18} />

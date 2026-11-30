@@ -16,8 +16,12 @@ npm start          # prévisualise le dossier out/
 
 | Je veux changer…                         | Fichier                         |
 |------------------------------------------|---------------------------------|
+| **Les photos du site**                   | `src/lib/images.ts`             |
 | Téléphone, e-mail, domaine, réseaux, ville | `src/lib/site.ts`             |
+| Chiffres clés, logos clients, FAQ, outils | `src/lib/site.ts`              |
 | Les services (et leurs pages)            | `src/lib/services.ts`           |
+| Problèmes / inclus / FAQ de chaque service | `src/lib/serviceDetails.ts`   |
+| Les articles du blog                     | `src/lib/blog.ts`               |
 | Les réalisations                         | `src/lib/projects.ts`           |
 | Couleurs, polices, espacements           | `src/app/globals.css` (`:root`) |
 | La page d'accueil                        | `src/app/page.tsx`              |
@@ -25,6 +29,23 @@ npm start          # prévisualise le dossier out/
 
 Ajouter un service dans `services.ts` crée automatiquement sa page `/services/<slug>/`,
 l'ajoute au menu du footer, au formulaire de contact et au sitemap.
+
+## Mettre vos propres photos
+
+1. Copiez la photo dans `public/images/mes-photos/` (nom sans espace ni accent, ~1600 px de large, < 400 Ko).
+2. Dans `src/lib/images.ts`, à l'emplacement voulu, remplacez :
+   ```ts
+   src: "/images/photos/equipe-afrique.webp",
+   ```
+   par :
+   ```ts
+   src: "/images/mes-photos/ma-photo.jpg",
+   ```
+   puis changez `alt` (description de la photo) et mettez `credit: null`.
+3. `git add .` → `git commit -m "Mes photos"` → `git push` : Vercel met le site à jour.
+
+Les photos actuelles viennent d'Unsplash (licence gratuite, usage commercial autorisé) ; leurs liens sont listés
+automatiquement dans les mentions légales.
 
 ## Hébergement : partout
 

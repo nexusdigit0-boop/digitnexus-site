@@ -38,6 +38,9 @@ export function Footer() {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/carrieres/">Carrières</Link>
+            </li>
           </ul>
         </div>
 
@@ -80,7 +83,10 @@ export function Footer() {
         <p>
           © {year} {site.legalName}. Tous droits réservés.
         </p>
-        <Link href="/mentions-legales/">Mentions légales</Link>
+        <span style={{ display: "flex", gap: 20 }}>
+          <Link href="/mentions-legales/">Mentions légales</Link>
+          <Link href="/confidentialite/">Confidentialité</Link>
+        </span>
       </div>
     </footer>
   );

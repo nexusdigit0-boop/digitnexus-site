@@ -1,0 +1,20 @@
+DOSSIER POUR VOS PROPRES PHOTOS
+================================
+
+1. Copiez ici vos photos (.jpg, .png ou .webp).
+   - Noms simples, sans espace ni accent : equipe-digitnexus.jpg, bureau-douala.jpg
+   - Idéal : 1600 px de large, moins de 400 Ko (compressez sur https://squoosh.app si besoin)
+
+2. Ouvrez le fichier  src/lib/images.ts  et changez la ligne "src" de l'emplacement voulu :
+       src: "/images/mes-photos/equipe-digitnexus.jpg",
+
+3. Pour une RÉALISATION (portfolio), ouvrez  src/lib/projects.ts  et mettez :
+       image: "/images/mes-photos/mon-projet.jpg",
+
+4. Pour le LOGO D'UN CLIENT, ouvrez  src/lib/site.ts  (liste "clients").
+
+5. Enregistrez, puis dans le terminal :
+       git add .
+       git commit -m "Ajout de mes photos"
+       git push
+   Vercel met le site à jour tout seul en 1 à 2 minutes.

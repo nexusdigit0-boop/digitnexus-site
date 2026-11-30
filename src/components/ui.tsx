@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
+import { images, type SiteImage } from "@/lib/images";
 import { whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "./Icon";
 
@@ -25,9 +27,21 @@ export function SectionHeading({
   );
 }
 
-export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: ReactNode; text: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  photo,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  text: string;
+  /** Photo de fond optionnelle (voir src/lib/images.ts). */
+  photo?: SiteImage;
+}) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${photo ? "page-hero--photo" : ""}`}>
+      {photo && <Image className="section__bg" src={photo.src} alt="" fill priority sizes="100vw" />}
       <div className="hero__glow" aria-hidden="true" />
       <div className="container page-hero__inner">
         <span className="pill" data-reveal>
@@ -45,6 +59,7 @@ export function CtaBand() {
     <section className="section">
       <div className="container">
         <div className="cta-band" data-reveal>
+          <Image className="cta-band__bg" src={images.bandeauAction.src} alt="" fill sizes="(max-width: 1200px) 100vw, 1160px" />
           <div className="cta-band__glow" aria-hidden="true" />
           <span className="eyebrow eyebrow--light">Passons à l&apos;action</span>
           <h2>Prêt à propulser votre business dans l&apos;ère digitale ?</h2>
