@@ -6,10 +6,28 @@ export const site = {
   name: "Digit Nexus",
   legalName: "Digit Nexus",
   tagline: "Entrepreneuriat digital | Connection",
-  // TODO : remplacer par le domaine définitif une fois acheté / confirmé.
-  url: "https://digitnexus.com",
+  /**
+   * ADRESSE OFFICIELLE DU SITE (utilisée par Google : canonical, sitemap, partages).
+   * ATTENTION : digitnexus.com appartient à quelqu'un d'autre. Tant que vous n'avez pas
+   * acheté VOTRE domaine, on utilise l'adresse Vercel. Le jour où vous avez le domaine :
+   * dans Vercel → Settings → Environment Variables, ajoutez
+   *   NEXT_PUBLIC_SITE_URL = https://votre-domaine.com
+   * puis redéployez (ou changez la valeur ci-dessous).
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://digitnexus-site.vercel.app").replace(/\/$/, ""),
   description:
-    "Digit Nexus est une agence digitale au Cameroun : stratégie digitale, gestion des réseaux sociaux, création de sites web, branding, formations et accompagnement business pour entreprises, créateurs et entrepreneurs.",
+    "Digit Nexus est une agence digitale et une entreprise du numérique au Cameroun : création de sites web, stratégie digitale, réseaux sociaux, publicité en ligne, branding, formations et accompagnement d'entrepreneurs en Afrique.",
+  /** Autres noms sous lesquels on peut vous chercher (aide Google et les IA à vous reconnaître). */
+  alternateNames: ["DigitNexus", "Digit Nexus Cameroun", "Digit Nexus agence digitale"],
+  /** Domaines d'expertise déclarés aux moteurs de recherche et aux IA. */
+  knowsAbout: [
+    "Marketing digital", "Stratégie digitale", "Création de sites web", "Développement web", "E-commerce",
+    "Référencement naturel (SEO)", "Gestion des réseaux sociaux", "Community management", "Publicité Facebook et Instagram",
+    "Google Ads", "Branding", "Identité visuelle", "Création de logo", "Transformation digitale", "Intelligence artificielle",
+    "Formation en marketing digital", "Monétisation de contenu", "Entrepreneuriat", "Mobile Money",
+  ],
+  /** Villes et zones servies (SEO local). */
+  areaServed: ["Cameroun", "Douala", "Yaoundé", "Afrique centrale", "Afrique francophone"],
   email: "nexusdigit0@gmail.com",
   phoneDisplay: "+237 6 54 29 48 97",
   phone: "+237654294897",

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "/", priority: 1 },
     { path: "/services/", priority: 0.9 },
+    { path: "/agence-digitale-cameroun/", priority: 0.9 },
     { path: "/realisations/", priority: 0.8 },
     { path: "/a-propos/", priority: 0.7 },
     { path: "/contact/", priority: 0.8 },

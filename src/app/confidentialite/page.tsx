@@ -41,8 +41,10 @@ export default function PrivacyPage() {
 
           <h2>Cookies et mesure d&apos;audience</h2>
           <p>
-            Ce site n&apos;utilise pas de cookies publicitaires. Si un outil de mesure d&apos;audience est ajouté, cette page
-            sera mise à jour pour le préciser.
+            Ce site n&apos;utilise pas de cookies publicitaires. Pour mesurer sa fréquentation et sa vitesse, nous utilisons
+            Vercel Web Analytics et Vercel Speed Insights : ces outils ne déposent aucun cookie et ne collectent que des
+            statistiques anonymes et agrégées (pages vues, pays, type d&apos;appareil, temps de chargement), sans identifier
+            les visiteurs.
           </p>
 
           <h2>Liens externes</h2>

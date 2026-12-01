@@ -8,7 +8,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  images: { unoptimized: true },
+  images: {
+    // Chargeur maison : sert la version 480 / 960 / 1600 px adaptée à l'écran (voir src/lib/imageLoader.ts)
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    deviceSizes: [480, 960, 1600],
+    imageSizes: [240],
+  },
   poweredByHeader: false,
 };
 

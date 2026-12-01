@@ -60,14 +60,15 @@ export default function HomePage() {
         <div className="container hero__inner">
           <div>
             <span className="pill" data-reveal>
-              <b>Digit Nexus</b> Stratégie · Création · Technologie · IA
+              <b>Digit Nexus</b> Agence digitale au Cameroun
             </span>
             <h1 data-reveal data-delay="1">
               Nous rendons votre projet <span className="text-grad">visible, attractif et rentable</span> grâce au digital.
             </h1>
             <p className="hero__lead" data-reveal data-delay="2">
-              Stratégie digitale, réseaux sociaux, sites web, branding, monétisation et formations : un seul partenaire
-              pour faire grandir votre activité en ligne, au Cameroun et partout en Afrique.
+              Entreprise du numérique, nous créons vos sites web, gérons vos réseaux sociaux et votre publicité, concevons
+              votre image de marque et formons vos équipes : un seul partenaire pour faire grandir votre activité, au
+              Cameroun et partout en Afrique.
             </p>
             <div className="hero__actions" data-reveal data-delay="3">
               <a className="btn btn--primary" href={whatsappLink()} target="_blank" rel="noopener">

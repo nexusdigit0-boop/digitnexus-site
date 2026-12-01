@@ -6,6 +6,7 @@ import { services } from "@/lib/services";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Effects } from "@/components/Effects";
+import { Monitoring } from "@/components/Monitoring";
 import { JsonLd, WhatsAppFloat } from "@/components/ui";
 import { themeInitScript } from "@/lib/theme";
 
@@ -32,15 +33,28 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     "agence digitale Cameroun",
+    "entreprise du numérique Cameroun",
+    "entreprise informatique Cameroun",
+    "agence web Douala",
+    "agence web Yaoundé",
     "agence de communication digitale",
+    "agence de marketing digital",
     "création site web Cameroun",
+    "développeur web Cameroun",
+    "site e-commerce Mobile Money",
     "gestion réseaux sociaux",
-    "marketing digital",
-    "community manager",
+    "community manager Cameroun",
+    "publicité Facebook Instagram",
+    "référencement Google",
     "création de logo",
+    "identité visuelle",
+    "transformation digitale",
     "formation marketing digital",
+    "accompagnement entrepreneurs Afrique",
     "Digit Nexus",
   ],
+  category: "Agence digitale",
+  formatDetection: { telephone: true, email: true },
   applicationName: site.name,
   authors: [{ name: site.name }],
   alternates: { canonical: "/" },
@@ -59,9 +73,17 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/og.jpg"],
   },
-  robots: { index: true, follow: true },
-  // Après création de la propriété Google Search Console, collez ici le code de vérification :
-  // verification: { google: "XXXXXXXX" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // Codes de vérification : Google Search Console et Bing Webmaster Tools (Bing alimente aussi ChatGPT).
+  // Collez-les dans les variables d'environnement Vercel, ou directement ici.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {
@@ -75,6 +97,7 @@ const organizationLd = {
   "@type": ["Organization", "ProfessionalService"],
   "@id": `${site.url}/#organisation`,
   name: site.name,
+  alternateName: site.alternateNames,
   url: site.url,
   logo: `${site.url}/images/logo-mark.png`,
   image: `${site.url}/images/og.jpg`,
@@ -87,8 +110,17 @@ const organizationLd = {
     addressCountry: site.countryCode,
     ...(site.city ? { addressLocality: site.city } : {}),
   },
-  areaServed: { "@type": "Country", name: site.country },
-  knowsLanguage: ["fr"],
+  areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+  knowsAbout: site.knowsAbout,
+  knowsLanguage: ["fr"], // ajoutez "en" si vous servez aussi vos clients en anglais
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: site.phone,
+    email: site.email,
+    availableLanguage: ["French"],
+    areaServed: site.countryCode,
+  },
   sameAs: Object.values(site.socials).filter(Boolean),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -126,6 +158,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFloat />
         <Effects />
+        <Monitoring />
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
       </body>

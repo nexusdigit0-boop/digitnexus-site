@@ -57,9 +57,26 @@ automatiquement dans les mentions légales.
 
 Changer d'hébergeur = déplacer un dossier. Aucun verrouillage.
 
+## Référencement (Google, Bing, assistants IA) et monitoring
+
+Déjà en place : page pilier `/agence-digitale-cameroun/`, données Schema.org (Organization, Service, FAQPage,
+BlogPosting, Breadcrumb), `llms.txt` (résumé pour ChatGPT, Claude, Perplexity, Gemini), `robots.txt` ouvert aux
+robots IA, images adaptées à l'écran (480/960/1600 px), en-têtes de cache et de sécurité (`vercel.json`),
+statistiques et mesure de vitesse Vercel (à activer dans le tableau de bord), script IndexNow (`npm run indexnow`).
+
+Variables d'environnement Vercel (Settings → Environment Variables) :
+
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Votre domaine définitif, ex. `https://digitnexus.cm` (sinon l'adresse vercel.app est utilisée) |
+| `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Code de vérification Google Search Console |
+| `NEXT_PUBLIC_BING_VERIFICATION` | Code de vérification Bing Webmaster Tools |
+
+⚠️ `digitnexus.com` appartient à quelqu'un d'autre : choisissez et achetez un autre domaine.
+
 ## Référencement Google : checklist de mise en ligne
 
-1. Mettre le vrai domaine dans `src/lib/site.ts` (`url`), puis rebuild.
+1. Mettre le vrai domaine dans `NEXT_PUBLIC_SITE_URL` (Vercel), puis redéployer.
 2. Brancher le domaine sur l'hébergeur (HTTPS automatique).
 3. Créer la propriété dans **Google Search Console**, coller le code de vérification dans `src/app/layout.tsx` (`verification`).
 4. Envoyer `https://<domaine>/sitemap.xml` dans Search Console.
