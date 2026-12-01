@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/ui";
+import { images } from "@/lib/images";
 import { Portfolio } from "./Portfolio";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function RealisationsPage() {
         eyebrow="Réalisations"
         title={<>Des créations qui <span className="text-grad">marquent les esprits</span></>}
         text="Une sélection de nos projets : identité visuelle, campagnes, animation de communauté et plateformes digitales."
+        photo={images.realisationsHero}
       />
       <section className="section">
         <div className="container">

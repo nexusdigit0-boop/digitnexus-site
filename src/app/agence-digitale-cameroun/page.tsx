@@ -82,7 +82,7 @@ export default function AgencePage() {
         eyebrow="Agence digitale · Cameroun"
         title={<>Agence digitale et <span className="text-grad">entreprise du numérique</span> au Cameroun</>}
         text="Création de sites web, réseaux sociaux, publicité en ligne, branding, formations : Digit Nexus aide les entreprises et les entrepreneurs camerounais à se développer grâce au numérique."
-        photo={images.bandeauAction}
+        photo={images.agenceHero}
       />
 
       <section className="section">

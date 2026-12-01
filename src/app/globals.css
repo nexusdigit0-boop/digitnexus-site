@@ -827,3 +827,16 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 960px) {
   .header .nav .nav__item { width: 100%; display: flex; flex-direction: column; align-items: center; }
 }
+
+/* Photos de fond des en-têtes : plus visibles (voile sombre à gauche pour le texte, léger à droite) */
+.page-hero--photo::before {
+  background:
+    linear-gradient(100deg, rgba(6, 20, 40, 0.94) 0%, rgba(6, 20, 40, 0.78) 40%, rgba(6, 20, 40, 0.35) 75%, rgba(6, 20, 40, 0.15) 100%),
+    linear-gradient(0deg, rgba(6, 20, 40, 0.55) 0%, transparent 35%);
+}
+.page-hero--photo .hero__glow { opacity: 0.25; }
+.page-hero--photo .section__bg { object-position: center 20%; }
+@media (max-width: 760px) {
+  /* Sur téléphone le texte occupe toute la largeur : voile plus uniforme */
+  .page-hero--photo::before { background: linear-gradient(180deg, rgba(6, 20, 40, 0.7) 0%, rgba(6, 20, 40, 0.85) 100%); }
+}

@@ -77,7 +77,8 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero">
+      <section className={`page-hero ${img ? "page-hero--photo" : ""}`}>
+        {img && <Image className="section__bg" src={img.src} alt="" fill priority sizes="100vw" />}
         <div className="hero__glow" aria-hidden="true" />
         <div className="container page-hero__inner">
           <nav className="breadcrumb" aria-label="Fil d'Ariane" data-reveal>

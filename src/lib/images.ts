@@ -78,6 +78,26 @@ export const images = {
     credit: unsplash("lFQa4NIEisI"),
   },
 
+  // ------------------------------------------ PHOTOS DE FOND DES EN-TÊTES DE PAGES
+  /** En-tête de la page Réalisations. */
+  realisationsHero: {
+    src: "/images/photos/creatrice-kente.webp",
+    alt: "Créatrice africaine en tenue kente, symbole de créativité",
+    credit: unsplash("po1_Qo5IiDE"),
+  },
+  /** En-tête de la page Blog. */
+  blogHero: {
+    src: "/images/photos/femme-ordinateur.webp",
+    alt: "Entrepreneure africaine qui lit et travaille sur son ordinateur",
+    credit: unsplash("D8Xxi_I77w4"),
+  },
+  /** En-tête de la page « Agence digitale au Cameroun ». */
+  agenceHero: {
+    src: "/images/photos/douala-rue.webp",
+    alt: "Rue commerçante animée de Douala, au Cameroun",
+    credit: unsplash("lFQa4NIEisI"),
+  },
+
   // -------------------------------------------- UNE PHOTO PAR SERVICE
   // (la clé doit être exactement le « slug » du service dans services.ts)
   services: {
