@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Effects } from "@/components/Effects";
 import { JsonLd, WhatsAppFloat } from "@/components/ui";
+import { themeInitScript } from "@/lib/theme";
 
 // Police Poppins hébergée dans le projet (src/fonts) : aucun appel à Google, ni au build ni chez le visiteur.
 const poppins = localFont({
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f3a",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -111,7 +112,11 @@ const websiteLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={poppins.variable}>
+    <html lang="fr" className={poppins.variable} data-theme="light" suppressHydrationWarning>
+      <head>
+        {/* Applique le thème (clair/sombre) avant l'affichage : pas de flash blanc. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <a href="#contenu" className="skip-link">
           Aller au contenu

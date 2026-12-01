@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { nav, whatsappLink } from "@/lib/site";
 import { services } from "@/lib/services";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -53,7 +54,8 @@ export function Header() {
     <header className={`header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container header__inner">
         <Link href="/" className="header__logo" aria-label="Digit Nexus — accueil">
-          <Image src="/images/logo.png" alt="Digit Nexus" width={438} height={121} priority />
+          <Image className="logo-for-light" src="/images/logo.png" alt="Digit Nexus" width={438} height={121} priority />
+          <Image className="logo-for-dark" src="/images/logo-clair.png" alt="Digit Nexus" width={438} height={121} priority />
         </Link>
 
         <nav className={`nav ${open ? "is-open" : ""}`} aria-label="Navigation principale">
@@ -107,14 +109,17 @@ export function Header() {
           </a>
         </nav>
 
-        <button
-          className="header__burger"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name={open ? "close" : "menu"} size={24} />
-        </button>
+        <div className="header__actions">
+          <ThemeToggle />
+          <button
+            className="header__burger"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon name={open ? "close" : "menu"} size={24} />
+          </button>
+        </div>
       </div>
     </header>
   );
