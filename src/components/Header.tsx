@@ -104,13 +104,16 @@ export function Header() {
               ),
             )}
           </ul>
+          {/* Ordinateur : bouton thème juste après « Contact », avant « Démarrer un projet » */}
+          <ThemeToggle className="theme-toggle--nav" />
           <a className="btn btn--primary nav__cta" href={whatsappLink()} target="_blank" rel="noopener">
             Démarrer un projet <Icon name="arrow" size={18} />
           </a>
         </nav>
 
         <div className="header__actions">
-          <ThemeToggle />
+          {/* Mobile : bouton thème à côté du bouton menu */}
+          <ThemeToggle className="theme-toggle--bar" />
           <button
             className="header__burger"
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
