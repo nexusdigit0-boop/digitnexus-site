@@ -857,3 +857,23 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 760px) {
   .hero--photo::before { background: linear-gradient(180deg, rgba(4, 14, 30, 0.75) 0%, rgba(4, 14, 30, 0.88) 100%); }
 }
+
+/* ==========================================================================
+   FRISE « NOTRE PARCOURS » : ligne bien droite, points centrés sur la ligne
+   (supprime la numérotation et le retrait automatiques des listes)
+   ========================================================================== */
+.timeline { list-style: none; margin: 26px 0 0; padding: 0; border-left: 0; position: relative; display: block; }
+.timeline::before {
+  content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--teal), var(--blue));
+  opacity: 0.35;
+}
+.timeline li { position: relative; padding: 0 0 30px 46px; margin: 0; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::marker { content: none; }
+.timeline li::before {
+  content: ""; position: absolute; left: 4px; top: 5px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--grad); box-shadow: 0 0 0 6px var(--tint-teal);
+}
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li::marker { content: none; }
