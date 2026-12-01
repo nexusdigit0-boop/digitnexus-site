@@ -36,7 +36,13 @@ const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
 
 export const images = {
   // ---------------------------------------------------------------- ACCUEIL
-  /** Grande photo du haut de la page d'accueil. */
+  /** Photo de FOND de tout le haut de la page d'accueil (derrière le titre). Idéalement une photo large et plutôt sombre. */
+  accueilFond: {
+    src: "/images/photos/ville-nuit.webp",
+    alt: "Ville africaine moderne illuminée la nuit",
+    credit: unsplash("eeijZpKf2Kg"),
+  },
+  /** Photo encadrée à droite du titre, sur la page d'accueil. */
   accueilHero: {
     src: "/images/photos/entrepreneure-laptop.webp",
     alt: "Entrepreneure souriante travaillant sur son ordinateur portable dans un bureau lumineux",

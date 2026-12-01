@@ -54,7 +54,8 @@ export default function HomePage() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="hero">
+      <section className="hero hero--photo">
+        <Image className="hero__bg" src={images.accueilFond.src} alt="" fill priority sizes="100vw" />
         <div className="hero__grid-bg" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">
