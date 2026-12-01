@@ -784,3 +784,46 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
 }
+
+/* ==========================================================================
+   MENU DÉROULANT « SERVICES » — styles isolés de ceux du menu principal
+   (le texte revient à la ligne, l'icône reste à gauche, rien ne déborde)
+   ========================================================================== */
+.header .nav .mega {
+  width: min(720px, calc(100vw - 40px)); padding: 14px; gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); box-sizing: border-box;
+}
+.header .nav .mega a {
+  display: flex !important; align-items: flex-start; gap: 14px;
+  padding: 12px 14px !important; border-radius: 12px;
+  white-space: normal !important; font-size: 14px !important; font-weight: 400;
+  color: var(--text) !important; background: transparent !important; min-width: 0;
+}
+.header .nav .mega a:hover { background: var(--bg-soft) !important; }
+.header .nav .mega a > span:last-child { min-width: 0; }
+.header .nav .mega strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.header .nav .mega small { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.header .nav .mega .mega__icon { width: 40px; height: 40px; flex: none; margin-top: 2px; }
+.header .nav .mega .mega__all {
+  grid-column: 1 / -1; justify-content: center; align-items: center; margin-top: 4px;
+  border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; padding-top: 14px !important;
+  color: var(--teal-600) !important; font-weight: 600;
+}
+/* Menu Services sur mobile : liste simple centrée dans le panneau */
+@media (max-width: 960px) {
+  .header .nav .mega { width: 100%; padding: 6px 0 0; grid-template-columns: 1fr; }
+  .header .nav .mega a { justify-content: center; text-align: center; padding: 8px !important; color: #cfe0f2 !important; font-size: 17px !important; }
+  .header .nav .mega strong { font-size: 17px; font-weight: 500; color: #cfe0f2; margin: 0; }
+  .header .nav .mega small, .header .nav .mega .mega__icon { display: none; }
+  .header .nav .mega .mega__all { border-top: 0; color: var(--teal) !important; }
+}
+/* Le menu Services se centre sur l'en-tête (et non sur le bouton) : il ne sort jamais de l'écran */
+@media (min-width: 961px) {
+  .header__inner { position: relative; }
+  .header .nav .nav__item { position: static; }
+  .header .nav .mega { top: calc(100% - 6px); left: 50%; translate: -50% 0; }
+  .header .nav .mega::before { top: -24px; height: 24px; }
+}
+@media (max-width: 960px) {
+  .header .nav .nav__item { width: 100%; display: flex; flex-direction: column; align-items: center; }
+}
