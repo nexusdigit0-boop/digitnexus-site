@@ -10,6 +10,7 @@ import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Faq } from "@/components/Faq";
 import { SocialHub } from "@/components/SocialHub";
+import { FormationPrices } from "@/components/FormationPrices";
 import { ContactSection } from "@/components/ContactSection";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/ui";
 
@@ -109,6 +110,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {isSocial && <SocialHub />}
+      {service.slug === "formations-coaching" && <FormationPrices />}
 
       {/* Problèmes */}
       {detail && !isSocial && (

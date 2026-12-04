@@ -988,3 +988,5 @@ body:has(.lightbox[open]) { overflow: hidden; }
 #inscription { scroll-margin-top: var(--header-h); }
 @media (max-width: 1080px) { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .net-tabs { grid-template-columns: repeat(3, 1fr); } .offer-grid { grid-template-columns: 1fr; } }
+.offer-card__price { font-size: 24px; font-weight: 800; color: var(--teal-600); }
+.offer-card--full { grid-column: 1 / -1; border: 2px solid var(--teal); box-shadow: var(--shadow); }

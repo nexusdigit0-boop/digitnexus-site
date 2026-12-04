@@ -28,7 +28,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     offers: [
       { kind: "creation", title: "Chatbot WhatsApp", text: "Répond à vos clients 24h/24.", price: "" },
       { kind: "creation", title: "Système de vente WhatsApp", text: "Catalogue, commandes, relances.", price: "" },
-      { kind: "formation", title: "Vendre sur WhatsApp Business", text: "Statuts, catalogue, clients.", price: "" },
+      { kind: "formation", title: "Vendre sur WhatsApp Business", text: "Statuts, catalogue, clients.", duration: "6 h", price: "15 000 FCFA" },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     offers: [
       { kind: "creation", title: "Publicité Facebook", text: "Ciblage par ville et centres d'intérêt.", price: "" },
       { kind: "creation", title: "Page professionnelle", text: "Création, visuels et réglages.", price: "" },
-      { kind: "formation", title: "Meta Business Suite", text: "Publier, booster, analyser.", price: "" },
+      { kind: "formation", title: "Meta Business Suite", text: "Publier, booster, analyser.", duration: "10 h", price: "25 000 FCFA" },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     offers: [
       { kind: "creation", title: "Visuels et Reels", text: "Prêts à publier.", price: "" },
       { kind: "creation", title: "Gestion de compte", text: "On publie et on répond pour vous.", price: "" },
-      { kind: "formation", title: "Gagner des abonnés", text: "Contenu, hashtags, régularité.", price: "" },
+      { kind: "formation", title: "Gagner des abonnés", text: "Contenu, hashtags, régularité.", duration: "8 h", price: "20 000 FCFA" },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     promise: "Faire le buzz avec des vidéos courtes",
     offers: [
       { kind: "creation", title: "Vidéos avec l'IA", text: "Vidéos courtes qui accrochent.", price: "" },
-      { kind: "formation", title: "Créer des vidéos au téléphone", text: "Filmer, monter, publier.", price: "" },
+      { kind: "formation", title: "Créer des vidéos au téléphone", text: "Filmer, monter, publier.", duration: "10 h", price: "25 000 FCFA" },
     ],
   },
   {
@@ -70,7 +70,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     promise: "Montrer votre savoir-faire",
     offers: [
       { kind: "creation", title: "Chaîne et miniatures", text: "Habillage complet.", price: "" },
-      { kind: "formation", title: "Lancer sa chaîne", text: "Sujets, tournage, publication.", price: "" },
+      { kind: "formation", title: "Lancer sa chaîne", text: "Sujets, tournage, publication.", duration: "8 h", price: "20 000 FCFA" },
     ],
   },
   {
@@ -80,9 +80,18 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
     promise: "Des contacts professionnels",
     offers: [
       { kind: "creation", title: "Profil professionnel", text: "Profil et page entreprise.", price: "" },
-      { kind: "formation", title: "Trouver des contrats", text: "Réseauter et prospecter.", price: "" },
+      { kind: "formation", title: "Trouver des contrats", text: "Réseauter et prospecter.", duration: "6 h", price: "15 000 FCFA" },
     ],
   },
 ];
+
+/** Parcours complet, affiché sur la page « Formations & coaching ». */
+export const fullCourse: Offer = {
+  kind: "formation",
+  title: "Pack Marketing digital complet",
+  text: "Réseaux, publicité, vente en ligne et IA.",
+  duration: "1 mois · 40 h",
+  price: "75 000 FCFA",
+};
 
 export const priceLabel = (price: string) => price || "Tarif sur demande";
