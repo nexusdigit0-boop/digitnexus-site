@@ -909,6 +909,4 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .community-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 14px; }
 .community-card__btn { grid-column: 2; justify-self: start; width: auto; }
 @media (max-width: 640px) { .community-card__btn { grid-column: 1 / -1; width: 100%; justify-content: center; } }
-/* Bouton « Envoyer par e-mail » : bleu plein, aussi visible que WhatsApp */
-.btn--email { background: linear-gradient(120deg, #0a6fb8 0%, #1a3a8f 100%); box-shadow: 0 12px 24px -10px rgba(26, 58, 143, 0.7); }
-.btn--email:hover { box-shadow: 0 16px 30px -10px rgba(26, 58, 143, 0.85); }
+/* Bouton « Envoyer par e-mail » : exactement la même couleur que « Envoyer via WhatsApp » (btn--primary) */
