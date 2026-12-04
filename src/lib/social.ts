@@ -34,7 +34,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
   {
     id: "facebook",
     name: "Facebook",
-    color: "#1877f2",
+    color: "#0866ff",
     promise: "Trouver des clients avec Facebook",
     offers: [
       { kind: "creation", title: "Publicité Facebook", text: "Ciblage par ville et centres d'intérêt.", price: "" },
@@ -56,7 +56,7 @@ export const networks: { id: NetworkId; name: string; color: string; promise: st
   {
     id: "tiktok",
     name: "TikTok",
-    color: "#111827",
+    color: "#000000",
     promise: "Faire le buzz avec des vidéos courtes",
     offers: [
       { kind: "creation", title: "Vidéos avec l'IA", text: "Vidéos courtes qui accrochent.", price: "" },

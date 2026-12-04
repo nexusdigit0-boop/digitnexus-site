@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { images } from "@/lib/images";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { networks, priceLabel, type NetworkId } from "@/lib/social";
 import { communityLink, site } from "@/lib/site";
 import { sendMessage, submitVia } from "@/lib/send";
@@ -62,10 +62,11 @@ export function SocialHub() {
                 type="button"
                 role="tab"
                 aria-selected={active === n.id}
-                className={`net-tab ${active === n.id ? "is-active" : ""}`}
+                className={`net-tab net--${n.id} ${active === n.id ? "is-active" : ""}`}
+                style={{ "--net": n.color } as CSSProperties}
                 onClick={() => select(n.id)}
               >
-                <span className="net-tab__icon" style={{ background: n.color }}><NetworkIcon id={n.id} /></span>
+                <span className="net-tab__logo"><NetworkIcon id={n.id} size={30} /></span>
                 {n.name}
               </button>
             ))}

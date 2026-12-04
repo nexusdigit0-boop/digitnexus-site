@@ -44,7 +44,7 @@ function AccountCard({ a }: { a: Account }) {
         {a.logo ? <img className="account__logo" src={a.logo} alt="" /> : <span className="account__logo" style={{ background: net.color }}><NetworkIcon id={a.network} /></span>}
         <div>
           <h3>{a.name}</h3>
-          <span className="account__net" style={{ color: net.color === "#111827" ? "inherit" : net.color }}><NetworkIcon id={a.network} size={15} /> {net.name}</span>
+          <span className="account__net" style={{ color: net.id === "tiktok" ? "inherit" : net.color }}><NetworkIcon id={a.network} size={15} /> {net.name}</span>
         </div>
       </header>
       {a.about && <p className="account__about">{a.about}</p>}

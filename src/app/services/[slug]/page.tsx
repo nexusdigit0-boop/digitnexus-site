@@ -163,7 +163,7 @@ export default async function ServicePage({ params }: Props) {
             <h2 data-reveal>Ce que vous recevez</h2>
             <div className="feature-grid">
               {service.deliverables.map((d, i) => (
-                <div className="feature" key={d} data-reveal data-delay={(i % 2) + 1} style={{ background: "#fff" }}>
+                <div className="feature" key={d} data-reveal data-delay={(i % 2) + 1}>
                   <Icon name="check" size={20} /> {d}
                 </div>
               ))}

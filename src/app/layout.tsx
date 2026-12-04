@@ -10,11 +10,17 @@ import { Monitoring } from "@/components/Monitoring";
 import { JsonLd, WhatsAppFloat } from "@/components/ui";
 import { themeInitScript } from "@/lib/theme";
 
-// Police Poppins hébergée dans le projet (src/fonts) : aucun appel à Google, ni au build ni chez le visiteur.
+// Polices hébergées dans le projet (src/fonts) : aucun appel à Google, ni au build ni chez le visiteur.
+// Inter pour le texte, Poppins (la police du logo) pour les titres et les boutons.
+const inter = localFont({
+  src: "../fonts/inter.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-inter",
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
+});
 const poppins = localFont({
   src: [
-    { path: "../fonts/poppins-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/poppins-500.woff2", weight: "500", style: "normal" },
     { path: "../fonts/poppins-600.woff2", weight: "600", style: "normal" },
     { path: "../fonts/poppins-700.woff2", weight: "700", style: "normal" },
     { path: "../fonts/poppins-800.woff2", weight: "800", style: "normal" },
@@ -144,7 +150,7 @@ const websiteLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={poppins.variable} data-theme="light" suppressHydrationWarning>
+    <html lang="fr" className={`${inter.variable} ${poppins.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
         {/* Applique le thème (clair/sombre) avant l'affichage : pas de flash blanc. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
