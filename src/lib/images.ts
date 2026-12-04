@@ -125,28 +125,25 @@ export const images = {
     "Pack Marketing digital complet": { src: "/images/photos/etudiants-plein-air.webp", alt: "Jeunes en formation sur leurs ordinateurs", credit: unsplash("vWqBjWbc_H4") },
   } as Record<string, SiteImage>,
 
+  // ------------------------------------------ LES 3 PARTIES DE « VISIBILITÉ 360° »
+  poles: {
+    strategie: { src: "/images/photos/reunion-strategie.webp", alt: "Équipe qui construit une stratégie en réunion", credit: unsplash("UcZcsHSp8o4") },
+    reseaux: { src: "/images/photos/offre-reels.webp", alt: "Créatrice souriante qui se filme avec son téléphone", credit: unsplash("hia6L60e0VA") },
+    design: { src: "/images/photos/creatrice-kente.webp", alt: "Créatrice africaine en tenue kente", credit: unsplash("po1_Qo5IiDE") },
+  } as Record<string, SiteImage>,
+
   // -------------------------------------------- UNE PHOTO PAR SERVICE
   // (la clé doit être exactement le « slug » du service dans services.ts)
   services: {
-    "strategie-digitale": {
-      src: "/images/photos/reunion-strategie.webp",
-      alt: "Équipe qui construit une stratégie digitale en réunion",
-      credit: unsplash("UcZcsHSp8o4"),
-    },
-    "reseaux-sociaux": {
+    "visibilite-360": {
       src: "/images/photos/reseaux-sociaux.webp",
-      alt: "Jeune femme africaine qui consulte les réseaux sociaux sur son smartphone",
+      alt: "Jeune femme africaine souriante qui consulte les réseaux sociaux sur son smartphone",
       credit: unsplash("aCAxMbGlr2A"),
     },
     "sites-web": {
       src: "/images/photos/developpeur-code.webp",
       alt: "Développeur africain qui code un site web",
       credit: unsplash("kQIdjLbCghA"),
-    },
-    "branding-design": {
-      src: "/images/photos/creatrice-kente.webp",
-      alt: "Créatrice africaine en tenue kente, symbole d'une identité visuelle forte",
-      credit: unsplash("po1_Qo5IiDE"),
     },
     monetisation: {
       src: "/images/photos/smartphone-contenu.webp",

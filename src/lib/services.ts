@@ -10,6 +10,8 @@ export type Service = {
   points: string[];
   deliverables: string[];
   forWho: string;
+  /** Sous-parties d'un grand service. */
+  poles?: { id: string; title: string; short: string; points: string[] }[];
   seoTitle: string;
   seoDescription: string;
 };
@@ -20,60 +22,42 @@ export type Service = {
  */
 export const services: Service[] = [
   {
-    slug: "strategie-digitale",
+    slug: "visibilite-360",
     number: "01",
-    title: "Stratégie digitale",
-    icon: "compass",
-    short: "Un plan clair pour trouver des clients.",
-    intro: "On étudie votre marché et on vous donne un plan simple à suivre.",
-    points: [
-      "Plan de communication global",
-      "Identité et positionnement de marque",
-      "Calendrier éditorial",
-      "Inbound marketing",
-      "Analyse de données et KPIs",
-      "Ajustements stratégiques continus",
-    ],
-    deliverables: [
-      "Audit de votre présence actuelle",
-      "Document de stratégie et objectifs chiffrés",
-      "Calendrier de contenus sur 1 à 3 mois",
-      "Tableau de suivi des indicateurs",
-    ],
-    forWho: "PME, start-ups, commerces et entrepreneurs qui veulent une présence en ligne qui rapporte.",
-    seoTitle: "Stratégie digitale au Cameroun",
-    seoDescription:
-      "Plan de communication, positionnement de marque, inbound marketing et suivi des KPIs : Digit Nexus construit votre stratégie digitale sur mesure au Cameroun.",
-  },
-  {
-    slug: "reseaux-sociaux",
-    number: "02",
-    title: "Réseaux sociaux & publicité",
+    title: "Visibilité 360°",
     icon: "megaphone",
-    short: "Publier, faire de la pub, trouver des clients.",
-    intro: "On gère vos pages, on crée vos vidéos et vos publicités. Vous recevez les clients.",
-    points: [
-      "Community management",
-      "Création de contenus (visuels, vidéos courtes)",
-      "Publicité Meta Ads (Facebook, Instagram)",
-      "Google Ads",
-      "Génération de prospects",
-      "Rapports de performance mensuels",
+    short: "Stratégie, réseaux sociaux, publicité et design : soyez vu et vendez.",
+    intro: "Une seule équipe pour votre plan, vos réseaux, vos publicités et votre image.",
+    points: ["Stratégie digitale", "Réseaux sociaux et publicité", "Branding et design"],
+    deliverables: ["Un plan clair", "Des publications et publicités", "Votre logo et vos visuels"],
+    forWho: "Entreprises, commerçants, créateurs et porteurs de projets.",
+    poles: [
+      {
+        id: "strategie",
+        title: "Stratégie digitale",
+        short: "Un plan clair pour trouver des clients.",
+        points: ["Étude de votre marché", "Cible et message", "Calendrier de publications", "Suivi des résultats"],
+      },
+      {
+        id: "reseaux",
+        title: "Réseaux sociaux & publicité",
+        short: "On publie, on fait la pub, vous recevez les clients.",
+        points: ["Gestion de vos pages", "Visuels et vidéos courtes", "Publicité Facebook, Instagram, Google", "Réponses aux messages"],
+      },
+      {
+        id: "design",
+        title: "Branding & design",
+        short: "Une image que vos clients reconnaissent.",
+        points: ["Logo", "Couleurs et polices", "Flyers et affiches", "Cartes et présentations"],
+      },
     ],
-    deliverables: [
-      "Ligne éditoriale et charte de publication",
-      "Publications planifiées chaque semaine",
-      "Campagnes publicitaires configurées et suivies",
-      "Rapport mensuel : portée, engagement, prospects",
-    ],
-    forWho: "Marques, commerces, créateurs de contenu et entreprises qui veulent plus de visibilité et de ventes.",
-    seoTitle: "Gestion des réseaux sociaux et publicité Meta / Google au Cameroun",
+    seoTitle: "Visibilité 360° : stratégie digitale, réseaux sociaux, publicité et design au Cameroun",
     seoDescription:
-      "Community management, création de contenus, campagnes Facebook, Instagram, TikTok et Google Ads : Digit Nexus booste votre visibilité et vos ventes.",
+      "Stratégie digitale, gestion des réseaux sociaux, publicité Facebook, Instagram et Google, logo et design : Digit Nexus vous rend visible au Cameroun.",
   },
   {
     slug: "sites-web",
-    number: "03",
+    number: "02",
     title: "Sites web & e-commerce",
     icon: "code",
     short: "Site, boutique en ligne, paiement Mobile Money.",
@@ -98,34 +82,8 @@ export const services: Service[] = [
       "Sites vitrines, boutiques en ligne, landing pages, paiement Mobile Money, SEO et maintenance : Digit Nexus crée des sites rapides et sécurisés.",
   },
   {
-    slug: "branding-design",
-    number: "04",
-    title: "Branding & design",
-    icon: "pen",
-    short: "Logo, flyers et visuels qui marquent.",
-    intro: "Une image professionnelle que vos clients reconnaissent.",
-    points: [
-      "Création de logo",
-      "Charte graphique",
-      "Visuels pour réseaux sociaux",
-      "Affiches et flyers",
-      "Supports de présentation",
-      "Design d'interfaces (UI/UX)",
-    ],
-    deliverables: [
-      "Logo en plusieurs déclinaisons",
-      "Palette de couleurs et typographies",
-      "Kit de visuels prêts à publier",
-      "Fichiers sources",
-    ],
-    forWho: "Nouvelles entreprises, marques en refonte, créateurs et événements.",
-    seoTitle: "Création de logo, identité visuelle et design graphique",
-    seoDescription:
-      "Logo, charte graphique, visuels réseaux sociaux, affiches et UI/UX : Digit Nexus donne à votre marque une image professionnelle et cohérente.",
-  },
-  {
     slug: "monetisation",
-    number: "05",
+    number: "03",
     title: "Business & monétisation",
     icon: "chart",
     short: "Gagner de l'argent avec votre audience.",
@@ -150,7 +108,7 @@ export const services: Service[] = [
   },
   {
     slug: "formations-coaching",
-    number: "06",
+    number: "04",
     title: "Formations & coaching",
     icon: "cap",
     short: "Apprendre les métiers du digital.",
@@ -176,7 +134,7 @@ export const services: Service[] = [
   },
   {
     slug: "accompagnement-business",
-    number: "07",
+    number: "05",
     title: "Accompagnement & networking",
     icon: "rocket",
     short: "De l'idée au lancement.",

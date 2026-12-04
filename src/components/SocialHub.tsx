@@ -4,8 +4,10 @@ import Image from "next/image";
 import { images } from "@/lib/images";
 import { useRef, useState, type FormEvent } from "react";
 import { networks, priceLabel, type NetworkId } from "@/lib/social";
-import { communityLink, site, whatsappLink } from "@/lib/site";
-import { Icon, WhatsAppIcon } from "./Icon";
+import { communityLink, site } from "@/lib/site";
+import { sendMessage, submitVia } from "@/lib/send";
+import { Icon } from "./Icon";
+import { SendButtons } from "./SendButtons";
 import { NetworkIcon } from "./NetworkIcon";
 
 /** Un espace par réseau social (offres) + formulaire d'inscription. */
@@ -41,12 +43,7 @@ export function SocialHub() {
       `Offre : ${get("offer")}`,
       get("details") && `Message : ${get("details")}`,
     ].filter(Boolean).join("\n");
-    const via = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
-    if (via === "email") {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Inscription – ${get("offer")}`)}&body=${encodeURIComponent(text)}`;
-    } else {
-      window.open(whatsappLink(text), "_blank", "noopener");
-    }
+    sendMessage(submitVia(e), `Inscription – ${get("offer")}`, text);
   }
 
   return (
@@ -155,14 +152,7 @@ export function SocialHub() {
                 <textarea id="s-details" name="details" />
               </div>
             </div>
-            <div className="form__actions">
-              <button type="submit" value="whatsapp" className="btn btn--primary">
-                <WhatsAppIcon size={20} /> Envoyer via WhatsApp
-              </button>
-              <button type="submit" value="email" className="btn btn--primary">
-                <Icon name="mail" size={20} /> Envoyer par e-mail
-              </button>
-            </div>
+            <SendButtons />
           </form>
         </div>
       </section>

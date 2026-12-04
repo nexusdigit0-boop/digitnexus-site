@@ -20,7 +20,7 @@
  * ============================================================================
  */
 
-export type SectionId = "developpement" | "design" | "campagnes" | "videos" | "ia";
+export type SectionId = "developpement" | "design" | "reseaux" | "campagnes" | "videos" | "ia";
 
 export type Project = {
   title: string;
@@ -40,7 +40,7 @@ export type Project = {
 export const sections: {
   id: SectionId;
   title: string;
-  icon: "code" | "pen" | "megaphone" | "play" | "spark";
+  icon: "code" | "pen" | "chart" | "megaphone" | "play" | "spark";
   short: string;
   intro: string;
   /** Message affiché tant que la section ne contient aucun travail. */
@@ -61,6 +61,13 @@ export const sections: {
     icon: "pen",
     short: "Logos, flyers, affiches et publicités.",
     intro: "Identité visuelle, flyers, affiches publicitaires et supports de communication. Cliquez sur un visuel pour l'agrandir.",
+  },
+  {
+    id: "reseaux",
+    title: "Réseaux sociaux",
+    icon: "chart",
+    short: "Comptes gérés et croissance.",
+    intro: "Les comptes que nous faisons grandir, mois après mois.",
   },
   {
     id: "campagnes",

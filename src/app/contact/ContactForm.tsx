@@ -2,8 +2,8 @@
 
 import { type FormEvent } from "react";
 import { services } from "@/lib/services";
-import { site, whatsappLink } from "@/lib/site";
-import { Icon, WhatsAppIcon } from "@/components/Icon";
+import { sendMessage, submitVia } from "@/lib/send";
+import { SendButtons } from "@/components/SendButtons";
 
 const budgets = [
   "Moins de 100 000 FCFA",
@@ -15,7 +15,7 @@ const budgets = [
 
 /**
  * Formulaire sans serveur : le visiteur choisit d'envoyer son message
- * par WhatsApp OU par e-mail. Le message s'ouvre déjà rédigé dans l'application
+ * par WhatsApp OU par Gmail. Le message s'ouvre déjà rédigé dans l'application
  * choisie. Aucun coût, aucune base de données, rien à maintenir.
  */
 export function ContactForm() {
@@ -34,15 +34,7 @@ export function ContactForm() {
       get("budget") && `Budget : ${get("budget")}`,
       get("details") && `\nProjet : ${get("details")}`,
     ].filter(Boolean);
-    const text = lines.join("\n");
-    // Quel bouton a été cliqué : « WhatsApp » ou « E-mail » ?
-    const via = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
-    if (via === "email") {
-      const subject = `Demande de projet – ${get("service")} – ${get("name")}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    } else {
-      window.open(whatsappLink(text), "_blank", "noopener");
-    }
+    sendMessage(submitVia(e), `Demande de projet – ${get("service")} – ${get("name")}`, lines.join("\n"));
   }
 
   return (
@@ -90,18 +82,7 @@ export function ContactForm() {
           <textarea id="details" name="details" placeholder="Objectifs, délais, idées…" />
         </div>
       </div>
-      <div className="form__actions">
-        <button type="submit" name="via" value="whatsapp" className="btn btn--primary">
-          <WhatsAppIcon size={20} /> Envoyer via WhatsApp
-        </button>
-        <button type="submit" name="via" value="email" className="btn btn--primary btn--email">
-          <Icon name="mail" size={20} /> Envoyer par e-mail
-        </button>
-      </div>
-      <p className="form__note">
-        Votre message s&apos;ouvre dans WhatsApp ou dans votre messagerie (Gmail, Outlook…), prêt à être envoyé. Vos
-        informations ne sont jamais partagées.
-      </p>
+      <SendButtons />
     </form>
   );
 }

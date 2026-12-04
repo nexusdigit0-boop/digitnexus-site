@@ -5,6 +5,8 @@ import { aiSteps, projects, sections, type Project, type SectionId } from "@/lib
 import { whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { WorkCard } from "@/components/WorkCard";
+import { Accounts } from "@/components/Accounts";
+import { accounts } from "@/lib/accounts";
 
 const countOf = (id: SectionId) => projects.filter((p) => p.section === id).length;
 
@@ -53,7 +55,10 @@ export function Portfolio() {
       <div className="section-tabs" role="tablist" aria-label="Sections des réalisations">
         {sections.map((s) => {
           const n = countOf(s.id);
-          const label = s.id === "ia" ? "Notre méthode" : n === 0 ? "Bientôt" : `${n} réalisation${n > 1 ? "s" : ""}`;
+          const label =
+            s.id === "ia" ? "Notre méthode"
+            : s.id === "reseaux" ? (accounts.length ? `${accounts.length} compte${accounts.length > 1 ? "s" : ""}` : "Bientôt")
+            : n === 0 ? "Bientôt" : `${n} réalisation${n > 1 ? "s" : ""}`;
           return (
             <button
               key={s.id}
@@ -84,6 +89,8 @@ export function Portfolio() {
                 <h2>{s.title}</h2>
                 <p>{s.intro}</p>
               </div>
+
+              {s.id === "reseaux" && <Accounts />}
 
               {s.id === "ia" && (
                 <ol className="ai-steps">

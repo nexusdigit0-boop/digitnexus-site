@@ -11,52 +11,21 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: Record<string, ServiceDetail> = {
-  "strategie-digitale": {
-    headline: "Un plan clair pour grandir",
+  "visibilite-360": {
+    headline: "Soyez vu. Soyez reconnu. Vendez.",
     problems: [
-      { title: "Vous publiez sans direction", text: "Aucun plan." },
-      { title: "Vous ne savez pas ce qui marche", text: "Vous ne savez pas ce qui marche." },
-      { title: "Une image floue", text: "Votre message n'est pas clair." },
-      { title: "Des concurrents plus visibles", text: "Les concurrents passent devant." },
+      { title: "Personne ne me connaît", text: "" },
+      { title: "Des likes mais pas de ventes", text: "" },
+      { title: "Ma publicité ne rapporte rien", text: "" },
+      { title: "Mon image n'est pas professionnelle", text: "" },
     ],
-    included: [
-      { title: "Audit de départ", text: "On regarde votre situation." },
-      { title: "Positionnement", text: "Votre cible et votre message." },
-      { title: "Plan d'action", text: "Quoi faire et quand." },
-      { title: "Calendrier éditorial", text: "Quoi publier chaque semaine." },
-      { title: "Indicateurs (KPIs)", text: "Les chiffres à suivre." },
-      { title: "Points de suivi", text: "On ajuste ensemble." },
-    ],
-    tools: ["Google Analytics 4", "Search Console", "Meta Business Suite", "Google Trends", "Notion"],
+    included: [],
+    tools: ["Facebook", "Instagram", "TikTok", "WhatsApp Business", "Meta Ads", "Google Ads", "Canva", "Photoshop"],
     faq: [
-      { q: "Combien de temps pour obtenir une stratégie ?", a: "1 à 2 semaines." },
-      { q: "Je suis une petite entreprise, est-ce utile ?", a: "Oui, ça évite de gaspiller l'argent." },
-      { q: "Est-ce que vous mettez la stratégie en œuvre ?", a: "Oui, ou on forme votre équipe." },
-      { q: "Comment mesurez-vous les résultats ?", a: "Visites, messages, ventes." },
-    ],
-  },
-  "reseaux-sociaux": {
-    headline: "Plus de clients avec les réseaux",
-    problems: [
-      { title: "Des pages inactives", text: "Pages sans publications." },
-      { title: "Beaucoup de vues, peu de ventes", text: "Des likes mais pas de ventes." },
-      { title: "Publicité sans retour", text: "Pub sans résultats." },
-      { title: "Visuels peu professionnels", text: "Visuels peu soignés." },
-    ],
-    included: [
-      { title: "Gestion des pages", text: "On gère vos pages." },
-      { title: "Création de contenus", text: "Visuels et vidéos courtes." },
-      { title: "Publicité Meta Ads", text: "Pub Facebook et Instagram." },
-      { title: "Google Ads", text: "Apparaître sur Google." },
-      { title: "Réponses et modération", text: "On répond à vos clients." },
-      { title: "Rapport mensuel", text: "Résultats chaque mois." },
-    ],
-    tools: ["Facebook", "Instagram", "TikTok", "LinkedIn", "WhatsApp Business", "Meta Ads", "Google Ads", "Canva"],
-    faq: [
-      { q: "Combien de publications par semaine ?", a: "3 à 7 par semaine." },
-      { q: "Le budget publicitaire est-il inclus ?", a: "Non, la pub se paie à Meta ou Google." },
-      { q: "Avec quel budget publicitaire commencer ?", a: "On commence petit et on augmente." },
-      { q: "Qui crée les visuels ?", a: "Notre équipe, vous validez." },
+      { q: "Je peux prendre une seule partie ?", a: "Oui : stratégie, réseaux ou design, au choix." },
+      { q: "La publicité est-elle incluse ?", a: "Non, elle se paie à Meta ou Google." },
+      { q: "Combien de publications par semaine ?", a: "3 à 7, selon la formule." },
+      { q: "Les fichiers du logo sont à moi ?", a: "Oui, après paiement." },
     ],
   },
   "sites-web": {
@@ -81,30 +50,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { q: "Pourrai-je modifier mon site ?", a: "Oui, on vous forme." },
       { q: "Vous occupez-vous du nom de domaine et de l'hébergement ?", a: "Oui, on gère tout." },
       { q: "Le référencement est-il inclus ?", a: "Les bases sont incluses." },
-    ],
-  },
-  "branding-design": {
-    headline: "Une image qu'on reconnaît",
-    problems: [
-      { title: "Un logo amateur", text: "Logo amateur." },
-      { title: "Aucune cohérence", text: "Couleurs différentes partout." },
-      { title: "On ne vous reconnaît pas", text: "On ne vous reconnaît pas." },
-      { title: "Fichiers introuvables", text: "Fichiers perdus." },
-    ],
-    included: [
-      { title: "Logo", text: "Plusieurs idées, un logo final." },
-      { title: "Charte graphique", text: "Couleurs et polices." },
-      { title: "Kit réseaux sociaux", text: "Photos et modèles." },
-      { title: "Supports imprimés", text: "Cartes, flyers, affiches." },
-      { title: "Présentations", text: "Présentations et devis." },
-      { title: "Fichiers sources", text: "Tous les fichiers livrés." },
-    ],
-    tools: ["Photoshop", "Illustrator", "Figma", "Canva", "Adobe Express"],
-    faq: [
-      { q: "Combien de propositions de logo ?", a: "Plusieurs pistes et 2 corrections." },
-      { q: "Les fichiers m'appartiennent-ils ?", a: "Oui, après paiement." },
-      { q: "Pouvez-vous moderniser un logo existant ?", a: "Oui." },
-      { q: "Quel délai ?", a: "1 à 3 semaines." },
     ],
   },
   monetisation: {

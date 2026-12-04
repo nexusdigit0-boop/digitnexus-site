@@ -55,7 +55,7 @@ export const site = {
  *   { value: 30, suffix: "+", label: "Clients accompagnés" },
  */
 export const stats = [
-  { value: 7, suffix: "", label: "Domaines d'expertise" },
+  { value: 5, suffix: "", label: "Grands services" },
   { value: 4, suffix: "", label: "Étapes de méthode claires" },
   { value: 100, suffix: "%", label: "Solutions sur mesure" },
   { value: 1, suffix: "", label: "Interlocuteur pour tout votre digital" },

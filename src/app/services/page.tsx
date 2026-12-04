@@ -18,8 +18,8 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Nos services"
         title={<>Tout votre digital, <span className="text-grad">un seul partenaire</span></>}
-        text="Sept domaines d'expertise pour rendre votre projet visible, attractif et rentable. Choisissez un service pour voir comment nous travaillons."
-        photo={images.services["strategie-digitale"]}
+        text="Cinq services pour rendre votre projet visible, attractif et rentable. Choisissez un service pour voir comment nous travaillons."
+        photo={images.services["visibilite-360"]}
       />
       <section className="section">
         <div className="container services-grid">

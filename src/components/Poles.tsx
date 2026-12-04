@@ -1,0 +1,36 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
+import type { Service } from "@/lib/services";
+import { Icon } from "./Icon";
+
+/** Les parties d'un grand service, chacune avec sa photo. */
+export function Poles({ poles }: { poles: NonNullable<Service["poles"]> }) {
+  return (
+    <section className="section">
+      <div className="container poles">
+        {poles.map((p, i) => {
+          const img = images.poles[p.id];
+          return (
+            <article className="pole" id={p.id} key={p.id} data-reveal>
+              {img && (
+                <div className="pole__media">
+                  <Image src={img.src} alt={img.alt} width={960} height={640} sizes="(max-width: 860px) 100vw, 50vw" />
+                </div>
+              )}
+              <div className="pole__body">
+                <span className="pole__num">0{i + 1}</span>
+                <h2>{p.title}</h2>
+                <p>{p.short}</p>
+                <ul>
+                  {p.points.map((pt) => (
+                    <li key={pt}><Icon name="check" size={18} /> {pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

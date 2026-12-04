@@ -11,7 +11,8 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { Faq } from "@/components/Faq";
 import { SocialHub } from "@/components/SocialHub";
 import { FormationPrices } from "@/components/FormationPrices";
-import { ContactSection } from "@/components/ContactSection";
+import { Poles } from "@/components/Poles";
+import { ProblemForm } from "@/components/ProblemForm";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,7 +53,7 @@ export default async function ServicePage({ params }: Props) {
   const detail = serviceDetails[service.slug];
   const img = images.services[service.slug];
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const isSocial = service.slug === "reseaux-sociaux";
+  const isSocial = service.slug === "visibilite-360";
   const message = `Bonjour Digit Nexus, je suis intéressé(e) par votre service « ${service.title} ».`;
 
   const ld = [
@@ -96,8 +97,8 @@ export default async function ServicePage({ params }: Props) {
               <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener">
                 <WhatsAppIcon size={20} /> Demander un devis
               </a>
-              <a className="btn btn--ghost-light" href={isSocial ? "#inscription" : "#contact"}>
-                {isSocial ? "S'inscrire" : "Nous écrire"}
+              <a className="btn btn--ghost-light" href="#probleme">
+                Poser mon problème
               </a>
             </div>
           </div>
@@ -109,6 +110,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {service.poles && <Poles poles={service.poles} />}
       {isSocial && <SocialHub />}
       {service.slug === "formations-coaching" && <FormationPrices />}
 
@@ -220,7 +222,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <CtaBand />
-      {!isSocial && <ContactSection />}
+      <ProblemForm topic={service.title} ideas={detail?.problems.map((p) => p.title)} />
       <JsonLd data={ld} />
     </>
   );
