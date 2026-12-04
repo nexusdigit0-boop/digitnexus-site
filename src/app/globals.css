@@ -961,3 +961,30 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .section-tab:last-child { grid-column: 1 / -1; }
   .ai-steps { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   RÉSEAUX SOCIAUX : un espace par réseau + inscription
+   ========================================================================== */
+.net-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 30px; }
+.net-tab { display: grid; justify-items: center; gap: 10px; padding: 18px 8px; border-radius: var(--radius); background: var(--surface); border: 1.5px solid var(--line); color: var(--text); font-weight: 600; font-size: 14px; transition: transform 0.25s var(--ease), border-color 0.2s, box-shadow 0.3s; }
+.net-tab:hover { transform: translateY(-3px); border-color: var(--teal); }
+.net-tab.is-active { border-color: var(--teal); box-shadow: var(--shadow); background: var(--tint-teal); }
+.net-tab__icon { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: #fff; }
+.net-panel { animation: rise 0.4s var(--ease) both; }
+.net-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.net-panel__head h3 { font-size: clamp(20px, 2.6vw, 28px); }
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.offer-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+.offer-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.offer-card h4 { margin: 0; font-size: 18px; line-height: 1.3; }
+.offer-card p { color: var(--muted); font-size: 14px; flex: 1; }
+.offer-card__kind { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--tint-teal); color: var(--teal-600); }
+.offer-card__kind--creation { background: var(--tint-blue); }
+.offer-card__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.offer-card__tags span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.offer-card .btn { width: 100%; padding: 11px 16px; }
+.signup { max-width: 760px; }
+.signup .heading { margin-bottom: 28px; }
+#inscription { scroll-margin-top: var(--header-h); }
+@media (max-width: 1080px) { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .net-tabs { grid-template-columns: repeat(3, 1fr); } .offer-grid { grid-template-columns: 1fr; } }

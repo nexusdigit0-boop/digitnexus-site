@@ -24,9 +24,8 @@ export const services: Service[] = [
     number: "01",
     title: "Stratégie digitale",
     icon: "compass",
-    short: "Un plan sur mesure pour faire avancer votre business en ligne.",
-    intro:
-      "Avant d'agir, il faut une direction claire. Nous analysons votre marché, votre cible et vos concurrents pour construire une feuille de route digitale réaliste, chiffrée et mesurable.",
+    short: "Un plan clair pour trouver des clients.",
+    intro: "On étudie votre marché et on vous donne un plan simple à suivre.",
     points: [
       "Plan de communication global",
       "Identité et positionnement de marque",
@@ -51,9 +50,8 @@ export const services: Service[] = [
     number: "02",
     title: "Réseaux sociaux & publicité",
     icon: "megaphone",
-    short: "Gestion, création de contenu, campagnes Meta & Google Ads.",
-    intro:
-      "Nous gérons vos pages Facebook, Instagram, TikTok et LinkedIn, créons du contenu qui engage et lançons des campagnes publicitaires ciblées pour trouver de nouveaux clients.",
+    short: "Publier, faire de la pub, trouver des clients.",
+    intro: "On gère vos pages, on crée vos vidéos et vos publicités. Vous recevez les clients.",
     points: [
       "Community management",
       "Création de contenus (visuels, vidéos courtes)",
@@ -78,9 +76,8 @@ export const services: Service[] = [
     number: "03",
     title: "Sites web & e-commerce",
     icon: "code",
-    short: "Sites vitrines, boutiques en ligne et landing pages rapides et sécurisés.",
-    intro:
-      "Un site web professionnel rassure vos clients et vend pour vous 24h/24. Nous concevons des sites modernes, rapides, bien référencés sur Google et faciles à faire évoluer.",
+    short: "Site, boutique en ligne, paiement Mobile Money.",
+    intro: "Un site rapide qui rassure et vend, visible sur Google.",
     points: [
       "Sites vitrines",
       "Boutiques e-commerce",
@@ -105,9 +102,8 @@ export const services: Service[] = [
     number: "04",
     title: "Branding & design",
     icon: "pen",
-    short: "Logo, identité visuelle et visuels qui marquent les esprits.",
-    intro:
-      "Votre image est la première chose que vos clients voient. Nous créons une identité visuelle cohérente et mémorable, déclinée sur tous vos supports.",
+    short: "Logo, flyers et visuels qui marquent.",
+    intro: "Une image professionnelle que vos clients reconnaissent.",
     points: [
       "Création de logo",
       "Charte graphique",
@@ -132,9 +128,8 @@ export const services: Service[] = [
     number: "05",
     title: "Business & monétisation",
     icon: "chart",
-    short: "Transformez votre audience en véritable source de revenus.",
-    intro:
-      "Vous avez une audience mais elle ne vous rapporte pas assez ? Nous analysons vos comptes et mettons en place les bons leviers pour générer des revenus réguliers.",
+    short: "Gagner de l'argent avec votre audience.",
+    intro: "On transforme vos abonnés en acheteurs.",
     points: [
       "Audit de profils (Instagram, TikTok, Facebook, YouTube)",
       "Tunnels de vente",
@@ -158,9 +153,8 @@ export const services: Service[] = [
     number: "06",
     title: "Formations & coaching",
     icon: "cap",
-    short: "Les compétences digitales qui rapportent vraiment.",
-    intro:
-      "Nous formons entrepreneurs, étudiants et équipes aux compétences digitales concrètes : réseaux sociaux, publicité, création de contenu, e-commerce et outils d'intelligence artificielle.",
+    short: "Apprendre les métiers du digital.",
+    intro: "Formations pratiques : réseaux, pub, e-commerce et IA.",
     points: [
       "Marketing digital",
       "Création de contenu",
@@ -185,9 +179,8 @@ export const services: Service[] = [
     number: "07",
     title: "Accompagnement & networking",
     icon: "rocket",
-    short: "De l'idée au lancement, on avance avec vous et on vous connecte.",
-    intro:
-      "Nous accompagnons les porteurs de projets à chaque étape — de l'idée au lancement — et nous vous mettons en relation avec les bonnes personnes et les vraies opportunités.",
+    short: "De l'idée au lancement.",
+    intro: "On vous guide et on vous connecte aux bonnes personnes.",
     points: [
       "Structuration de projet",
       "Suivi et gestion de projets",

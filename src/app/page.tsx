@@ -8,7 +8,6 @@ import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
-import { TechStack } from "@/components/TechStack";
 import { ContactSection } from "@/components/ContactSection";
 import { CtaBand, SectionHeading } from "@/components/ui";
 
@@ -19,35 +18,31 @@ const marqueeItems = [
 ];
 
 const why = [
-  { icon: "bolt", title: "L'innovation au cœur", text: "Ingénieurs et passionnés de tech, nous maîtrisons l'IA, la data et l'UX pour vous donner une longueur d'avance." },
-  { icon: "spark", title: "Flexibles et agiles", text: "Une structure jeune qui s'adapte rapidement à vos besoins et aux évolutions du marché." },
-  { icon: "money", title: "Rapport qualité / prix", text: "Des solutions de niveau professionnel à des tarifs adaptés aux PME, start-ups et entrepreneurs." },
-  { icon: "target", title: "Orientés résultats", text: "Objectifs chiffrés, suivi des indicateurs et ajustements : nous mesurons ce que nous faisons." },
-  { icon: "shield", title: "Cadre clair et sécurisé", text: "Cahier des charges validé, contrat, étapes de validation : vous savez toujours où en est votre projet." },
-  { icon: "users", title: "Formation et suivi", text: "Nous formons vos équipes à la prise en main et restons à vos côtés après la livraison." },
+  { icon: "bolt", title: "Innovation", text: "IA et outils modernes." },
+  { icon: "spark", title: "Rapide", text: "On s'adapte à votre besoin." },
+  { icon: "money", title: "Prix accessible", text: "Pour PME et débutants." },
+  { icon: "target", title: "Résultats", text: "Plus de clients, plus de ventes." },
+  { icon: "shield", title: "Clair et sûr", text: "Contrat et étapes validées." },
+  { icon: "users", title: "Suivi", text: "On vous forme et on reste là." },
 ] as const;
 
 const steps = [
-  { title: "Écoute & briefing", text: "Nous comprenons vos objectifs, contraintes, budget et cible." },
-  { title: "Stratégie & design", text: "Nous vous proposons une stratégie claire et des maquettes à valider." },
-  { title: "Développement", text: "Création, rédaction, configuration, avec des points d'étape réguliers." },
-  { title: "Livraison & suivi", text: "Transfert des outils, formation de vos équipes et suivi des résultats." },
+  { title: "On écoute", text: "Votre besoin et budget." },
+  { title: "On propose", text: "Un plan et des maquettes." },
+  { title: "On réalise", text: "Vous suivez l'avancement." },
+  { title: "On livre", text: "Formation et suivi." },
 ];
 
 const secteurs = [
-  { key: "pme", title: "PME & entreprises", text: "Structurer et développer votre présence digitale pour gagner des clients." },
-  { key: "commerce", title: "Commerces & marchés", text: "Attirer du monde, vendre sur WhatsApp et en ligne, encaisser par Mobile Money." },
-  { key: "startups", title: "Start-ups", text: "Lancer un produit, une marque ou un MVP et convaincre vos premiers clients." },
-  { key: "createurs", title: "Créateurs & influenceurs", text: "Transformer votre audience en revenus réguliers." },
-  { key: "ecoles", title: "Écoles & formateurs", text: "Recruter des apprenants, communiquer et former en ligne." },
-  { key: "porteurs", title: "Porteurs de projets", text: "Passer de l'idée à une activité qui tourne, accompagné pas à pas." },
+  { key: "pme", title: "Entreprises", text: "Gagnez plus de clients." },
+  { key: "commerce", title: "Commerçants", text: "Vendez sur WhatsApp, payé par MoMo." },
+  { key: "startups", title: "Start-ups", text: "Lancez votre produit." },
+  { key: "createurs", title: "Créateurs", text: "Gagnez avec votre audience." },
+  { key: "ecoles", title: "Écoles", text: "Recrutez et formez en ligne." },
+  { key: "porteurs", title: "Porteurs de projet", text: "De l'idée à l'activité." },
 ];
 
-const trust = [
-  { icon: "check", title: "Des outils modernes et durables", text: "Des technologies populaires, maintenues sur le long terme : pas d'impasse technique." },
-  { icon: "shield", title: "Sécurisé et sauvegardé", text: "HTTPS, accès protégés, sauvegardes et suivi font partie de chaque projet." },
-  { icon: "code", title: "Le code vous appartient", text: "Fichiers sources et comptes vous sont remis une fois le projet payé." },
-] as const;
+
 
 export default function HomePage() {
   const hero = images.accueilHero;
@@ -67,13 +62,11 @@ export default function HomePage() {
               Nous rendons votre projet <span className="text-grad">visible, attractif et rentable</span> grâce au digital.
             </h1>
             <p className="hero__lead" data-reveal data-delay="2">
-              Entreprise du numérique, nous créons vos sites web, gérons vos réseaux sociaux et votre publicité, concevons
-              votre image de marque et formons vos équipes : un seul partenaire pour faire grandir votre activité, au
-              Cameroun et partout en Afrique.
+              Site web, réseaux sociaux, publicité, logo et formation : on s&apos;occupe de tout, au Cameroun et en Afrique.
             </p>
             <div className="hero__actions" data-reveal data-delay="3">
               <a className="btn btn--primary" href={whatsappLink()} target="_blank" rel="noopener">
-                Consultation gratuite <Icon name="arrow" size={18} />
+                Devis gratuit <Icon name="arrow" size={18} />
               </a>
               <Link className="btn btn--ghost-light" href="/services/">
                 Découvrir nos services
@@ -184,10 +177,9 @@ export default function HomePage() {
           </div>
           <div>
             <span className="eyebrow" data-reveal>Qui sommes-nous</span>
-            <h2 data-reveal>Plus qu&apos;une présence, une performance au service de votre croissance.</h2>
+            <h2 data-reveal>On fait grandir votre activité.</h2>
             <p data-reveal>
-              Digit Nexus est une équipe d&apos;ingénieurs et de passionnés du digital. Nous accompagnons
-              entreprises, professionnels et créateurs de contenu pour transformer leurs idées en succès commerciaux.
+              Une équipe d&apos;ingénieurs et de passionnés du digital.
             </p>
             <div className="mv-grid" data-reveal>
               <div className="mv-card">
@@ -211,16 +203,15 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Nos services"
-            title="Tout ce dont votre business a besoin pour grandir en ligne"
-            text="Stratégie, création, technologie et accompagnement, réunis chez un seul partenaire digital. Choisissez un service pour voir comment nous travaillons."
+            title="Ce qu'on fait pour vous"
           />
           <div className="services-grid">
             {services.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} delay={(i % 3) + 1} withImage />
+              <ServiceCard key={s.slug} service={s} delay={(i % 3) + 1} withImage compact />
             ))}
             <div className="service-card service-card--cta" data-reveal data-delay="2">
               <h3>Un besoin particulier ?</h3>
-              <p>Décrivez-nous votre projet, nous construisons une offre adaptée à votre budget.</p>
+              <p>Dites-le nous, on s&apos;adapte à votre budget.</p>
               <a className="btn btn--white" href={whatsappLink("Bonjour Digit Nexus, j'ai un besoin particulier :")} target="_blank" rel="noopener">
                 Parlons-en <Icon name="arrow" size={18} />
               </a>
@@ -235,8 +226,7 @@ export default function HomePage() {
           <SectionHeading
             center
             eyebrow="Pour qui"
-            title="Nous accompagnons celles et ceux qui font avancer l'Afrique"
-            text="Des commerçants aux start-ups, des créateurs aux écoles : chaque secteur a ses codes, nous les connaissons."
+            title="Pour qui ?"
           />
           <div className="sector-grid">
             {secteurs.map((s, i) => {
@@ -265,17 +255,16 @@ export default function HomePage() {
               La plateforme DigitNexus : <span className="text-grad">apprendre, vendre, entreprendre.</span>
             </h2>
             <p data-reveal style={{ color: "#c7d6e6", fontSize: 17 }}>
-              Nous construisons une plateforme qui réunit formation en ligne, e-business et dropshipping pour aider
-              chacun à développer ses compétences et ses revenus. Plus qu&apos;une idée : une communauté.
+              Formations, boutique et dropshipping sur une seule plateforme.
             </p>
             <span className="badge-soon" data-reveal>En développement — V1</span>
           </div>
           <div className="platform__pillars">
             {[
-              { icon: "cap", title: "Apprendre", text: "Formations en ligne, vidéos, quiz et certificats." },
-              { icon: "money", title: "Vendre", text: "Boutique, paiement Mobile Money et cartes." },
-              { icon: "rocket", title: "Entreprendre", text: "Dropshipping : fournisseurs, revendeurs, catalogue partagé." },
-              { icon: "users", title: "Se connecter", text: "Une communauté pour plus d'opportunités." },
+              { icon: "cap", title: "Apprendre", text: "Vidéos et certificats." },
+              { icon: "money", title: "Vendre", text: "Boutique et Mobile Money." },
+              { icon: "rocket", title: "Entreprendre", text: "Dropshipping facile." },
+              { icon: "users", title: "Se connecter", text: "Une communauté active." },
             ].map((p, i) => (
               <div className="pillar" key={p.title} data-reveal data-delay={i + 1}>
                 <Icon name={p.icon as "cap"} size={28} />
@@ -293,8 +282,7 @@ export default function HomePage() {
           <SectionHeading
             center
             eyebrow="Pourquoi Digit Nexus"
-            title="Un partenaire, toutes les compétences digitales"
-            text="La plupart des entreprises jonglent entre plusieurs prestataires. Nous réunissons tout, pour que rien ne se perde entre les équipes."
+            title="Pourquoi nous ?"
           />
           <div className="why-grid">
             {why.map((w, i) => (
@@ -311,7 +299,7 @@ export default function HomePage() {
       {/* ================= MÉTHODE ================= */}
       <section className="section section--soft">
         <div className="container">
-          <SectionHeading center eyebrow="Notre méthode" title="Un processus rigoureux en 4 étapes" />
+          <SectionHeading center eyebrow="Notre méthode" title="4 étapes simples" />
           <ol className="steps">
             {steps.map((s, i) => (
               <li className="step" key={s.title} data-reveal data-delay={i + 1}>
@@ -327,7 +315,7 @@ export default function HomePage() {
       {/* ================= RÉALISATIONS ================= */}
       <section className="section">
         <div className="container">
-          <SectionHeading center eyebrow="Réalisations" title="Nos dernières créations" text="Identité visuelle, campagnes pour les réseaux sociaux et projets digitaux." />
+          <SectionHeading center eyebrow="Réalisations" title="Nos dernières créations" />
           <div className="work-grid">
             {projects.slice(0, 6).map((p, i) => (
               <WorkCard key={p.title} project={p} delay={(i % 3) + 1} />
@@ -357,34 +345,10 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* ================= TECHNOLOGIES ================= */}
-      <section className="section section--soft">
-        <div className="container">
-          <SectionHeading
-            center
-            eyebrow="Nos outils"
-            title="Les technologies derrière notre travail"
-            text="Des outils modernes et éprouvés, choisis pour leur fiabilité, leur vitesse et leur durée de vie."
-          />
-          <TechStack />
-          <div className="trust-grid">
-            {trust.map((t, i) => (
-              <div className="trust-item" key={t.title} data-reveal data-delay={i + 1}>
-                <Icon name={t.icon} size={22} />
-                <div>
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ================= FAQ ================= */}
       <section className="section">
         <div className="container faq-wrap">
-          <SectionHeading eyebrow="Questions fréquentes" title="Vous vous posez sûrement ces questions" />
+          <SectionHeading eyebrow="Questions fréquentes" title="Vos questions" />
           <Faq items={homeFaq} />
         </div>
       </section>

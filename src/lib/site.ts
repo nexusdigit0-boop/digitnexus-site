@@ -70,10 +70,8 @@ export const stats = [
 export const clients: { name: string; logo: string }[] = [];
 
 export const mission = {
-  mission:
-    "Rendre les outils numériques concrets et rentables pour chaque entrepreneur africain : marketing, technologie et accompagnement, avec des conseils honnêtes et un suivi après la livraison.",
-  vision:
-    "Devenir le partenaire digital de référence des entrepreneurs au Cameroun et en Afrique, de la première publicité jusqu'à la plateforme qui fait tourner leur activité.",
+  mission: "Aider les entrepreneurs africains à gagner avec le numérique.",
+  vision: "Être leur partenaire digital numéro 1.",
 };
 
 export const techStack: { name: string; category: string }[] = [
@@ -103,26 +101,11 @@ export const techStack: { name: string; category: string }[] = [
 ];
 
 export const homeFaq = [
-  {
-    q: "Où intervenez-vous ?",
-    a: "Nous sommes basés au Cameroun et travaillons à distance avec des clients partout en Afrique francophone et au-delà.",
-  },
-  {
-    q: "Combien coûte un projet ?",
-    a: "Chaque projet est chiffré selon vos besoins. Nos tarifs sont adaptés aux PME, start-ups et entrepreneurs ; le devis est gratuit.",
-  },
-  {
-    q: "Comment se déroule le paiement ?",
-    a: "Un acompte de 40 % au démarrage, puis le solde de 60 % à la livraison, conformément au contrat signé ensemble.",
-  },
-  {
-    q: "Le code et les comptes m'appartiennent-ils ?",
-    a: "Oui. Une fois le projet entièrement payé, le site, les fichiers sources et les accès vous sont transférés.",
-  },
-  {
-    q: "Combien de temps pour démarrer ?",
-    a: "Après un premier échange et la validation du devis, nous démarrons en général sous quelques jours.",
-  },
+  { q: "Où êtes-vous ?", a: "Au Cameroun. On travaille aussi à distance partout en Afrique." },
+  { q: "C'est combien ?", a: "Ça dépend du projet. Le devis est gratuit." },
+  { q: "Comment payer ?", a: "40 % au début, 60 % à la livraison." },
+  { q: "Le site sera à moi ?", a: "Oui, après paiement complet." },
+  { q: "Vous commencez quand ?", a: "En quelques jours après validation du devis." },
 ];
 
 /**
@@ -134,7 +117,7 @@ export const homeFaq = [
 export const community = {
   url: "",
   title: "Rejoignez la communauté Digit Nexus",
-  text: "Réunions en ligne, échanges entre entrepreneurs, opportunités et conseils chaque semaine.",
+  text: "Réunions, conseils et opportunités chaque semaine.",
   button: "Rejoindre la communauté",
 };
 

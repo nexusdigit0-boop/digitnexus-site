@@ -16,18 +16,18 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: "bolt", title: "Innovation", text: "IA, data, UX : nous utilisons les outils de pointe au service de vos résultats." },
-  { icon: "target", title: "Résultats", text: "Chaque action a un objectif mesurable et un suivi des indicateurs." },
-  { icon: "shield", title: "Transparence", text: "Cahier des charges, contrat et étapes de validation clairs." },
-  { icon: "users", title: "Communauté", text: "Ensemble, on va plus loin : apprendre, échanger, avancer." },
+  { icon: "bolt", title: "Innovation", text: "IA et outils modernes." },
+  { icon: "target", title: "Résultats", text: "Des objectifs clairs." },
+  { icon: "shield", title: "Transparence", text: "Contrat et étapes claires." },
+  { icon: "users", title: "Communauté", text: "On avance ensemble." },
 ] as const;
 
 // Notre parcours : complétez avec vos vraies dates et étapes.
 const journey = [
-  { step: "Les débuts", text: "Des ingénieurs et des passionnés du digital se réunissent autour d'une idée : rendre le digital rentable pour les entrepreneurs africains." },
-  { step: "L'agence", text: "Lancement des services : stratégie digitale, réseaux sociaux, sites web, branding, monétisation et formations." },
-  { step: "La communauté", text: "Réunions hebdomadaires, échanges et entraide entre entrepreneurs au sein de la communauté Digit Nexus." },
-  { step: "La plateforme", text: "Développement de la plateforme DigitNexus : formation en ligne, boutique et dropshipping." },
+  { step: "Les débuts", text: "Des ingénieurs passionnés se réunissent." },
+  { step: "L'agence", text: "Lancement de nos services." },
+  { step: "La communauté", text: "Réunions et entraide." },
+  { step: "La plateforme", text: "Formation, boutique, dropshipping." },
 ];
 
 export default function AboutPage() {
@@ -36,7 +36,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="À propos"
         title={<>Votre <span className="text-grad">partenaire digital</span> en Afrique</>}
-        text="Une équipe d'ingénieurs et de passionnés du digital, au service de la croissance des entreprises, des professionnels et des créateurs."
+        text="Des ingénieurs au service de votre croissance."
         photo={images.aproposHero}
       />
 
@@ -44,15 +44,8 @@ export default function AboutPage() {
         <div className="container about">
           <div>
             <span className="eyebrow" data-reveal>Notre histoire</span>
-            <h2 data-reveal>Transformer vos idées en succès commerciaux.</h2>
-            <p data-reveal>
-              Notre mission est de transformer vos idées en succès commerciaux grâce à la puissance des technologies
-              numériques, du design et des stratégies de monétisation modernes.
-            </p>
-            <p data-reveal>
-              Alliant rigueur académique, créativité et maîtrise des derniers outils technologiques, nous apportons une
-              vision fraîche, dynamique et axée sur les résultats pour propulser votre activité en ligne.
-            </p>
+            <h2 data-reveal>Transformer vos idées en revenus.</h2>
+            <p data-reveal>Technologie, design et marketing, réunis dans une seule équipe.</p>
             <div className="mv-grid" data-reveal>
               <div className="mv-card">
                 <span className="mv-card__label"><Icon name="target" size={18} /> Mission</span>
@@ -111,7 +104,7 @@ export default function AboutPage() {
             center
             eyebrow="Nos compétences"
             title={`${services.length} domaines d'expertise réunis`}
-            text="Stratégie, création, technologie et accompagnement : une seule équipe pour tout votre digital."
+            text="Une seule équipe pour tout."
           />
           <TechStack />
         </div>
@@ -123,7 +116,7 @@ export default function AboutPage() {
             center
             eyebrow="L'équipe"
             title="Les personnes derrière le travail"
-            text="Stratèges, designers, développeurs et marketeurs travaillent comme une seule équipe. Les profils de l'équipe seront bientôt publiés ici."
+            text="Les profils de l'équipe arrivent bientôt."
           />
         </div>
       </section>

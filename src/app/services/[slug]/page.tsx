@@ -9,6 +9,7 @@ import { site, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Faq } from "@/components/Faq";
+import { SocialHub } from "@/components/SocialHub";
 import { ContactSection } from "@/components/ContactSection";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/ui";
 
@@ -50,6 +51,7 @@ export default async function ServicePage({ params }: Props) {
   const detail = serviceDetails[service.slug];
   const img = images.services[service.slug];
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const isSocial = service.slug === "reseaux-sociaux";
   const message = `Bonjour Digit Nexus, je suis intéressé(e) par votre service « ${service.title} ».`;
 
   const ld = [
@@ -93,8 +95,8 @@ export default async function ServicePage({ params }: Props) {
               <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener">
                 <WhatsAppIcon size={20} /> Demander un devis
               </a>
-              <a className="btn btn--ghost-light" href="#contact">
-                Formulaire de contact
+              <a className="btn btn--ghost-light" href={isSocial ? "#inscription" : "#contact"}>
+                {isSocial ? "S'inscrire" : "Nous écrire"}
               </a>
             </div>
           </div>
@@ -106,8 +108,10 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {isSocial && <SocialHub />}
+
       {/* Problèmes */}
-      {detail && (
+      {detail && !isSocial && (
         <section className="section section--soft">
           <div className="container">
             <SectionHeading center eyebrow="Ça vous parle ?" title="Les problèmes que nous réglons" />
@@ -124,7 +128,7 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       {/* Ce qui est inclus */}
-      {detail && (
+      {detail && !isSocial && (
         <section className="section">
           <div className="container">
             <SectionHeading
@@ -149,7 +153,7 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       {/* Livrables + outils */}
-      <section className="section section--soft">
+      {!isSocial && <section className="section section--soft">
         <div className="container service-detail">
           <div>
             <h2 data-reveal>Ce que vous recevez</h2>
@@ -186,7 +190,7 @@ export default async function ServicePage({ params }: Props) {
             </a>
           </aside>
         </div>
-      </section>
+      </section>}
 
       {/* FAQ */}
       {detail && (
@@ -214,7 +218,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <CtaBand />
-      <ContactSection />
+      {!isSocial && <ContactSection />}
       <JsonLd data={ld} />
     </>
   );
