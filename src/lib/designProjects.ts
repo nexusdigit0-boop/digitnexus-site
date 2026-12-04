@@ -17,10 +17,64 @@ export type DesignProject = {
   cover: string;
   /** Trois repères courts : besoin, idée, résultat. */
   brief: { title: string; text: string }[];
+  /** Texte de présentation affiché sous le carrousel (un élément = un paragraphe). */
+  story?: string[];
+  /** `true` = marque imaginée pour montrer notre travail (ce n'est pas un client). */
+  concept?: boolean;
   slides: Slide[];
 };
 
+const img = (name: string) => `/images/realisations/${name}.webp`;
+
 export const designProjects: DesignProject[] = [
+  {
+    slug: "mboa-cafe",
+    title: "Mboa Café",
+    tag: "Image de marque · Café",
+    summary: "Un café d'ici, avec une image qui donne envie de s'asseoir.",
+    cover: img("mboa-4-paquet"),
+    concept: true,
+    brief: [
+      { title: "Besoin", text: "Se distinguer au rayon et sur les réseaux." },
+      { title: "Idée", text: "Un grain de café qui se lève comme le soleil." },
+      { title: "Résultat", text: "Logo, couleurs, paquet, affiche et publication." },
+    ],
+    story: [
+      "« Mboa » veut dire « chez nous » en douala. Nous sommes partis de là : un café qu'on reconnaît comme on reconnaît la maison.",
+      "Le brun rappelle la torréfaction, l'orange le matin qui commence. Sur le paquet, l'étiquette en forme d'arche se repère de loin, même sur une étagère chargée.",
+    ],
+    slides: [
+      { label: "Logo", image: img("mboa-1-logo") },
+      { label: "Couleurs et polices", image: img("mboa-2-identite") },
+      { label: "Affiche", image: img("mboa-3-affiche") },
+      { label: "Paquet", image: img("mboa-4-paquet") },
+      { label: "Publication", image: img("mboa-5-reseaux") },
+    ],
+  },
+  {
+    slug: "nene-karite",
+    title: "Néné Karité",
+    tag: "Image de marque · Beauté",
+    summary: "Un beurre de karité présenté avec la douceur qu'il mérite.",
+    cover: img("karite-3-affiche"),
+    concept: true,
+    brief: [
+      { title: "Besoin", text: "Inspirer confiance dès le premier regard." },
+      { title: "Idée", text: "Une goutte d'or et une feuille : la matière et la nature." },
+      { title: "Résultat", text: "Logo, couleurs, pot, affiche et story." },
+    ],
+    story: [
+      "Le karité, beaucoup de familles le connaissent depuis toujours. La marque ne cherche pas à en faire trop : elle montre la peau, la matière et la lumière.",
+      "Des tons chauds, une écriture calme, un pot sobre à couvercle doré. Chaque support reste lisible sur un petit écran de téléphone.",
+    ],
+    slides: [
+      { label: "Logo", image: img("karite-1-logo") },
+      { label: "Couleurs et polices", image: img("karite-2-identite") },
+      { label: "Affiche", image: img("karite-3-affiche") },
+      { label: "Pot", image: img("karite-4-pot") },
+      { label: "Story", image: img("karite-5-story") },
+    ],
+  },
   {
     slug: "identite-digit-nexus",
     title: "Identité Digit Nexus",

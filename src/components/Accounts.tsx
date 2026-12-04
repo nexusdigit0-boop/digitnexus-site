@@ -44,6 +44,7 @@ function AccountCard({ a }: { a: Account }) {
           <span className="account__net" style={{ color: net.color === "#111827" ? "inherit" : net.color }}><NetworkIcon id={a.network} size={15} /> {net.name}</span>
         </div>
       </header>
+      {a.about && <p className="account__about">{a.about}</p>}
       {last && (
         <p className="account__total">
           <strong>{nf(last.followers)}</strong> abonnés
@@ -62,8 +63,8 @@ function AccountCard({ a }: { a: Account }) {
         </div>
       )}
       <div className="account__actions">
-        {a.url && <a className="btn btn--outline" href={a.url} target="_blank" rel="noopener">Voir le compte</a>}
-        <Link className="btn btn--primary" href="/contact/">Je veux pareil <Icon name="arrow" size={16} /></Link>
+        {a.url && <a className="btn btn--primary" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> Voir la page {net.name}</a>}
+        <Link className="btn btn--outline" href="/contact/">Je veux pareil <Icon name="arrow" size={16} /></Link>
       </div>
     </article>
   );

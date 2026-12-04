@@ -35,6 +35,16 @@ export type SiteImage = {
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
 
 export const images = {
+  // ---------------------------------------------------------------- MARQUES CONCEPT
+  /** Photos utilisées dans les maquettes des marques concept (page Réalisations → Design). */
+  maquettes: [
+    { src: "/images/realisations/mboa-3-affiche.webp", alt: "Maquette Mboa Café : affiche", credit: unsplash("lsmu0rUhUOk") },
+    { src: "/images/realisations/mboa-4-paquet.webp", alt: "Maquette Mboa Café : paquet", credit: unsplash("Y6O6PHJRQms") },
+    { src: "/images/realisations/mboa-5-reseaux.webp", alt: "Maquette Mboa Café : publication", credit: unsplash("KXA12rXhQE8") },
+    { src: "/images/realisations/karite-3-affiche.webp", alt: "Maquette Néné Karité : affiche", credit: unsplash("QS9ZX5UnS14") },
+    { src: "/images/realisations/karite-5-story.webp", alt: "Maquette Néné Karité : story", credit: unsplash("O3D_mUpZzcM") },
+  ],
+
   // ---------------------------------------------------------------- ACCUEIL
   /** Photo de FOND de tout le haut de la page d'accueil (derrière le titre). Idéalement une photo large et plutôt sombre. */
   accueilFond: {

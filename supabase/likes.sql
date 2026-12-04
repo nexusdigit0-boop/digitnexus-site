@@ -8,6 +8,8 @@ create table if not exists public.project_likes (
 
 -- Un projet = une ligne. Ajoutez une ligne quand vous créez un nouveau projet design.
 insert into public.project_likes (slug) values
+  ('mboa-cafe'),
+  ('nene-karite'),
   ('identite-digit-nexus'),
   ('communaute-digit-nexus'),
   ('affiches-publicitaires')

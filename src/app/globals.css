@@ -1131,3 +1131,20 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .like-count { display: block; margin-top: -4px; font-size: 13px; color: var(--muted); }
 .like-count:empty { display: none; }
 .like-badge { min-width: 22px; padding: 0 7px; border-radius: 999px; background: #ff4d6d; color: #fff; font-size: 12px; line-height: 20px; }
+.account__about { color: var(--muted); font-size: 14px; }
+
+/* ---------- Présentation d'un projet et avis du visiteur ---------- */
+.project__main { display: grid; gap: 28px; min-width: 0; }
+.project__story { display: grid; gap: 12px; }
+.project__story h2 { font-size: 22px; }
+.project__story p { color: var(--muted); line-height: 1.75; }
+.project__story small { color: var(--muted); font-size: 13px; opacity: 0.85; }
+#avis { scroll-margin-top: var(--header-h); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 0; border: 0; }
+.choices legend { margin-bottom: 10px; font-weight: 600; font-size: 14px; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choices span { display: block; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+.choices label:hover span { border-color: var(--teal); }
+.choices input:checked + span { background: var(--grad); border-color: transparent; color: #fff; }
+.choices input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }

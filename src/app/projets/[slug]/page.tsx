@@ -6,7 +6,7 @@ import { site, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { LikeButton } from "@/components/LikeButton";
 import { ProjectCards } from "@/components/ProjectCards";
-import { ProblemForm } from "@/components/ProblemForm";
+import { OpinionForm } from "@/components/OpinionForm";
 import { Carousel } from "./Carousel";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
           <nav className="breadcrumb" aria-label="Fil d'Ariane">
             <Link href="/realisations/#design">Réalisations · Design</Link> / <span>{p.title}</span>
           </nav>
-          <span className="pill"><b>Projet</b> {p.tag}</span>
+          <span className="pill"><b>{p.concept ? "Projet concept" : "Projet"}</b> {p.tag}</span>
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
         </div>
@@ -48,7 +48,16 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className="section">
         <div className="container project">
-          <Carousel slides={p.slides} />
+          <div className="project__main">
+            <Carousel slides={p.slides} />
+            {p.story && (
+              <div className="project__story">
+                <h2>L'idée derrière</h2>
+                {p.story.map((t) => <p key={t}>{t}</p>)}
+                {p.concept && <small>Marque imaginée par Digit Nexus pour montrer notre façon de travailler.</small>}
+              </div>
+            )}
+          </div>
           <aside className="project__side">
             <ol className="project__brief">
               {p.brief.map((b, i) => (
@@ -61,8 +70,9 @@ export default async function ProjectPage({ params }: Props) {
             <div className="project__react">
               <strong>Ce projet vous plaît ?</strong>
               <LikeButton slug={p.slug} />
-              <a className="btn btn--primary" href={whatsappLink(`Bonjour Digit Nexus, j'aime le projet « ${p.title} » et je veux un design comme ça.\n${url}`)} target="_blank" rel="noopener">
-                <WhatsAppIcon size={20} /> Je veux le même
+              <a className="btn btn--outline" href="#avis">Donner mon avis</a>
+              <a className="btn btn--primary" href={whatsappLink(`Bonjour Digit Nexus, je veux parler du projet « ${p.title} ».\n${url}`)} target="_blank" rel="noopener">
+                <WhatsAppIcon size={20} /> En parler avec vous
               </a>
               <a className="btn btn--outline" href={`https://wa.me/?text=${encodeURIComponent(`${p.title} — ${url}`)}`} target="_blank" rel="noopener">
                 Partager <Icon name="arrow" size={16} />
@@ -72,14 +82,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
+      <OpinionForm title={p.title} url={url} />
+
       <section className="section section--soft">
         <div className="container">
           <div className="heading heading--center"><h2>Autres projets</h2></div>
           <ProjectCards exclude={p.slug} />
         </div>
       </section>
-
-      <ProblemForm topic={`Design : ${p.title}`} ideas={["Je veux un logo", "Je veux des flyers", "Je veux des visuels pour mes réseaux"]} />
     </>
   );
 }
