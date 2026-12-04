@@ -1,0 +1,8 @@
+DOSSIER POUR VOS VIDÉOS
+=======================
+1. Copiez ici vos vidéos en .mp4 (noms sans espace ni accent : presentation.mp4).
+   Idéal : moins de 30 Mo par vidéo (GitHub refuse au-delà de 100 Mo).
+   Pour les grosses vidéos : mettez-les sur YouTube et utilisez  youtube: "identifiant".
+2. Ouvrez src/lib/projects.ts, section VIDÉOS, copiez l'exemple et changez le titre et le chemin :
+       video: "/videos/presentation.mp4",
+3. Publiez :  git add .  puis  git commit -m "Nouvelle vidéo"  puis  git push

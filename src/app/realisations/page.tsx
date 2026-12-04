@@ -4,9 +4,9 @@ import { images } from "@/lib/images";
 import { Portfolio } from "./Portfolio";
 
 export const metadata: Metadata = {
-  title: "Réalisations : branding, campagnes réseaux sociaux et projets web",
+  title: "Réalisations : développement, design, campagnes, vidéos et IA",
   description:
-    "Découvrez les réalisations de Digit Nexus : identité visuelle, campagnes pour les réseaux sociaux, animation de communauté et plateforme digitale.",
+    "Découvrez les réalisations de Digit Nexus : développement web et plateforme, design de logos et flyers, campagnes sur les réseaux sociaux, vidéos et développement avec l'IA.",
   alternates: { canonical: "/realisations/" },
 };
 
@@ -16,7 +16,7 @@ export default function RealisationsPage() {
       <PageHero
         eyebrow="Réalisations"
         title={<>Des créations qui <span className="text-grad">marquent les esprits</span></>}
-        text="Une sélection de nos projets : identité visuelle, campagnes, animation de communauté et plateformes digitales."
+        text="Développement, design, campagnes, vidéos et intelligence artificielle : choisissez une section pour découvrir nos travaux."
         photo={images.realisationsHero}
       />
       <section className="section">
