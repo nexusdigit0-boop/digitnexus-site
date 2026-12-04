@@ -4,13 +4,18 @@ import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { images } from "@/lib/images";
 import { clients, community, communityLink, homeFaq, mission, stats, whatsappLink } from "@/lib/site";
-import { Icon } from "@/components/Icon";
+import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
 import { ContactSection } from "@/components/ContactSection";
 import { CtaBand, SectionHeading } from "@/components/ui";
 
+const marqueeItems = [
+  "Stratégie digitale", "Réseaux sociaux", "Meta Ads", "Google Ads", "Sites vitrines", "E-commerce",
+  "Mobile Money", "Landing pages", "Branding", "Création de contenu", "Monétisation", "Formations",
+  "Intelligence artificielle", "Networking",
+];
 
 const why = [
   { icon: "bolt", title: "Innovation", text: "IA et outils modernes." },
@@ -46,6 +51,8 @@ export default function HomePage() {
       {/* ================= HERO ================= */}
       <section className="hero hero--photo">
         <Image className="hero__bg" src={images.accueilFond.src} alt="" fill priority sizes="100vw" />
+        <div className="hero__grid-bg" aria-hidden="true" />
+        <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">
           <div>
             <span className="pill" data-reveal>
@@ -80,11 +87,47 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Photo */}
+          {/* Photo + cartes animées */}
           <div className="hero-visual" data-reveal data-delay="2">
             <div className="hero-photo">
               <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 960px) 100vw, 560px" />
             </div>
+            <div className="hcard hcard--chart" aria-hidden="true">
+              <strong>Visibilité en ligne</strong>
+              Portée de vos campagnes
+              <div className="bars">
+                <i style={{ height: "35%" }} /><i style={{ height: "50%" }} /><i style={{ height: "42%" }} />
+                <i style={{ height: "65%" }} /><i style={{ height: "58%" }} /><i style={{ height: "80%" }} />
+                <i style={{ height: "95%" }} />
+              </div>
+            </div>
+            <div className="hcard hcard--msg" aria-hidden="true">
+              <div className="wa">
+                <span><WhatsAppIcon size={18} /></span>
+                <div>
+                  <strong>Nouveau client</strong>
+                  <span className="dot-live" />« Je veux un devis »
+                </div>
+              </div>
+            </div>
+            <div className="hcard hcard--score" aria-hidden="true">
+              <div className="score-wrap">
+                <div className="score-ring" />
+                <span>A+</span>
+              </div>
+              <div>
+                <strong>Performance</strong>
+                SEO & vitesse
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee__track">
+            {[...marqueeItems, ...marqueeItems].map((item, i) => (
+              <span className="marquee__item" key={i}>{item}</span>
+            ))}
           </div>
         </div>
       </section>
