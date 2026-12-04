@@ -94,7 +94,7 @@ export function ContactForm() {
         <button type="submit" name="via" value="whatsapp" className="btn btn--primary">
           <WhatsAppIcon size={20} /> Envoyer via WhatsApp
         </button>
-        <button type="submit" name="via" value="email" className="btn btn--outline">
+        <button type="submit" name="via" value="email" className="btn btn--primary btn--email">
           <Icon name="mail" size={20} /> Envoyer par e-mail
         </button>
       </div>
