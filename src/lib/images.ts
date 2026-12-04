@@ -34,6 +34,17 @@ export type SiteImage = {
 
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
 
+/**
+ * VIDÉO DE FOND DE L'ACCUEIL. Mettez le fichier dans public/videos/ puis indiquez son chemin.
+ * Conseils : MP4, 1280 × 720, 8 à 15 secondes, moins de 3 Mo, sans son.
+ * `src: ""` = pas de vidéo (la photo `accueilFond` reste affichée).
+ */
+export const heroVideo: { src: string; credit: string | null } = {
+  src: "/videos/fond-accueil.mp4",
+  /** Pexels (licence gratuite, usage commercial autorisé). */
+  credit: "https://www.pexels.com/video/colorful-code-on-dark-background-34268861/",
+};
+
 export const images = {
   // ---------------------------------------------------------------- MARQUES CONCEPT
   /** Photos utilisées dans les maquettes des marques concept (page Réalisations → Design). */

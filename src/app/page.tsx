@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
-import { images } from "@/lib/images";
+import { heroVideo, images } from "@/lib/images";
+import { HeroVideo } from "@/components/HeroVideo";
 import { clients, community, communityLink, homeFaq, stats, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -42,6 +43,7 @@ export default function HomePage() {
       {/* ================= HERO ================= */}
       <section className="hero hero--photo">
         <Image className="hero__bg" src={images.accueilFond.src} alt="" fill priority sizes="100vw" />
+        <HeroVideo src={heroVideo.src} />
         <div className="hero__grid-bg" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">
