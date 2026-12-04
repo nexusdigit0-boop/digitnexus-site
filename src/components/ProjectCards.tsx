@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 import { useLike } from "./LikeButton";
 
 function Card({ p }: { p: DesignProject }) {
-  const [liked, toggle] = useLike(p.slug);
+  const [liked, toggle, count] = useLike(p.slug);
   const behind = p.slides.filter((s): s is Extract<typeof s, { image: string }> => "image" in s && s.image !== p.cover).slice(0, 2);
   return (
     <article className="pcard">
@@ -23,6 +23,7 @@ function Card({ p }: { p: DesignProject }) {
         <div className="pcard__actions">
           <button type="button" className={`like-btn like-btn--small ${liked ? "is-liked" : ""}`} aria-pressed={liked} onClick={toggle}>
             <Icon name="heart" size={18} /> {liked ? "Aimé" : "J'aime"}
+            {count ? <b className="like-badge">{count}</b> : null}
           </button>
           <Link className="service-card__link" href={`/projets/${p.slug}/`}>
             {p.slides.length} modèles <Icon name="arrow" size={16} />

@@ -1128,3 +1128,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .mock--palette { padding: 6%; gap: 3%; }
 .carousel__thumbs .mock--palette { padding: 7px; gap: 5px; }
 .carousel__thumbs .mock--palette div { padding: 0; border-radius: 5px; }
+.like-count { display: block; margin-top: -4px; font-size: 13px; color: var(--muted); }
+.like-count:empty { display: none; }
+.like-badge { min-width: 22px; padding: 0 7px; border-radius: 999px; background: #ff4d6d; color: #fff; font-size: 12px; line-height: 20px; }

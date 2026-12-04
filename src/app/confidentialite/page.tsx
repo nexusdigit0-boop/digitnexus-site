@@ -47,6 +47,13 @@ export default function PrivacyPage() {
             les visiteurs.
           </p>
 
+          <h2>Bouton « J&apos;aime »</h2>
+          <p>
+            Votre choix est mémorisé dans votre navigateur. Si un compteur public est affiché, nous enregistrons
+            uniquement le nombre total de « J&apos;aime » par projet, sans nom ni identifiant. Le service d&apos;hébergement
+            de ce compteur (Supabase) traite techniquement l&apos;adresse IP de la requête.
+          </p>
+
           <h2>Liens externes</h2>
           <p>
             Les boutons WhatsApp, Facebook et LinkedIn vous dirigent vers ces services, qui appliquent leurs propres politiques
