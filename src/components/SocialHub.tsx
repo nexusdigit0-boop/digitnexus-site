@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { useRef, useState, type FormEvent } from "react";
 import { networks, priceLabel, type NetworkId } from "@/lib/social";
 import { communityLink, site, whatsappLink } from "@/lib/site";
@@ -84,6 +86,11 @@ export function SocialHub() {
             <div className="offer-grid">
               {network.offers.map((o) => (
                 <article className="offer-card" key={o.title}>
+                  {images.offres[o.title] && (
+                    <div className="offer-card__media">
+                      <Image src={images.offres[o.title].src} alt={images.offres[o.title].alt} width={960} height={600} sizes="(max-width: 760px) 100vw, 33vw" />
+                    </div>
+                  )}
                   <span className={`offer-card__kind offer-card__kind--${o.kind}`}>
                     <Icon name={o.kind === "formation" ? "cap" : "spark"} size={15} />
                     {o.kind === "formation" ? "Formation" : "Création"}

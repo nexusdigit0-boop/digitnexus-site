@@ -104,6 +104,27 @@ export const images = {
     credit: unsplash("lFQa4NIEisI"),
   },
 
+  // ------------------------------------------ OFFRES (réseaux sociaux et formations)
+  // La clé = le titre exact de l'offre dans src/lib/social.ts
+  offres: {
+    "Chatbot WhatsApp": { src: "/images/photos/reseaux-sociaux.webp", alt: "Jeune femme souriante qui échange sur son téléphone", credit: unsplash("aCAxMbGlr2A") },
+    "Système de vente WhatsApp": { src: "/images/photos/offre-vente-whatsapp.webp", alt: "Commerçante qui sert un client dans sa boutique", credit: unsplash("g0-VSbPrOnc") },
+    "Vendre sur WhatsApp Business": { src: "/images/photos/offre-formation-whatsapp.webp", alt: "Commerçante souriante dans sa boutique de vêtements", credit: unsplash("UZCqtOcY8b4") },
+    "Publicité Facebook": { src: "/images/photos/offre-pub-facebook.webp", alt: "Entrepreneur qui prépare une publicité sur son ordinateur", credit: unsplash("e8etaVo85AY") },
+    "Page professionnelle": { src: "/images/photos/offre-page-pro.webp", alt: "Entrepreneur souriant devant son ordinateur portable", credit: unsplash("AN-KeZQcGTE") },
+    "Meta Business Suite": { src: "/images/photos/offre-meta-business.webp", alt: "Jeune homme qui travaille sur son ordinateur", credit: unsplash("DSj40n6beGk") },
+    "Visuels et Reels": { src: "/images/photos/smartphone-contenu.webp", alt: "Créatrice qui consulte ses contenus sur son téléphone", credit: unsplash("PF6JfGfmqOI") },
+    "Gestion de compte": { src: "/images/photos/offre-gestion-compte.webp", alt: "Jeune femme élégante en plein air", credit: unsplash("YTJPRLahCgw") },
+    "Gagner des abonnés": { src: "/images/photos/offre-abonnes.webp", alt: "Jeune femme qui prend une photo avec son téléphone dans un parc", credit: unsplash("LnuzzFNMR3Y") },
+    "Vidéos avec l'IA": { src: "/images/photos/offre-video-ia.webp", alt: "Logiciel de montage vidéo sur un grand écran", credit: unsplash("l82NzBSYbj0") },
+    "Créer des vidéos au téléphone": { src: "/images/photos/offre-reels.webp", alt: "Créatrice souriante qui se filme avec son téléphone", credit: unsplash("hia6L60e0VA") },
+    "Chaîne et miniatures": { src: "/images/photos/offre-chaine.webp", alt: "Créateur dans son studio d'enregistrement", credit: unsplash("6WFmJVDuHTI") },
+    "Lancer sa chaîne": { src: "/images/photos/offre-lancer-chaine.webp", alt: "Vidéaste qui règle sa caméra", credit: unsplash("FZWSCL1blqc") },
+    "Profil professionnel": { src: "/images/photos/offre-linkedin-profil.webp", alt: "Professionnel souriant en veste bleue", credit: unsplash("4r3-MYMDPqA") },
+    "Trouver des contrats": { src: "/images/photos/offre-contrats.webp", alt: "Deux professionnels en discussion d'affaires", credit: unsplash("U7zb_4mTVPQ") },
+    "Pack Marketing digital complet": { src: "/images/photos/etudiants-plein-air.webp", alt: "Jeunes en formation sur leurs ordinateurs", credit: unsplash("vWqBjWbc_H4") },
+  } as Record<string, SiteImage>,
+
   // -------------------------------------------- UNE PHOTO PAR SERVICE
   // (la clé doit être exactement le « slug » du service dans services.ts)
   services: {

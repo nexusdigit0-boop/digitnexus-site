@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { fullCourse, networks } from "@/lib/social";
 import { whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "./Icon";
@@ -16,7 +18,12 @@ export function FormationPrices() {
         <div className="offer-grid">
           {courses.map((c) => (
             <article className={`offer-card ${c.tag === "Complet" ? "offer-card--full" : ""}`} key={c.title}>
-              <span className="offer-card__kind">
+              {images.offres[c.title] && (
+                    <div className="offer-card__media">
+                      <Image src={images.offres[c.title].src} alt={images.offres[c.title].alt} width={960} height={600} sizes="(max-width: 760px) 100vw, 33vw" />
+                    </div>
+                  )}
+                  <span className="offer-card__kind">
                 <Icon name="cap" size={15} /> {c.tag}
               </span>
               <h4>{c.title}</h4>
