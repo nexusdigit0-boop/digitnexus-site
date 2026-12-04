@@ -21,19 +21,19 @@ export function SlideView({ slide, thumb = false }: { slide: Slide; thumb?: bool
   if (slide.mockup === "carte")
     return (
       <div className="mock mock--carte">
-        <div className="mock-card mock-card--back"><img src="/images/logo-clair.png" alt="" /></div>
+        <div className="mock-card mock-card--back"><img src="/images/logo-clair.webp" alt="" /></div>
         <div className="mock-card mock-card--front">
-          <img src="/images/logo.png" alt="" />
+          <img src="/images/logo.webp" alt="" />
           <span>{site.phoneDisplay}<br />{site.email}</span>
         </div>
       </div>
     );
   if (slide.mockup === "sombre")
-    return <div className="mock mock--sombre"><img src="/images/logo-clair.png" alt={thumb ? "" : slide.label} /></div>;
+    return <div className="mock mock--sombre"><img src="/images/logo-clair.webp" alt={thumb ? "" : slide.label} /></div>;
   return (
     <div className="mock mock--app">
       <div className="mock-phone">
-        <div className="mock-icon"><img src="/images/logo-mark.png" alt={thumb ? "" : slide.label} /></div>
+        <div className="mock-icon"><img src="/images/logo-mark.webp" alt={thumb ? "" : slide.label} /></div>
         <span>Digit Nexus</span>
       </div>
     </div>

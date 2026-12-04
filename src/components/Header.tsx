@@ -54,8 +54,8 @@ export function Header() {
     <header className={`header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container header__inner">
         <Link href="/" className="header__logo" aria-label="Digit Nexus — accueil">
-          <Image className="logo-for-light" src="/images/logo.png" alt="Digit Nexus" width={438} height={121} priority />
-          <Image className="logo-for-dark" src="/images/logo-clair.png" alt="Digit Nexus" width={438} height={121} priority />
+          <Image className="logo-for-light" src="/images/logo.webp" alt="Digit Nexus" width={438} height={121} priority />
+          <Image className="logo-for-dark" src="/images/logo-clair.webp" alt="Digit Nexus" width={438} height={121} priority />
         </Link>
 
         <nav className={`nav ${open ? "is-open" : ""}`} aria-label="Navigation principale">

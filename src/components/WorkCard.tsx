@@ -21,7 +21,7 @@ export function WorkCard({
     <Image src={project.image} alt={project.title} width={800} height={600} loading="lazy" />
   ) : (
     <div className="work-card__placeholder">
-      <Image src="/images/logo-mark.png" alt="" width={200} height={200} />
+      <Image src="/images/logo-mark.webp" alt="" width={200} height={200} />
     </div>
   );
 

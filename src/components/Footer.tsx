@@ -14,7 +14,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           {/* Version claire du logo, faite pour les fonds sombres */}
-          <Image src="/images/logo-clair.png" alt="Digit Nexus" width={438} height={121} className="footer__logo" />
+          <Image src="/images/logo-clair.webp" alt="Digit Nexus" width={438} height={121} className="footer__logo" />
           <p>
             Plus qu&apos;une présence, une performance au service de votre croissance. Stratégie, création,
             technologie et accompagnement pour entrepreneurs et entreprises.
