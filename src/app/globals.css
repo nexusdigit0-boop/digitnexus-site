@@ -1046,3 +1046,85 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .account__captures small { display: block; font-size: 11.5px; color: var(--muted); text-align: center; }
 .account__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 860px) { .accounts { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   PROJETS DESIGN : cartes empilées, carrousel et « J'aime »
+   ========================================================================== */
+.pcard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; justify-content: center; }
+.pcard { display: flex; flex-direction: column; gap: 18px; }
+.pcard__stack { position: relative; display: block; aspect-ratio: 1; margin: 0 12px; }
+.pcard__sheet { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--navy-900); transition: transform 0.5s var(--ease); }
+.pcard__sheet img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pcard__sheet:nth-child(1):not(.pcard__sheet--top) { transform: rotate(-5deg); }
+.pcard__sheet:nth-child(2):not(.pcard__sheet--top) { transform: rotate(5deg); }
+.pcard__stack:hover .pcard__sheet:nth-child(1):not(.pcard__sheet--top) { transform: rotate(-11deg) translateX(-14px); }
+.pcard__stack:hover .pcard__sheet:nth-child(2):not(.pcard__sheet--top) { transform: rotate(11deg) translateX(14px); }
+.pcard__stack:hover .pcard__sheet--top { transform: translateY(-8px) scale(1.02); }
+.pcard__body { text-align: center; display: grid; justify-items: center; gap: 8px; }
+.pcard__body h3 { font-size: 19px; }
+.pcard__body .work-card__platform { margin: 6px 0 0; }
+.pcard__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+.like-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; transition: transform 0.2s var(--ease), border-color 0.2s, color 0.2s; }
+.like-btn:hover { border-color: #ff4d6d; transform: translateY(-2px); }
+.like-btn.is-liked { border-color: #ff4d6d; color: #ff4d6d; }
+.like-btn.is-liked svg { fill: currentColor; animation: pop 0.45s var(--ease); }
+.like-btn--small { padding: 8px 16px; font-size: 14px; }
+@keyframes pop { 40% { transform: scale(1.5); } }
+.project-hero { padding-bottom: 60px; }
+.project { display: grid; grid-template-columns: 1.7fr 1fr; gap: 36px; align-items: start; }
+.carousel { min-width: 0; }
+.carousel__stage { position: relative; overflow: hidden; border-radius: 24px; background: var(--bg-soft); border: 1px solid var(--line); }
+.carousel__track { display: flex; transition: transform 0.55s var(--ease); }
+.carousel__track figure { flex: 0 0 100%; margin: 0; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.carousel__track figure > img { width: 100%; height: 100%; object-fit: contain; }
+.carousel__nav { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(6, 20, 40, 0.75); color: #fff; }
+.carousel__nav:hover { background: var(--teal-600); }
+.carousel__nav--prev { left: 12px; }
+.carousel__nav--prev svg { transform: rotate(180deg); }
+.carousel__nav--next { right: 12px; }
+.carousel__caption { text-align: center; margin: 14px 0; color: var(--muted); font-size: 14px; }
+.carousel__caption strong { color: var(--text); }
+.carousel__thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 4px; }
+.carousel__thumbs button { flex: 0 0 82px; aspect-ratio: 1; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: var(--bg-soft); opacity: 0.65; transition: opacity 0.2s, border-color 0.2s; }
+.carousel__thumbs button.is-active { opacity: 1; border-color: var(--teal); }
+.carousel__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.project__side { display: grid; gap: 22px; position: sticky; top: calc(var(--header-h) + 20px); }
+.project__brief { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.project__brief li { display: flex; gap: 14px; padding: 16px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); }
+.project__brief li::marker { content: none; }
+.project__brief li > span { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 700; font-size: 13px; }
+.project__brief p { color: var(--muted); font-size: 14px; }
+.project__react { display: grid; gap: 12px; padding: 22px; border-radius: var(--radius); border: 2px solid var(--teal); background: var(--surface); text-align: center; }
+/* Maquettes dessinées */
+.mock { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; overflow: hidden; container-type: inline-size; }
+.mock--palette { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 3cqi; padding: 6cqi; background: #fff; place-items: stretch; }
+.mock--palette div { border-radius: 3cqi; padding: 4cqi; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid #e2e9f1; }
+.mock--palette strong { font-size: 4.5cqi; }
+.mock--palette small { font-size: 3.4cqi; opacity: 0.85; text-transform: uppercase; }
+.mock--palette p { grid-column: 1 / -1; font-size: 11cqi; font-weight: 800; color: #0b1f3a; line-height: 1.1; }
+.mock--palette p span { font-size: 5cqi; font-weight: 500; color: #55667f; }
+.mock--carte { position: relative; background: linear-gradient(135deg, #e8f0f7, #cfdde9); }
+.mock-card { position: absolute; width: 66%; aspect-ratio: 1.75; border-radius: 2.5cqi; box-shadow: 0 4cqi 8cqi -2cqi rgba(6, 20, 40, 0.45); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3cqi; }
+.mock-card--back { background: #0b1f3a; transform: translate(-14%, -42%) rotate(-9deg); }
+.mock-card--front { background: #fff; transform: translate(12%, 34%) rotate(6deg); }
+.mock-card img { width: 70%; }
+.mock-card span { font-size: 2.8cqi; color: #0b1f3a; text-align: center; line-height: 1.5; }
+.mock--sombre { background: radial-gradient(circle at 70% 25%, #1a3a66, #061428 70%); }
+.mock--sombre img { width: 76%; }
+.mock--app { background: linear-gradient(135deg, #1fb5b0, #0a6fb8); }
+.mock-phone { display: grid; justify-items: center; gap: 4cqi; color: #fff; font-weight: 600; font-size: 5cqi; }
+.mock-icon { width: 38cqi; height: 38cqi; border-radius: 9cqi; background: #fff; display: grid; place-items: center; box-shadow: 0 5cqi 10cqi -3cqi rgba(6, 20, 40, 0.6); }
+.mock-icon img { width: 74%; }
+@media (max-width: 960px) { .project { grid-template-columns: 1fr; } .project__side { position: static; } .pcard-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .pcard-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; } .carousel__nav { width: 38px; height: 38px; } }
+/* Maquettes : remplissent toujours leur cadre, y compris en miniature */
+.carousel__track figure, .carousel__thumbs button { position: relative; }
+.carousel__track figure > .mock, .carousel__thumbs .mock { position: absolute; inset: 0; }
+.carousel__thumbs .mock--sombre img { width: 84%; height: auto; object-fit: contain; }
+.carousel__thumbs .mock--carte .mock-card img { width: 70%; height: auto; object-fit: contain; }
+.carousel__thumbs .mock--carte .mock-card span, .carousel__thumbs .mock-phone span, .carousel__thumbs .mock--palette strong, .carousel__thumbs .mock--palette small, .carousel__thumbs .mock--palette p { display: none; }
+.carousel__thumbs .mock--palette { grid-template-rows: 1fr 1fr; }
+.carousel__thumbs .mock--app img { width: 74%; height: auto; object-fit: contain; }
+.mock--palette { padding: 6%; gap: 3%; }
+.carousel__thumbs .mock--palette { padding: 7px; gap: 5px; }
+.carousel__thumbs .mock--palette div { padding: 0; border-radius: 5px; }

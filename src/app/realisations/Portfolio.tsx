@@ -6,6 +6,7 @@ import { whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { WorkCard } from "@/components/WorkCard";
 import { Accounts } from "@/components/Accounts";
+import { ProjectCards } from "@/components/ProjectCards";
 import { accounts } from "@/lib/accounts";
 
 const countOf = (id: SectionId) => projects.filter((p) => p.section === id).length;
@@ -57,6 +58,7 @@ export function Portfolio() {
           const n = countOf(s.id);
           const label =
             s.id === "ia" ? "Notre méthode"
+            : s.id === "design" ? `${n} projets`
             : s.id === "reseaux" ? (accounts.length ? `${accounts.length} compte${accounts.length > 1 ? "s" : ""}` : "Bientôt")
             : n === 0 ? "Bientôt" : `${n} réalisation${n > 1 ? "s" : ""}`;
           return (
@@ -104,7 +106,9 @@ export function Portfolio() {
                 </ol>
               )}
 
-              {list.length > 0 && (
+              {s.id === "design" && <ProjectCards />}
+
+              {s.id !== "design" && list.length > 0 && (
                 <div className={`work-grid ${s.id === "videos" ? "work-grid--video" : ""}`}>
                   {list.map((p) => {
                     const index = gallery.findIndex((g) => g.title === p.title);

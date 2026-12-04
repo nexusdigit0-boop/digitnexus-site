@@ -1,0 +1,85 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { designProjects, getDesignProject } from "@/lib/designProjects";
+import { site, whatsappLink } from "@/lib/site";
+import { Icon, WhatsAppIcon } from "@/components/Icon";
+import { LikeButton } from "@/components/LikeButton";
+import { ProjectCards } from "@/components/ProjectCards";
+import { ProblemForm } from "@/components/ProblemForm";
+import { Carousel } from "./Carousel";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return designProjects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = getDesignProject((await params).slug);
+  if (!p) return {};
+  return {
+    title: `${p.title} — projet design`,
+    description: p.summary,
+    alternates: { canonical: `/projets/${p.slug}/` },
+    openGraph: { title: `${p.title} | ${site.name}`, description: p.summary, url: `/projets/${p.slug}/`, images: [{ url: p.cover }] },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const p = getDesignProject((await params).slug);
+  if (!p) notFound();
+  const url = `${site.url}/projets/${p.slug}/`;
+
+  return (
+    <>
+      <section className="page-hero project-hero">
+        <div className="hero__glow" aria-hidden="true" />
+        <div className="container page-hero__inner">
+          <nav className="breadcrumb" aria-label="Fil d'Ariane">
+            <Link href="/realisations/#design">Réalisations · Design</Link> / <span>{p.title}</span>
+          </nav>
+          <span className="pill"><b>Projet</b> {p.tag}</span>
+          <h1>{p.title}</h1>
+          <p>{p.summary}</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container project">
+          <Carousel slides={p.slides} />
+          <aside className="project__side">
+            <ol className="project__brief">
+              {p.brief.map((b, i) => (
+                <li key={b.title}>
+                  <span>0{i + 1}</span>
+                  <div><strong>{b.title}</strong><p>{b.text}</p></div>
+                </li>
+              ))}
+            </ol>
+            <div className="project__react">
+              <strong>Ce projet vous plaît ?</strong>
+              <LikeButton slug={p.slug} />
+              <a className="btn btn--primary" href={whatsappLink(`Bonjour Digit Nexus, j'aime le projet « ${p.title} » et je veux un design comme ça.\n${url}`)} target="_blank" rel="noopener">
+                <WhatsAppIcon size={20} /> Je veux le même
+              </a>
+              <a className="btn btn--outline" href={`https://wa.me/?text=${encodeURIComponent(`${p.title} — ${url}`)}`} target="_blank" rel="noopener">
+                Partager <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
+          <div className="heading heading--center"><h2>Autres projets</h2></div>
+          <ProjectCards exclude={p.slug} />
+        </div>
+      </section>
+
+      <ProblemForm topic={`Design : ${p.title}`} ideas={["Je veux un logo", "Je veux des flyers", "Je veux des visuels pour mes réseaux"]} />
+    </>
+  );
+}

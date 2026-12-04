@@ -1,3 +1,5 @@
+import { designProjects } from "./designProjects";
+
 /**
  * ============================================================================
  *  VOS RÉALISATIONS — page /realisations/
@@ -60,7 +62,7 @@ export const sections: {
     title: "Design",
     icon: "pen",
     short: "Logos, flyers, affiches et publicités.",
-    intro: "Identité visuelle, flyers, affiches publicitaires et supports de communication. Cliquez sur un visuel pour l'agrandir.",
+    intro: "Ouvrez un projet, parcourez les modèles et dites « J'aime ».",
   },
   {
     id: "reseaux",
@@ -123,41 +125,15 @@ export const projects: Project[] = [
   },
 
   // ------------------------------------------------------------------- DESIGN
-  {
-    title: "Identité visuelle Digit Nexus",
-    section: "design",
-    category: "Identité visuelle",
-    description: "Logo, déclinaisons, palette turquoise et bleu nuit, typographie et règles d'usage.",
-    image: "/images/realisations/logo-rond.webp",
-  },
-  {
-    title: "Affiche « Visible, attractif et rentable »",
-    section: "design",
-    category: "Affiche publicitaire",
-    description: "Visuel de positionnement présentant l'accompagnement digital des projets.",
-    image: "/images/realisations/visible-attractif-rentable.webp",
-  },
-  {
-    title: "Flyer « Faites-nous confiance »",
-    section: "design",
-    category: "Flyer",
-    description: "Présentation des domaines d'expertise avec QR code de contact.",
-    image: "/images/realisations/faites-nous-confiance.webp",
-  },
-  {
-    title: "Story « Nos services »",
-    section: "design",
-    category: "Story",
-    description: "Format vertical présentant les six piliers de l'offre.",
-    image: "/images/realisations/nos-services.webp",
-  },
-  {
-    title: "Mascotte et visuels d'équipe",
-    section: "design",
-    category: "Illustration",
-    description: "Visuel « Bon début de semaine » mettant en scène l'équipe et la mascotte.",
-    image: "/images/realisations/bon-debut-de-semaine.webp",
-  },
+  // Les projets design (avec carrousel) se gèrent dans src/lib/designProjects.ts
+  ...designProjects.map((p) => ({
+    title: p.title,
+    section: "design" as const,
+    category: p.tag,
+    description: p.summary,
+    image: p.cover,
+    link: `/projets/${p.slug}/`,
+  })),
 
   // ---------------------------------------------------------------- CAMPAGNES
   {

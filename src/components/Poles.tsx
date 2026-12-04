@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { images } from "@/lib/images";
 import type { Service } from "@/lib/services";
 import { Icon } from "./Icon";
@@ -26,6 +27,11 @@ export function Poles({ poles }: { poles: NonNullable<Service["poles"]> }) {
                     <li key={pt}><Icon name="check" size={18} /> {pt}</li>
                   ))}
                 </ul>
+                {p.id === "design" && (
+                  <Link className="btn btn--primary" href="/realisations/#design" style={{ marginTop: 22 }}>
+                    Voir nos projets design <Icon name="arrow" size={18} />
+                  </Link>
+                )}
               </div>
             </article>
           );
