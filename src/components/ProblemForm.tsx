@@ -5,7 +5,7 @@ import { sendMessage, submitVia } from "@/lib/send";
 import { SendButtons } from "./SendButtons";
 
 /** Le client décrit son propre problème et l'envoie par WhatsApp ou Gmail. */
-export function ProblemForm({ topic, ideas = [] }: { topic: string; ideas?: string[] }) {
+export function ProblemForm({ topic, ideas = [], title = "Quel est votre problème ?" }: { topic: string; ideas?: string[]; title?: string }) {
   const [problem, setProblem] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -28,7 +28,7 @@ export function ProblemForm({ topic, ideas = [] }: { topic: string; ideas?: stri
       <div className="container signup">
         <div className="heading heading--center">
           <span className="eyebrow">À vous de parler</span>
-          <h2>Quel est votre problème ?</h2>
+          <h2>{title}</h2>
           <p>Dites-le avec vos mots, on vous répond.</p>
         </div>
         <form className="form" onSubmit={onSubmit}>

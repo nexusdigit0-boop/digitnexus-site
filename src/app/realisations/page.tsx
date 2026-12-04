@@ -24,7 +24,7 @@ export default function RealisationsPage() {
           <Portfolio />
         </div>
       </section>
-      <CtaBand />
+      <CtaBand eyebrow="Votre tour" title="Un travail vous a parlé ?" text="Dites-nous lequel : nous partirons de là pour le vôtre." />
     </>
   );
 }

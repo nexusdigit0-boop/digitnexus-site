@@ -46,9 +46,6 @@ export function Footer() {
             <li>
               <Link href="/carrieres/">Carrières</Link>
             </li>
-            <li>
-              <Link href="/agence-digitale-cameroun/">Agence digitale au Cameroun</Link>
-            </li>
           </ul>
         </div>
 

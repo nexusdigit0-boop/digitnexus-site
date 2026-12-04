@@ -7,13 +7,10 @@ import { serviceDetails } from "@/lib/serviceDetails";
 import { images } from "@/lib/images";
 import { site, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
-import { ServiceCard } from "@/components/ServiceCard";
 import { Faq } from "@/components/Faq";
-import { SocialHub } from "@/components/SocialHub";
-import { FormationPrices } from "@/components/FormationPrices";
-import { Poles } from "@/components/Poles";
 import { ProblemForm } from "@/components/ProblemForm";
-import { CtaBand, JsonLd, SectionHeading } from "@/components/ui";
+import { ServiceBody } from "@/components/ServiceBlocks";
+import { JsonLd, SectionHeading } from "@/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,20 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const steps = [
-  { title: "Écoute", text: "Vos objectifs, votre cible, votre budget." },
-  { title: "Proposition", text: "Stratégie et maquettes à valider." },
-  { title: "Réalisation", text: "Création avec points d'étape réguliers." },
-  { title: "Livraison & suivi", text: "Formation, mise en ligne et suivi des résultats." },
-];
-
 export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
   const detail = serviceDetails[service.slug];
   const img = images.services[service.slug];
-  const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const isSocial = service.slug === "visibilite-360";
   const message = `Bonjour Digit Nexus, je suis intéressé(e) par votre service « ${service.title} ».`;
 
   const ld = [
@@ -91,8 +79,8 @@ export default async function ServicePage({ params }: Props) {
             <span className="pill" data-reveal>
               <b>{service.number}</b> {service.title}
             </span>
-            <h1 data-reveal>{detail?.headline ?? service.title}</h1>
-            <p data-reveal>{service.intro}</p>
+            <h1 data-reveal>{detail.headline}</h1>
+            <p data-reveal>{detail.purpose}</p>
             <div className="service-hero__actions" data-reveal>
               <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener">
                 <WhatsAppIcon size={20} /> Demander un devis
@@ -110,119 +98,32 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {service.poles && <Poles poles={service.poles} />}
-      {isSocial && <SocialHub />}
-      {service.slug === "formations-coaching" && <FormationPrices />}
+      <ServiceBody service={service} />
 
-      {/* Problèmes */}
-      {detail && !isSocial && (
-        <section className="section section--soft">
-          <div className="container">
-            <SectionHeading center eyebrow="Ça vous parle ?" title="Les problèmes que nous réglons" />
-            <div className="pain-grid">
-              {detail.problems.map((p, i) => (
-                <div className="pain-card" key={p.title} data-reveal data-delay={(i % 4) + 1}>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Ce qui est inclus */}
-      {detail && !isSocial && (
-        <section className="section">
-          <div className="container">
-            <SectionHeading
-              center
-              eyebrow="Ce qui est inclus"
-              title={`${service.title} : notre prestation`}
-              text={`Pour qui ? ${service.forWho}`}
-            />
-            <div className="included-grid">
-              {detail.included.map((f, i) => (
-                <div className="included-card" key={f.title} data-reveal data-delay={(i % 3) + 1}>
-                  <span className="included-card__num">0{i + 1}</span>
-                  <div>
-                    <h3>{f.title}</h3>
-                    <p>{f.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Livrables + outils */}
-      {!isSocial && <section className="section section--soft">
-        <div className="container service-detail">
+      <section className="section">
+        <div className="container faq-wrap">
           <div>
-            <h2 data-reveal>Ce que vous recevez</h2>
-            <div className="feature-grid">
-              {service.deliverables.map((d, i) => (
-                <div className="feature" key={d} data-reveal data-delay={(i % 2) + 1}>
-                  <Icon name="check" size={20} /> {d}
-                </div>
-              ))}
-            </div>
-            {detail && (
-              <>
-                <h2 data-reveal>Outils et plateformes</h2>
-                <ul className="tools" style={{ justifyContent: "flex-start" }} data-reveal>
-                  {detail.tools.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
-          <aside className="aside-card" data-reveal>
-            <h3>Comment nous travaillons</h3>
-            <ul>
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <Icon name="check" size={18} />
-                  <span><strong style={{ color: "#fff" }}>0{i + 1}. {s.title}</strong> — {s.text}</span>
-                </li>
-              ))}
+            <SectionHeading eyebrow="Questions" title={detail.faqTitle} />
+            <ul className="next-links" data-reveal>
+              {detail.next.map((n) => {
+                const other = getService(n.slug)!;
+                return (
+                  <li key={n.slug}>
+                    <Link href={`/services/${n.slug}/`}>
+                      <Icon name={other.icon} size={20} />
+                      <span><strong>{other.title}</strong> {n.why}</span>
+                      <Icon name="arrow" size={16} />
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-            <a className="btn btn--primary" href={whatsappLink(message)} target="_blank" rel="noopener">
-              <WhatsAppIcon size={20} /> Démarrer ce projet
-            </a>
-          </aside>
-        </div>
-      </section>}
-
-      {/* FAQ */}
-      {detail && (
-        <section className="section">
-          <div className="container faq-wrap">
-            <SectionHeading eyebrow="Questions fréquentes" title={`Tout savoir sur : ${service.title}`} />
-            <Faq items={detail.faq} />
           </div>
-        </section>
-      )}
-
-      {/* Autres services */}
-      <section className="section section--soft">
-        <div className="container">
-          <div className="heading" data-reveal>
-            <span className="eyebrow">Autres services</span>
-            <h2>Allez plus loin avec Digit Nexus</h2>
-          </div>
-          <div className="related">
-            {others.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} delay={i + 1} compact withImage />
-            ))}
-          </div>
+          <Faq items={detail.faq} />
         </div>
       </section>
 
-      <CtaBand />
-      <ProblemForm topic={service.title} ideas={detail?.problems.map((p) => p.title)} />
+      <ProblemForm topic={service.title} title={detail.formTitle} ideas={detail.ideas} />
       <JsonLd data={ld} />
     </>
   );

@@ -30,7 +30,6 @@ export function GET() {
     "",
     "## Pages principales",
     `- [Accueil](${site.url}/)`,
-    `- [Agence digitale au Cameroun](${site.url}/agence-digitale-cameroun/)`,
     `- [À propos](${site.url}/a-propos/)`,
     `- [Services](${site.url}/services/)`,
     `- [Réalisations](${site.url}/realisations/)`,

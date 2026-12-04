@@ -3,28 +3,19 @@ import Image from "next/image";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { images } from "@/lib/images";
-import { clients, community, communityLink, homeFaq, mission, stats, whatsappLink } from "@/lib/site";
+import { clients, community, communityLink, homeFaq, stats, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
 import { ContactSection } from "@/components/ContactSection";
-import { CtaBand, SectionHeading } from "@/components/ui";
+import { SectionHeading } from "@/components/ui";
 
 const marqueeItems = [
   "Stratégie digitale", "Réseaux sociaux", "Meta Ads", "Google Ads", "Sites vitrines", "E-commerce",
   "Mobile Money", "Landing pages", "Branding", "Création de contenu", "Monétisation", "Formations",
   "Intelligence artificielle", "Networking",
 ];
-
-const why = [
-  { icon: "bolt", title: "Innovation", text: "IA et outils modernes." },
-  { icon: "spark", title: "Rapide", text: "On s'adapte à votre besoin." },
-  { icon: "money", title: "Prix accessible", text: "Pour PME et débutants." },
-  { icon: "target", title: "Résultats", text: "Plus de clients, plus de ventes." },
-  { icon: "shield", title: "Clair et sûr", text: "Contrat et étapes validées." },
-  { icon: "users", title: "Suivi", text: "On vous forme et on reste là." },
-] as const;
 
 const steps = [
   { title: "On écoute", text: "Votre besoin et budget." },
@@ -181,18 +172,8 @@ export default function HomePage() {
             <p data-reveal>
               Une équipe d&apos;ingénieurs et de passionnés du digital.
             </p>
-            <div className="mv-grid" data-reveal>
-              <div className="mv-card">
-                <span className="mv-card__label"><Icon name="target" size={18} /> Mission</span>
-                <p>{mission.mission}</p>
-              </div>
-              <div className="mv-card">
-                <span className="mv-card__label"><Icon name="compass" size={18} /> Vision</span>
-                <p>{mission.vision}</p>
-              </div>
-            </div>
             <Link className="btn btn--outline" href="/a-propos/" data-reveal>
-              Notre histoire <Icon name="arrow" size={18} />
+              Qui nous sommes <Icon name="arrow" size={18} />
             </Link>
           </div>
         </div>
@@ -276,26 +257,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= POURQUOI NOUS ================= */}
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            center
-            eyebrow="Pourquoi Digit Nexus"
-            title="Pourquoi nous ?"
-          />
-          <div className="why-grid">
-            {why.map((w, i) => (
-              <div className="why-card" key={w.title} data-reveal data-delay={(i % 3) + 1}>
-                <div className="why-card__icon"><Icon name={w.icon} size={24} /></div>
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ================= MÉTHODE ================= */}
       <section className="section section--soft">
         <div className="container">
@@ -353,7 +314,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBand />
       <ContactSection />
     </>
   );

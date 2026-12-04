@@ -54,19 +54,20 @@ export function PageHero({
   );
 }
 
-export function CtaBand() {
+export function CtaBand({
+  eyebrow = "Passons à l'action",
+  title = "Une question avant de vous décider ?",
+  text = "Écrivez-nous en quelques mots, le devis est gratuit.",
+}: { eyebrow?: string; title?: string; text?: string }) {
   return (
     <section className="section">
       <div className="container">
         <div className="cta-band" data-reveal>
           <Image className="cta-band__bg" src={images.bandeauAction.src} alt="" fill sizes="(max-width: 1200px) 100vw, 1160px" />
           <div className="cta-band__glow" aria-hidden="true" />
-          <span className="eyebrow eyebrow--light">Passons à l&apos;action</span>
-          <h2>Prêt à propulser votre business dans l&apos;ère digitale ?</h2>
-          <p>
-            Parlez-nous de votre projet. Nous vous répondons rapidement avec une proposition claire, adaptée à
-            vos objectifs et à votre budget.
-          </p>
+          <span className="eyebrow eyebrow--light">{eyebrow}</span>
+          <h2>{title}</h2>
+          <p>{text}</p>
           <div className="cta-band__actions">
             <a className="btn btn--white" href={whatsappLink()} target="_blank" rel="noopener">
               <WhatsAppIcon size={20} /> Discuter sur WhatsApp

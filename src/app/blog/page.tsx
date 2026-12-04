@@ -25,7 +25,7 @@ export default function BlogPage() {
           <BlogList posts={posts} />
         </div>
       </section>
-      <CtaBand />
+      <CtaBand eyebrow="Un sujet manque ?" title="Posez-nous votre question" text="Elle peut devenir le prochain article." />
     </>
   );
 }

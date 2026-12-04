@@ -140,7 +140,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand eyebrow="Aller plus loin" title="Appliquer ces conseils à votre activité ?" text="Nous regardons votre situation avec vous." />
       <JsonLd data={ld} />
     </>
   );

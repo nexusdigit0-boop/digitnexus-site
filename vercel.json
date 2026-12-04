@@ -71,6 +71,11 @@
       "source": "/services/branding-design/",
       "destination": "/services/visibilite-360/",
       "permanent": true
+    },
+    {
+      "source": "/agence-digitale-cameroun/",
+      "destination": "/a-propos/",
+      "permanent": true
     }
   ]
 }

@@ -107,12 +107,6 @@ export const images = {
     alt: "Entrepreneure africaine qui lit et travaille sur son ordinateur",
     credit: unsplash("D8Xxi_I77w4"),
   },
-  /** En-tête de la page « Agence digitale au Cameroun ». */
-  agenceHero: {
-    src: "/images/photos/douala-rue.webp",
-    alt: "Rue commerçante animée de Douala, au Cameroun",
-    credit: unsplash("lFQa4NIEisI"),
-  },
 
   // ------------------------------------------ OFFRES (réseaux sociaux et formations)
   // La clé = le titre exact de l'offre dans src/lib/social.ts
