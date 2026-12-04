@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { accounts, monthLabel, type Account } from "@/lib/accounts";
 import { networks } from "@/lib/social";
+import { slugify } from "@/lib/reactions";
+import { site } from "@/lib/site";
 import { Icon } from "./Icon";
+import { Reactions } from "./Reactions";
 import { NetworkIcon } from "./NetworkIcon";
 
 const nf = (n: number) => n.toLocaleString("fr-FR");
@@ -64,8 +67,8 @@ function AccountCard({ a }: { a: Account }) {
       )}
       <div className="account__actions">
         {a.url && <a className="btn btn--primary" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> Voir la page {net.name}</a>}
-        <Link className="btn btn--outline" href="/contact/">Je veux pareil <Icon name="arrow" size={16} /></Link>
-      </div>
+        </div>
+      <Reactions slug={slugify(`${a.network} ${a.name}`)} title={`${a.name} (${net.name})`} url={`${site.url}/realisations/#reseaux`} />
     </article>
   );
 }

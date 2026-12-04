@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+import { projectTarget } from "@/lib/reactions";
 import { Icon } from "./Icon";
+import { Reactions } from "./Reactions";
 
 export function WorkCard({
   project,
@@ -55,6 +57,7 @@ export function WorkCard({
             Voir <Icon name="arrow" size={16} />
           </Link>
         )}
+        <Reactions {...projectTarget(project)} />
       </div>
     </article>
   );

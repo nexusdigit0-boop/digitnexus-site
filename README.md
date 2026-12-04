@@ -47,7 +47,7 @@ l'ajoute au menu du footer, au formulaire de contact et au sitemap.
 Les photos actuelles viennent d'Unsplash (licence gratuite, usage commercial autorisé) ; leurs liens sont listés
 automatiquement dans les mentions légales.
 
-## Activer le compteur « J'aime » (Supabase, offre gratuite)
+## Activer les « J'aime » et les commentaires (Supabase, offre gratuite)
 
 1. Créez un compte et un projet sur https://supabase.com.
 2. Ouvrez **SQL Editor**, collez le contenu de `supabase/likes.sql`, cliquez sur **Run**.
@@ -55,7 +55,7 @@ automatiquement dans les mentions légales.
 4. Dans Vercel : **Settings → Environment Variables**, ajoutez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 5. Vercel : **Deployments → Redeploy**.
 
-Nouveau projet design : ajoutez aussi son `slug` dans la table `project_likes`.
+Les commentaires restent cachés tant que vous ne les validez pas : **Table Editor → `project_comments` → `approved` = true**. Un nouveau travail ajouté au site n'a rien à déclarer dans la base.
 Limite : sans comptes utilisateurs, une personne déterminée peut ajouter plusieurs « J'aime ».
 Les projets gratuits Supabase peuvent être mis en pause après une période d'inactivité.
 

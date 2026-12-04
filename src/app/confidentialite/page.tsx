@@ -54,6 +54,12 @@ export default function PrivacyPage() {
             de ce compteur (Supabase) traite techniquement l&apos;adresse IP de la requête.
           </p>
 
+          <h2>Commentaires</h2>
+          <p>
+            Si vous publiez un commentaire, nous enregistrons votre nom, votre appréciation et votre texte. Il ne s&apos;affiche
+            qu&apos;après vérification. Votre numéro WhatsApp n&apos;est jamais publié. Écrivez-nous pour le faire retirer.
+          </p>
+
           <h2>Liens externes</h2>
           <p>
             Les boutons WhatsApp, Facebook et LinkedIn vous dirigent vers ces services, qui appliquent leurs propres politiques

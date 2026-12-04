@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { designProjects, getDesignProject } from "@/lib/designProjects";
 import { site, whatsappLink } from "@/lib/site";
+import { orderLink } from "@/lib/reactions";
+import { Comments } from "@/components/Comments";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { LikeButton } from "@/components/LikeButton";
 import { ProjectCards } from "@/components/ProjectCards";
@@ -70,8 +72,11 @@ export default async function ProjectPage({ params }: Props) {
             <div className="project__react">
               <strong>Ce projet vous plaît ?</strong>
               <LikeButton slug={p.slug} />
-              <a className="btn btn--outline" href="#avis">Donner mon avis</a>
-              <a className="btn btn--primary" href={whatsappLink(`Bonjour Digit Nexus, je veux parler du projet « ${p.title} ».\n${url}`)} target="_blank" rel="noopener">
+              <a className="btn btn--primary" href={orderLink(p.title, url)} target="_blank" rel="noopener">
+                <WhatsAppIcon size={20} /> Je veux ce produit
+              </a>
+              <a className="btn btn--outline" href="#avis">Commenter</a>
+              <a className="btn btn--outline" href={whatsappLink(`Bonjour Digit Nexus, je veux parler du projet « ${p.title} ».\n${url}`)} target="_blank" rel="noopener">
                 <WhatsAppIcon size={20} /> En parler avec vous
               </a>
               <a className="btn btn--outline" href={`https://wa.me/?text=${encodeURIComponent(`${p.title} — ${url}`)}`} target="_blank" rel="noopener">
@@ -82,7 +87,17 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <OpinionForm title={p.title} url={url} />
+      <section className="section" id="avis">
+        <div className="container signup">
+          <div className="heading heading--center">
+            <span className="eyebrow">Votre regard compte</span>
+            <h2>Qu'en pensez-vous ?</h2>
+            <p>Appréciez, commentez ou demandez ce produit.</p>
+          </div>
+          <Comments slug={p.slug} />
+          <OpinionForm slug={p.slug} title={p.title} url={url} />
+        </div>
+      </section>
 
       <section className="section section--soft">
         <div className="container">
