@@ -125,7 +125,23 @@ export const homeFaq = [
   },
 ];
 
-export const whatsappLink =(message = "Bonjour Digit Nexus, je souhaite discuter d'un projet.") =>
+/**
+ * COMMUNAUTÉ DIGIT NEXUS — collez ici le lien d'invitation de votre communauté
+ * (lien de Communauté WhatsApp, groupe WhatsApp, chaîne WhatsApp, Telegram, Facebook…).
+ * Exemple : url: "https://chat.whatsapp.com/XXXXXXXXXXXX",
+ * Tant que `url` est vide, le bouton ouvre une conversation WhatsApp « je veux rejoindre la communauté ».
+ */
+export const community = {
+  url: "",
+  title: "Rejoignez la communauté Digit Nexus",
+  text: "Réunions en ligne, échanges entre entrepreneurs, opportunités et conseils chaque semaine.",
+  button: "Rejoindre la communauté",
+};
+
+export const communityLink = () =>
+  community.url || whatsappLink("Bonjour Digit Nexus, je souhaite rejoindre votre communauté d'entrepreneurs.");
+
+export const whatsappLink = (message = "Bonjour Digit Nexus, je souhaite discuter d'un projet.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const nav = [

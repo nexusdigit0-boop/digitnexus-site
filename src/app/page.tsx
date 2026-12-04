@@ -3,7 +3,7 @@ import Image from "next/image";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { images } from "@/lib/images";
-import { clients, homeFaq, mission, stats, whatsappLink } from "@/lib/site";
+import { clients, community, communityLink, homeFaq, mission, stats, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkCard } from "@/components/WorkCard";
@@ -19,7 +19,7 @@ const marqueeItems = [
 ];
 
 const why = [
-  { icon: "bolt", title: "L'innovation au cœur", text: "Étudiants ingénieurs et passionnés de tech, nous maîtrisons l'IA, la data et l'UX pour vous donner une longueur d'avance." },
+  { icon: "bolt", title: "L'innovation au cœur", text: "Ingénieurs et passionnés de tech, nous maîtrisons l'IA, la data et l'UX pour vous donner une longueur d'avance." },
   { icon: "spark", title: "Flexibles et agiles", text: "Une structure jeune qui s'adapte rapidement à vos besoins et aux évolutions du marché." },
   { icon: "money", title: "Rapport qualité / prix", text: "Des solutions de niveau professionnel à des tarifs adaptés aux PME, start-ups et entrepreneurs." },
   { icon: "target", title: "Orientés résultats", text: "Objectifs chiffrés, suivi des indicateurs et ajustements : nous mesurons ce que nous faisons." },
@@ -159,21 +159,34 @@ export default function HomePage() {
       {/* ================= QUI SOMMES-NOUS ================= */}
       <section className="section">
         <div className="container about">
-          <div className="photo-frame" data-reveal>
-            <Image src={images.accueilApropos.src} alt={images.accueilApropos.alt} width={1600} height={1067} sizes="(max-width: 960px) 100vw, 560px" />
-            <div className="about__badge">
-              <Icon name="spark" size={22} />
-              <span>
-                <strong>Entrepreneuriat digital</strong>
-                <br />& connexion
-              </span>
+          <div className="about__media">
+            <div className="photo-frame" data-reveal>
+              <Image src={images.accueilApropos.src} alt={images.accueilApropos.alt} width={1600} height={1067} sizes="(max-width: 960px) 100vw, 560px" />
+              <div className="about__badge">
+                <Icon name="spark" size={22} />
+                <span>
+                  <strong>Entrepreneuriat digital</strong>
+                  <br />& connexion
+                </span>
+              </div>
             </div>
+            {/* Lien vers la communauté (à renseigner dans src/lib/site.ts → community.url) */}
+            <a className="community-card" href={communityLink()} target="_blank" rel="noopener" data-reveal>
+              <span className="community-card__icon"><Icon name="users" size={24} /></span>
+              <span className="community-card__text">
+                <strong>{community.title}</strong>
+                <small>{community.text}</small>
+              </span>
+              <span className="community-card__btn">
+                {community.button} <Icon name="arrow" size={16} />
+              </span>
+            </a>
           </div>
           <div>
             <span className="eyebrow" data-reveal>Qui sommes-nous</span>
             <h2 data-reveal>Plus qu&apos;une présence, une performance au service de votre croissance.</h2>
             <p data-reveal>
-              Digit Nexus est un collectif d&apos;étudiants ingénieurs et de passionnés du digital. Nous accompagnons
+              Digit Nexus est une équipe d&apos;ingénieurs et de passionnés du digital. Nous accompagnons
               entreprises, professionnels et créateurs de contenu pour transformer leurs idées en succès commerciaux.
             </p>
             <div className="mv-grid" data-reveal>

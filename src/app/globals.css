@@ -877,3 +877,35 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 }
 .steps { list-style: none; padding: 0; margin: 0; }
 .steps li::marker { content: none; }
+
+/* Formulaire : deux boutons d'envoi (WhatsApp / e-mail) */
+.form__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.form__actions .btn { width: 100%; }
+@media (max-width: 640px) { .form__actions { grid-template-columns: 1fr; } }
+
+/* Carte « Rejoignez la communauté » sous la photo d'équipe (accueil) */
+.about__media { display: grid; gap: 18px; }
+.community-card {
+  display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.community-card:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: var(--shadow-lg); }
+.community-card__icon { width: 50px; height: 50px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--grad); }
+.community-card__text { flex: 1; min-width: 0; }
+.community-card__text strong { display: block; font-size: 16px; color: var(--text); }
+.community-card__text small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+.community-card__btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+  background: var(--grad); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap;
+}
+.community-card:hover .community-card__btn svg { transform: translateX(3px); }
+.community-card__btn svg { transition: transform 0.25s var(--ease); }
+@media (max-width: 640px) {
+  .community-card { flex-wrap: wrap; }
+  .community-card__btn { width: 100%; justify-content: center; }
+}
+/* Carte communauté : texte sur toute la largeur, bouton en dessous */
+.community-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 14px; }
+.community-card__btn { grid-column: 2; justify-self: start; width: auto; }
+@media (max-width: 640px) { .community-card__btn { grid-column: 1 / -1; width: 100%; justify-content: center; } }
