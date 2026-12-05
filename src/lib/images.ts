@@ -41,7 +41,7 @@ const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
  * `chapters` : le texte affiché pendant chaque scène, avec son heure de début en secondes.
  */
 export const heroVideo = {
-  src: "/videos/accueil-digitnexus.mp4",
+  src: "/videos/accueil-digitnexus-2.mp4",
   chapters: [
     { at: 0, title: "Stratégie digitale", text: "Un plan avant de dépenser" },
     { at: 2.4, title: "Réseaux sociaux & publicité", text: "Soyez vu par les bonnes personnes" },
