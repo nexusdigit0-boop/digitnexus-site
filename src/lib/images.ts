@@ -72,12 +72,6 @@ export const images = {
     alt: "Ville africaine moderne illuminée la nuit",
     credit: unsplash("eeijZpKf2Kg"),
   },
-  /** Photo encadrée à droite du titre, sur la page d'accueil. */
-  accueilHero: {
-    src: "/images/photos/entrepreneure-laptop.webp",
-    alt: "Entrepreneure souriante travaillant sur son ordinateur portable dans un bureau lumineux",
-    credit: unsplash("eZ8g_7Sh0J0"),
-  },
   /** Photo de la section « Qui sommes-nous ». */
   accueilApropos: {
     src: "/images/photos/equipe-afrique.webp",

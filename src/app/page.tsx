@@ -37,7 +37,6 @@ const secteurs = [
 
 
 export default function HomePage() {
-  const hero = images.accueilHero;
   return (
     <>
       {/* ================= HERO ================= */}
@@ -47,7 +46,7 @@ export default function HomePage() {
         <div className="hero__grid-bg" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">
-          <div>
+          <div className="hero__center">
             <span className="pill" data-reveal>
               <b>Digit Nexus</b> Agence digitale au Cameroun
             </span>
@@ -80,12 +79,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Photo + cartes animées */}
-          <div className="hero-visual" data-reveal data-delay="2">
-            <div className="hero-photo">
-              <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 960px) 100vw, 560px" />
-            </div>
-            <div className="hcard hcard--chart" aria-hidden="true">
+          {/* Cartes animées, de part et d'autre du texte (grands écrans) */}
+          <div className="hero__cards" aria-hidden="true">
+            <div className="hcard hcard--chart">
               <strong>Visibilité en ligne</strong>
               Portée de vos campagnes
               <div className="bars">
@@ -94,7 +90,7 @@ export default function HomePage() {
                 <i style={{ height: "95%" }} />
               </div>
             </div>
-            <div className="hcard hcard--msg" aria-hidden="true">
+            <div className="hcard hcard--msg">
               <div className="wa">
                 <span><WhatsAppIcon size={18} /></span>
                 <div>
@@ -103,7 +99,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="hcard hcard--score" aria-hidden="true">
+            <div className="hcard hcard--score">
               <div className="score-wrap">
                 <div className="score-ring" />
                 <span>A+</span>
