@@ -20,7 +20,9 @@ npm start          # prévisualise le dossier out/
 | Téléphone, e-mail, domaine, réseaux, ville | `src/lib/site.ts`             |
 | Chiffres clés, logos clients, FAQ, outils | `src/lib/site.ts`              |
 | Les services (et leurs pages)            | `src/lib/services.ts`           |
-| Problèmes / inclus / FAQ de chaque service | `src/lib/serviceDetails.ts`   |
+| Titre, besoins et FAQ de chaque service  | `src/lib/serviceDetails.ts`     |
+| La mise en page de chaque service        | `src/components/ServiceBlocks.tsx` |
+| La vidéo d'accueil et ses textes         | `src/lib/images.ts` (`heroVideo`) |
 | Les articles du blog                     | `src/lib/blog.ts`               |
 | Les réalisations                         | `src/lib/projects.ts`           |
 | Couleurs, polices, espacements           | `src/app/globals.css` (`:root`) |
@@ -71,7 +73,7 @@ Changer d'hébergeur = déplacer un dossier. Aucun verrouillage.
 
 ## Référencement (Google, Bing, assistants IA) et monitoring
 
-Déjà en place : page pilier `/agence-digitale-cameroun/`, données Schema.org (Organization, Service, FAQPage,
+Déjà en place : page « À propos » ciblant « agence digitale au Cameroun », données Schema.org (Organization, Service, FAQPage,
 BlogPosting, Breadcrumb), `llms.txt` (résumé pour ChatGPT, Claude, Perplexity, Gemini), `robots.txt` ouvert aux
 robots IA, images adaptées à l'écran (480/960/1600 px), en-têtes de cache et de sécurité (`vercel.json`),
 statistiques et mesure de vitesse Vercel (à activer dans le tableau de bord), script IndexNow (`npm run indexnow`).
@@ -99,6 +101,10 @@ Variables d'environnement Vercel (Settings → Environment Variables) :
 Déjà intégré : titres et descriptions par page, URL canoniques, Open Graph (aperçus WhatsApp/Facebook),
 données structurées Schema.org (Organization, Service, Breadcrumb), `sitemap.xml`, `robots.txt`,
 police auto-hébergée, images optimisées, site responsive et accessible.
+
+## Mise en production
+
+Voir [MISE-EN-PRODUCTION.md](MISE-EN-PRODUCTION.md). Avant chaque mise en ligne : `npm run build` puis `npm run verifier`.
 
 ## À compléter
 

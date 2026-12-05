@@ -4,7 +4,8 @@ import { PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Comment Digit Nexus traite et protège vos données personnelles.",
+  description:
+    "Comment Digit Nexus traite vos données : formulaires, mesure d'audience, J'aime, commentaires et liens vers les services externes.",
   alternates: { canonical: "/confidentialite/" },
 };
 

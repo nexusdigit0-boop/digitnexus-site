@@ -9,6 +9,8 @@
 export type Post = {
   slug: string;
   title: string;
+  /** Titre court pour Google (facultatif). */
+  seoTitle?: string;
   excerpt: string;
   category: string;
   date: string; // AAAA-MM-JJ
@@ -19,7 +21,97 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "prix-site-web-cameroun",
+    seoTitle: "Prix d'un site web au Cameroun",
+    title: "Combien coûte un site web au Cameroun ? Ce qui fait le prix",
+    excerpt: "Vitrine, boutique ou application : les éléments qui font monter ou baisser un devis, et les frais à prévoir ensuite.",
+    category: "Sites web",
+    date: "2026-12-05",
+    readingMinutes: 3,
+    sections: [
+      {
+        title: "Le type de site",
+        paragraphs: ["Un site vitrine présente votre activité. Une boutique en ligne gère un catalogue, un panier et un paiement. Une application web gère des comptes et des données. Chaque niveau demande plus de travail."],
+      },
+      {
+        title: "Ce qui change le devis",
+        paragraphs: ["À périmètre égal, comparez les offres sur ces points :"],
+        list: ["Le nombre de pages et de langues", "Le paiement Mobile Money ou carte", "La rédaction des textes et les photos", "Un design sur mesure ou un modèle", "La formation pour modifier le site"],
+      },
+      {
+        title: "Les frais qui reviennent",
+        paragraphs: ["Après la mise en ligne, prévoyez le nom de domaine chaque année, l'hébergement, l'entretien et la commission du prestataire de paiement sur les ventes."],
+      },
+      {
+        title: "Comparer deux devis",
+        paragraphs: ["Demandez ce qui est inclus, qui possède le domaine et le code, le délai, le nombre de retouches et le coût total sur un an."],
+      },
+    ],
+    faq: [
+      { q: "Peut-on payer en plusieurs fois ?", a: "Chez Digit Nexus : 40 % au début, 60 % à la livraison." },
+      { q: "Le devis est-il payant ?", a: "Non, il est gratuit." },
+    ],
+  },
+  {
+    slug: "vendre-sur-whatsapp-cameroun",
+    seoTitle: "Vendre sur WhatsApp au Cameroun",
+    title: "Vendre sur WhatsApp au Cameroun : de la discussion au paiement Mobile Money",
+    excerpt: "Catalogue, réponses rapides, preuve et paiement : une méthode simple pour vendre sur WhatsApp Business.",
+    category: "Vente en ligne",
+    date: "2026-12-05",
+    readingMinutes: 3,
+    sections: [
+      {
+        title: "Passer à WhatsApp Business",
+        paragraphs: ["La version Business est gratuite et ajoute une fiche d'entreprise, un catalogue, des réponses rapides et des étiquettes pour suivre les clients."],
+      },
+      {
+        title: "Préparer le catalogue",
+        paragraphs: ["Chaque produit a une photo nette, un prix, une description courte et les conditions de livraison."],
+      },
+      {
+        title: "Conclure et encaisser",
+        paragraphs: ["Récapitulez la commande par écrit, puis indiquez le moyen de paiement. Vérifiez la réception sur votre compte Mobile Money avant d'expédier : une capture d'écran ne suffit pas."],
+      },
+      {
+        title: "Relancer sans déranger",
+        paragraphs: ["Utilisez les statuts pour vos nouveautés et n'écrivez qu'aux personnes qui l'ont accepté."],
+      },
+    ],
+    faq: [
+      { q: "Faut-il un site pour vendre ?", a: "Pas pour commencer. Un site devient utile pour être trouvé sur Google et présenter un grand catalogue." },
+    ],
+  },
+  {
+    slug: "formation-marketing-digital-cameroun",
+    seoTitle: "Choisir une formation en marketing digital",
+    title: "Formation en marketing digital au Cameroun : comment bien choisir",
+    excerpt: "Les questions à poser avant de payer : programme, pratique, formateur, suivi et attestation.",
+    category: "Formations",
+    date: "2026-12-05",
+    readingMinutes: 3,
+    sections: [
+      {
+        title: "Partir de votre objectif",
+        paragraphs: ["Gérer votre propre page, trouver un emploi ou servir des clients : le programme n'est pas le même."],
+      },
+      {
+        title: "Les questions à poser",
+        paragraphs: ["Avant de payer, demandez :"],
+        list: ["La part de pratique sur de vrais comptes", "Le nombre d'heures et d'inscrits par session", "Le suivi après la formation", "Ce que vous saurez faire à la fin"],
+      },
+      {
+        title: "Se méfier des promesses",
+        paragraphs: ["Aucune formation ne garantit un revenu. Préférez celle qui vous fait produire des travaux à montrer."],
+      },
+    ],
+    faq: [
+      { q: "Quels sont les tarifs chez Digit Nexus ?", a: "De 15 000 à 25 000 FCFA par module, 75 000 FCFA pour le pack de 40 heures." },
+    ],
+  },
+  {
     slug: "site-web-entreprise-cameroun",
+    seoTitle: "Pourquoi un site web pour votre entreprise",
     title: "Pourquoi votre entreprise a besoin d'un vrai site web (et pas seulement d'une page Facebook)",
     excerpt:
       "Les réseaux sociaux sont indispensables, mais ils ne vous appartiennent pas. Voici ce qu'un site web professionnel apporte en plus, et comment bien le lancer.",
@@ -78,6 +170,7 @@ export const posts: Post[] = [
   },
   {
     slug: "reseaux-sociaux-clients",
+    seoTitle: "Transformer ses abonnés en clients",
     title: "Réseaux sociaux : 6 habitudes pour transformer vos abonnés en clients",
     excerpt:
       "Publier tous les jours ne suffit pas. Voici les habitudes qui font passer une page de « jolie » à « rentable ».",

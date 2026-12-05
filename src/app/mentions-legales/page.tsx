@@ -5,7 +5,8 @@ import { allCredits } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Mentions légales et confidentialité",
-  description: "Mentions légales et politique de confidentialité du site Digit Nexus.",
+  description:
+    "Éditeur, hébergement, propriété intellectuelle, données personnelles et crédits des photos du site Digit Nexus.",
   alternates: { canonical: "/mentions-legales/" },
 };
 

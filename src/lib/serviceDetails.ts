@@ -24,6 +24,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     formTitle: "Qu'est-ce qui bloque votre visibilité ?",
     faqTitle: "Avant de choisir une formule",
     faq: [
+      { q: "Combien coûte un community manager au Cameroun ?", a: "Cela dépend du nombre de pages et de publications. Nous chiffrons gratuitement ; le budget publicitaire se paie à part, à Meta ou Google." },
       { q: "Je peux prendre une seule partie ?", a: "Oui : stratégie, réseaux ou design, au choix." },
       { q: "Combien de publications par semaine ?", a: "De 3 à 7, selon la formule." },
       { q: "Les fichiers du logo sont à moi ?", a: "Oui, après paiement." },
@@ -40,6 +41,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     formTitle: "Quel site vous faut-il ?",
     faqTitle: "Avant de commander",
     faq: [
+      { q: "Combien coûte un site web au Cameroun ?", a: "Le prix dépend du type de site, du nombre de pages et du paiement en ligne. Le devis est gratuit et détaillé." },
       { q: "Pourrai-je modifier mon site ?", a: "Oui, nous vous montrons comment." },
       { q: "Qui s'occupe du nom de domaine ?", a: "Nous le réservons à votre nom et le configurons." },
       { q: "Serai-je premier sur Google ?", a: "Personne ne peut le promettre. Nous posons de bonnes bases, le contenu fait le reste." },
@@ -56,6 +58,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     formTitle: "Où en sont vos revenus ?",
     faqTitle: "Vos doutes sur l'argent",
     faq: [
+      { q: "Comment gagner de l'argent avec TikTok au Cameroun ?", a: "En vendant votre propre offre, un service ou des produits en affiliation, payés par Mobile Money, plutôt qu'en comptant sur la publicité de la plateforme." },
       { q: "Faut-il beaucoup d'abonnés ?", a: "Non. Un petit public qui vous fait confiance achète plus qu'une foule distraite." },
       { q: "Les résultats sont-ils garantis ?", a: "Non, et méfiez-vous de ceux qui les garantissent." },
       { q: "Qui encaisse l'argent ?", a: "Vous, directement sur vos comptes." },
@@ -72,6 +75,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     formTitle: "Que voulez-vous savoir faire ?",
     faqTitle: "Avant de vous inscrire",
     faq: [
+      { q: "Quel est le prix d'une formation en marketing digital ?", a: "Nos modules vont de 15 000 à 25 000 FCFA ; le pack complet de 40 heures est à 75 000 FCFA." },
       { q: "En ligne ou en salle ?", a: "Les deux sont possibles." },
       { q: "Quel niveau faut-il ?", a: "Aucun : on part du vôtre." },
       { q: "Reçoit-on une attestation ?", a: "Oui, à la fin de la formation." },
@@ -88,6 +92,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     formTitle: "Racontez-nous votre projet",
     faqTitle: "Avant de commencer",
     faq: [
+      { q: "Comment lancer un business en ligne au Cameroun ?", a: "Choisir un problème précis, un client visé et un prix, tester avec quelques personnes, puis lancer. Nous vous suivons à chaque étape." },
       { q: "À quel stade venir ?", a: "À tout moment, même avec une simple idée." },
       { q: "Combien de temps ça dure ?", a: "De quelques séances à plusieurs mois." },
       { q: "Trouvez-vous des financements ?", a: "Nous préparons votre dossier. Nous ne promettons aucun financement." },

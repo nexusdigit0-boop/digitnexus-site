@@ -7,9 +7,9 @@ import { Icon } from "@/components/Icon";
 import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Nos services : stratégie digitale, réseaux sociaux, sites web, branding",
+  title: "Services : site web, publicité, formation",
   description:
-    "Découvrez les services de Digit Nexus : stratégie digitale, gestion des réseaux sociaux et publicité, création de sites web et e-commerce, branding, monétisation, formations et accompagnement.",
+    "Site web, community management, publicité Facebook, logo, monétisation, formation et accompagnement au Cameroun. Choisissez selon votre objectif.",
   alternates: { canonical: "/services/" },
 };
 

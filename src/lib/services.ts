@@ -51,9 +51,9 @@ export const services: Service[] = [
         points: ["Logo", "Couleurs et polices", "Flyers et affiches", "Cartes et présentations"],
       },
     ],
-    seoTitle: "Visibilité 360° : stratégie digitale, réseaux sociaux, publicité et design au Cameroun",
+    seoTitle: "Community management et publicité au Cameroun",
     seoDescription:
-      "Stratégie digitale, gestion des réseaux sociaux, publicité Facebook, Instagram et Google, logo et design : Digit Nexus vous rend visible au Cameroun.",
+      "Community management, publicité Facebook, Instagram et Google, logo et visuels : soyez vu par vos clients au Cameroun. Devis gratuit.",
   },
   {
     slug: "sites-web",
@@ -77,9 +77,9 @@ export const services: Service[] = [
       "Formation à la prise en main",
     ],
     forWho: "Entreprises, professions libérales, écoles, commerces et porteurs de projets.",
-    seoTitle: "Création de site web et e-commerce au Cameroun",
+    seoTitle: "Création de site web au Cameroun",
     seoDescription:
-      "Sites vitrines, boutiques en ligne, landing pages, paiement Mobile Money, SEO et maintenance : Digit Nexus crée des sites rapides et sécurisés.",
+      "Création de site web, boutique en ligne et page de vente au Cameroun, avec paiement Mobile Money et référencement Google. Devis gratuit.",
   },
   {
     slug: "monetisation",
@@ -102,9 +102,9 @@ export const services: Service[] = [
       "Suivi des ventes et ajustements",
     ],
     forWho: "Créateurs de contenu, influenceurs, formateurs, coachs et marques.",
-    seoTitle: "Monétisation de comptes et tunnels de vente",
+    seoTitle: "Gagner de l'argent avec son audience",
     seoDescription:
-      "Audit de comptes, tunnels de vente, produits digitaux, affiliation et partenariats : Digit Nexus transforme votre audience en revenus.",
+      "Monétisez TikTok, Facebook, Instagram ou YouTube au Cameroun : offre, tunnel de vente, produits digitaux, affiliation et Mobile Money.",
   },
   {
     slug: "formations-coaching",
@@ -128,9 +128,9 @@ export const services: Service[] = [
       "Suivi après la formation",
     ],
     forWho: "Étudiants, entrepreneurs, équipes commerciales et marketing.",
-    seoTitle: "Formations en marketing digital et entrepreneuriat",
+    seoTitle: "Formation marketing digital au Cameroun",
     seoDescription:
-      "Formations pratiques en marketing digital, contenu, publicité, e-commerce et IA, plus coaching individuel avec Digit Nexus.",
+      "Formations pratiques au Cameroun : WhatsApp Business, publicité Facebook, vidéo, marketing digital complet, de 15 000 à 75 000 FCFA.",
   },
   {
     slug: "accompagnement-business",
@@ -153,9 +153,9 @@ export const services: Service[] = [
       "Accès à la communauté Digit Nexus",
     ],
     forWho: "Porteurs de projets, jeunes entreprises et entrepreneurs en lancement.",
-    seoTitle: "Accompagnement de projets et networking entrepreneurial",
+    seoTitle: "Accompagnement d'entrepreneurs au Cameroun",
     seoDescription:
-      "Structuration, suivi de projet, mise en relation et communauté d'entrepreneurs : Digit Nexus vous accompagne de l'idée au lancement.",
+      "De l'idée au lancement au Cameroun : offre, marge, essai, premiers clients et communauté d'entrepreneurs avec Digit Nexus.",
   },
 ];
 

@@ -10,7 +10,7 @@ import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Agence digitale au Cameroun : qui sommes-nous",
   description:
-    "Digit Nexus est une équipe d'ingénieurs et de passionnés du digital qui accompagne entreprises, professionnels et créateurs dans leur croissance en ligne au Cameroun et en Afrique.",
+    "Agence digitale camerounaise menée par des ingénieurs : sites web, réseaux sociaux, publicité, logo et formation, à Douala, Yaoundé et à distance.",
   alternates: { canonical: "/a-propos/" },
 };
 

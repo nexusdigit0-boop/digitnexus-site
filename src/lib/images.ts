@@ -42,6 +42,8 @@ const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
  */
 export const heroVideo = {
   src: "/videos/accueil-digitnexus-2.mp4",
+  /** Version légère (640 × 360) pour les téléphones. */
+  mobileSrc: "/videos/accueil-digitnexus-2-mobile.mp4",
   chapters: [
     { at: 0, title: "Stratégie digitale", text: "Un plan avant de dépenser" },
     { at: 2.4, title: "Réseaux sociaux & publicité", text: "Soyez vu par les bonnes personnes" },
@@ -216,6 +218,21 @@ export const images = {
 
   // ------------------------------------------------------------------ BLOG
   blog: {
+    "prix-site-web-cameroun": {
+      src: "/images/photos/offre-page-pro.webp",
+      alt: "Entrepreneur qui consulte son site sur une tablette",
+      credit: unsplash("AN-KeZQcGTE"),
+    },
+    "vendre-sur-whatsapp-cameroun": {
+      src: "/images/photos/offre-vente-whatsapp.webp",
+      alt: "Commerçante dans sa boutique",
+      credit: unsplash("g0-VSbPrOnc"),
+    },
+    "formation-marketing-digital-cameroun": {
+      src: "/images/photos/etudiants-plein-air.webp",
+      alt: "Étudiants avec leurs ordinateurs",
+      credit: unsplash("vWqBjWbc_H4"),
+    },
     "site-web-entreprise-cameroun": {
       src: "/images/photos/developpeur-code.webp",
       alt: "Développeur qui conçoit un site web professionnel",

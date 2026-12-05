@@ -5,9 +5,9 @@ import { images } from "@/lib/images";
 import { BlogList } from "./BlogList";
 
 export const metadata: Metadata = {
-  title: "Blog : conseils en marketing digital, sites web et entrepreneuriat",
+  title: "Blog : marketing digital et sites web",
   description:
-    "Conseils pratiques de Digit Nexus sur le marketing digital, les réseaux sociaux, les sites web, l'IA et l'entrepreneuriat en Afrique.",
+    "Conseils simples pour trouver des clients au Cameroun : site web, WhatsApp, réseaux sociaux, Mobile Money et formation au marketing digital.",
   alternates: { canonical: "/blog/" },
 };
 

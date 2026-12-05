@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/apres-build.mjs",
     "start": "npx serve out",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "verifier": "node scripts/verifier.mjs"
   },
   "dependencies": {
     "next": "16.2.6",

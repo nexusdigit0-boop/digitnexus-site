@@ -1266,3 +1266,7 @@ h1, h2, h3, h4, .btn, .pill b, .section-tab strong { font-family: var(--font-pop
   .hero__center { padding-bottom: 56px; }
   .hero__video { height: 100%; }
 }
+
+/* Fluidité : pas de flou recalculé à chaque image de la vidéo */
+.hero--photo .hcard { backdrop-filter: none; background: rgba(15, 36, 68, 0.92); }
+.hero--photo .hero__glow { animation: none; }

@@ -4,9 +4,9 @@ import { images } from "@/lib/images";
 import { Portfolio } from "./Portfolio";
 
 export const metadata: Metadata = {
-  title: "Réalisations : développement, design, campagnes, vidéos et IA",
+  title: "Réalisations : sites web, logos, publicités",
   description:
-    "Découvrez les réalisations de Digit Nexus : développement web et plateforme, design de logos et flyers, campagnes sur les réseaux sociaux, vidéos et développement avec l'IA.",
+    "Nos travaux : sites web, logos, affiches, campagnes sur les réseaux sociaux et projets de marque. Aimez, commentez ou demandez le même.",
   alternates: { canonical: "/realisations/" },
 };
 

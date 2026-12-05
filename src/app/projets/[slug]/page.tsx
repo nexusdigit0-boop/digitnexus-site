@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: `${p.title} — projet design`,
-    description: p.summary,
+    description: `${p.summary} ${p.tag} : voyez les visuels, commentez ou demandez le même à Digit Nexus au Cameroun.`,
     alternates: { canonical: `/projets/${p.slug}/` },
     openGraph: { title: `${p.title} | ${site.name}`, description: p.summary, url: `/projets/${p.slug}/`, images: [{ url: p.cover }] },
   };

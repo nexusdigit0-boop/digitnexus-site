@@ -6,7 +6,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Contact : demandez votre devis gratuit",
+  title: "Contact et devis gratuit au Cameroun",
   description:
     "Contactez Digit Nexus par WhatsApp, téléphone ou e-mail pour discuter de votre projet digital et recevoir un devis gratuit.",
   alternates: { canonical: "/contact/" },

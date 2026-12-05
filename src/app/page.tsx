@@ -168,7 +168,8 @@ export default function HomePage() {
             <span className="eyebrow" data-reveal>Qui sommes-nous</span>
             <h2 data-reveal>On fait grandir votre activité.</h2>
             <p data-reveal>
-              Une équipe d&apos;ingénieurs et de passionnés du digital.
+              Digit Nexus est une agence digitale au Cameroun : création de sites web, community management, publicité
+              Facebook, création de logo et formation au marketing digital, à Douala, Yaoundé et à distance.
             </p>
             <Link className="btn btn--outline" href="/a-propos/" data-reveal>
               Qui nous sommes <Icon name="arrow" size={18} />

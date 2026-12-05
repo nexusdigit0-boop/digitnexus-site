@@ -33,16 +33,22 @@ const poppins = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Agence digitale : stratégie, réseaux sociaux, sites web | Cameroun`,
+    default: `Agence digitale au Cameroun : sites web et pub | ${site.name}`,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description:
+    "Digit Nexus, agence digitale au Cameroun : création de sites web, réseaux sociaux, publicité en ligne, logo et formation. Devis gratuit.",
   keywords: [
     "agence digitale Cameroun",
     "entreprise du numérique Cameroun",
     "entreprise informatique Cameroun",
     "agence web Douala",
     "agence web Yaoundé",
+    "community manager Douala",
+    "création de logo Cameroun",
+    "boutique en ligne Mobile Money",
+    "formation marketing digital Cameroun",
+    "vendre sur WhatsApp Cameroun",
     "agence de communication digitale",
     "agence de marketing digital",
     "création site web Cameroun",
