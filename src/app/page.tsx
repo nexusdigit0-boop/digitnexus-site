@@ -43,7 +43,7 @@ export default function HomePage() {
       {/* ================= HERO ================= */}
       <section className="hero hero--photo">
         <Image className="hero__bg" src={images.accueilFond.src} alt="" fill priority sizes="100vw" />
-        <HeroVideo src={heroVideo.src} />
+        <HeroVideo {...heroVideo} />
         <div className="hero__grid-bg" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">

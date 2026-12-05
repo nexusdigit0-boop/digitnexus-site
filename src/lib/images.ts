@@ -35,14 +35,23 @@ export type SiteImage = {
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
 
 /**
- * VIDÉO DE FOND DE L'ACCUEIL. Mettez le fichier dans public/videos/ puis indiquez son chemin.
- * Conseils : MP4, 1280 × 720, 8 à 15 secondes, moins de 3 Mo, sans son.
+ * VIDÉO DE FOND DE L'ACCUEIL (fichier dans public/videos/). MP4 1280 × 720, sans son, moins de 3 Mo.
  * `src: ""` = pas de vidéo (la photo `accueilFond` reste affichée).
+ * La vidéo actuelle est un montage des images du site (crédits dans les mentions légales).
+ * `chapters` : le texte affiché pendant chaque scène, avec son heure de début en secondes.
  */
-export const heroVideo: { src: string; credit: string | null } = {
-  src: "/videos/fond-accueil.mp4",
-  /** Pexels (licence gratuite, usage commercial autorisé). */
-  credit: "https://www.pexels.com/video/colorful-code-on-dark-background-34268861/",
+export const heroVideo = {
+  src: "/videos/accueil-digitnexus.mp4",
+  chapters: [
+    { at: 0, title: "Stratégie digitale", text: "Un plan avant de dépenser" },
+    { at: 2.4, title: "Réseaux sociaux & publicité", text: "Soyez vu par les bonnes personnes" },
+    { at: 5.0, title: "Logo & design", text: "Une marque qu'on reconnaît" },
+    { at: 7.6, title: "Sites web & boutiques", text: "Votre adresse en ligne" },
+    { at: 10.2, title: "Vente & Mobile Money", text: "Encaissez où sont vos clients" },
+    { at: 12.8, title: "Formations", text: "Apprenez à le faire vous-même" },
+    { at: 15.4, title: "Accompagnement", text: "De l'idée au lancement" },
+    { at: 18.0, title: "Digit Nexus", text: "Une seule équipe pour tout cela" },
+  ],
 };
 
 export const images = {
