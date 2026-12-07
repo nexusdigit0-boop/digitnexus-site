@@ -53,7 +53,7 @@ export const accounts: Account[] = [
   {
     name: "Cotritech Le Mbenguiste",
     network: "facebook",
-    // logo: "/images/mes-photos/logo-cotritech.webp",   ← à ajouter quand le logo sera fourni
+    logo: "/images/mes-photos/logo-digyra.webp",
     about: "École de langues, formations, visas pour l'Allemagne et billets d'avion · Douala",
     url: "https://www.facebook.com/profile.php?id=61580255896352",
     history: [],
