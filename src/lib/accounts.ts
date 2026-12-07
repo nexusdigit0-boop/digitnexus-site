@@ -38,7 +38,8 @@ export const accounts: Account[] = [
   {
     name: "Agence transit",
     network: "facebook",
-    about: "Agence de voyage · Bonabéri, Douala",
+    logo: "/images/mes-photos/logo-bourse-avenir.webp",
+    about: "BourseAvenir · Voyages, études et travail à l'étranger · Bonabéri, Douala",
     url: "https://www.facebook.com/share/1Ld5XwJ5yp/",
     history: [], // ajoutez ici les relevés d'abonnés : { month: "2026-12", followers: 0 }
   },
