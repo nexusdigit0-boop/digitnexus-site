@@ -66,6 +66,14 @@ export const accounts: Account[] = [
     url: "https://www.facebook.com/profile.php?id=61579009156997",
     history: [],
   },
+  {
+    name: "Woman Shop",
+    network: "facebook",
+    logo: "/images/mes-photos/logo-woman-shop.webp",
+    about: "Kaidox : prêt-à-porter et accessoires pour femmes",
+    url: "https://www.facebook.com/share/1H5y6ubzeN/",
+    history: [],
+  },
 ];
 
 export const monthLabel = (m: string) =>
