@@ -57,6 +57,16 @@ export const heroVideo = {
 };
 
 export const images = {
+  // ---------------------------------------------------------------- DÉVELOPPEMENT IA
+  /** Une image par étape, dans l'ordre (page Réalisations → Développement IA). */
+  etapesIa: [
+    { src: "/images/photos/ia-1.webp", alt: "Petit robot humanoïde qui regarde vers l'objectif", credit: unsplash("2EJCSULRwC8") },
+    { src: "/images/photos/ia-2.webp", alt: "Mains tenant une tablette qui affiche l'intelligence artificielle", credit: unsplash("Gy1p3CkNLms") },
+    { src: "/images/photos/ia-3.webp", alt: "Main de robot et main humaine autour des lettres AI", credit: unsplash("FHgWFzDDAOs") },
+    { src: "/images/photos/ia-4.webp", alt: "Tête dessinée en circuits électroniques", credit: unsplash("WhAQMsdRKMI") },
+    { src: "/images/photos/ia-5.webp", alt: "Robot humanoïde vu de profil", credit: unsplash("CjWsslYVnPI") },
+  ],
+
   // ---------------------------------------------------------------- MARQUES CONCEPT
   /** Photos utilisées dans les maquettes des marques concept (page Réalisations → Design). */
   maquettes: [

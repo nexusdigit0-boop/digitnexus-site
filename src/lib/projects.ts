@@ -76,7 +76,6 @@ export const sections: {
     icon: "play",
     short: "Nos vidéos, dont celles créées avec l'IA.",
     intro: "Vidéos promotionnelles, formats courts et créations réalisées avec l'intelligence artificielle.",
-    empty: "Nos vidéos arrivent très bientôt. Revenez vite, ou écrivez-nous pour en voir en avant-première.",
   },
   {
     id: "ia",
@@ -85,6 +84,14 @@ export const sections: {
     short: "Comment nous construisons avec l'IA.",
     intro: "L'intelligence artificielle accélère notre travail ; l'humain garde la direction, le contrôle et la qualité.",
   },
+];
+
+/** Ce que nous pouvons filmer et monter (illustrations, section « Vidéos »). */
+export const videoKinds = [
+  { title: "Vidéos courtes", text: "Pour TikTok, Reels et statuts WhatsApp.", image: "offre-reels" },
+  { title: "Publicité filmée", text: "Présenter un produit ou un lieu.", image: "offre-lancer-chaine" },
+  { title: "Montage avec l'IA", text: "Textes, sous-titres et effets.", image: "offre-video-ia" },
+  { title: "Chaîne et émissions", text: "Interviews et conseils réguliers.", image: "offre-chaine" },
 ];
 
 /** Étapes affichées dans la section « Développement IA ». */
@@ -127,6 +134,14 @@ export const projects: Project[] = [
   })),
 
   // ------------------------------------------------------------------- VIDÉOS
+  {
+    title: "Présentation de nos services",
+    section: "videos",
+    category: "Montage",
+    description: "Notre montage animé qui résume en 20 secondes tout ce que nous faisons.",
+    video: "/videos/accueil-digitnexus-2.mp4",
+    image: "/images/realisations/video-presentation.webp",
+  },
   // Exemple à copier (retirez les // ) :
   // {
   //   title: "Notre vidéo de présentation",

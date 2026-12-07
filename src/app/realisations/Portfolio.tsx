@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { aiSteps, projects, sections, type Project, type SectionId } from "@/lib/projects";
+import Image from "next/image";
+import { images } from "@/lib/images";
+import { aiSteps, videoKinds, projects, sections, type Project, type SectionId } from "@/lib/projects";
 import { whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { WorkCard } from "@/components/WorkCard";
@@ -97,10 +99,13 @@ export function Portfolio() {
               {s.id === "ia" && (
                 <ol className="ai-steps">
                   {aiSteps.map((step, i) => (
-                    <li key={step.title} className="why-card">
-                      <span className="ai-steps__num">0{i + 1}</span>
-                      <h3>{step.title}</h3>
-                      <p>{step.text}</p>
+                    <li key={step.title} className="why-card ai-card">
+                      <Image src={images.etapesIa[i].src} alt={images.etapesIa[i].alt} width={960} height={600} sizes="(max-width: 640px) 100vw, 33vw" />
+                      <div>
+                        <span className="ai-steps__num">0{i + 1}</span>
+                        <h3>{step.title}</h3>
+                        <p>{step.text}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -125,6 +130,24 @@ export function Portfolio() {
                   <p>{s.empty}</p>
                   <a className="btn btn--primary" href={whatsappLink(`Bonjour Digit Nexus, je souhaite voir vos réalisations : ${s.title}.`)} target="_blank" rel="noopener">
                     <WhatsAppIcon size={20} /> Nous écrire
+                  </a>
+                </div>
+              )}
+
+              {s.id === "videos" && (
+                <div className="kinds">
+                  <h3>Ce que nous pouvons filmer pour vous</h3>
+                  <ul>
+                    {videoKinds.map((k) => (
+                      <li key={k.title}>
+                        <img src={`/images/photos/${k.image}.webp`} alt={k.title} loading="lazy" width={480} height={300} />
+                        <strong>{k.title}</strong>
+                        <span>{k.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="btn btn--primary" href={whatsappLink("Bonjour Digit Nexus, je veux une vidéo pour mon activité.")} target="_blank" rel="noopener">
+                    <WhatsAppIcon size={20} /> Je veux une vidéo
                   </a>
                 </div>
               )}

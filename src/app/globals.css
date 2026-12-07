@@ -1335,3 +1335,23 @@ body:has(.viewer[open]) { overflow: hidden; }
 /* Une seule affiche : on l'affiche en plus grand */
 .gallery button:only-child { grid-column: 1 / -1; max-width: 620px; }
 .gallery button:only-child img { max-height: 520px; }
+
+/* ---------- Vidéos : exemples de formats ---------- */
+.kinds { display: grid; justify-items: center; gap: 22px; margin-top: 40px; }
+.kinds h3 { font-size: 22px; text-align: center; }
+.kinds ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; }
+.kinds li { display: grid; align-content: start; gap: 6px; padding: 10px 10px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.kinds img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-sm); }
+.kinds strong { font-size: 15px; margin-top: 4px; }
+.kinds span { color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .kinds ul { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .kinds ul { grid-template-columns: 1fr; } }
+
+/* ---------- Développement IA : une image par étape ---------- */
+.ai-card { padding: 0; overflow: hidden; }
+.ai-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ai-card > div { padding: 22px 24px 26px; }
+.ai-steps { display: flex; flex-wrap: wrap; justify-content: center; }
+.ai-steps li { width: calc((100% - 36px) / 3); }
+@media (max-width: 1080px) { .ai-steps li { width: calc((100% - 18px) / 2); } }
+@media (max-width: 640px) { .ai-steps li { width: 100%; } }
