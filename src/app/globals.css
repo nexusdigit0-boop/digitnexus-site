@@ -1312,3 +1312,26 @@ img.account__logo { width: 64px; height: 64px; object-fit: contain; padding: 3px
 .backbar__next em { font-style: normal; }
 .backbar + .page-hero { padding-top: calc(var(--header-h) + 100px); }
 @media (max-width: 640px) { .backbar__next em { display: none; } }
+.profile__cover { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.profile__card { display: grid; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.profile__card blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--teal); font-size: 17px; }
+.profile__card dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
+.profile__card dt { color: var(--muted); }
+.profile__card dd { margin: 0; font-weight: 500; }
+
+/* ---------- Affiches d'un compte : entières, puis en grand ---------- */
+.gallery { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: start; }
+.gallery button { display: grid; gap: 8px; padding: 10px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); color: var(--text); text-align: center; font-size: 14px; font-weight: 500; transition: border-color 0.2s, transform 0.25s var(--ease); }
+.gallery button:hover { border-color: var(--teal); transform: translateY(-3px); }
+.gallery button img { width: 100%; height: auto; max-height: 330px; aspect-ratio: auto; object-fit: contain; border: 0; background: #fff; border-radius: var(--radius-sm); }
+.gallery button em { font-style: normal; color: var(--teal-600); font-weight: 600; font-size: 13px; }
+.viewer { width: min(96vw, 780px); max-height: 94vh; padding: 0; border: 0; border-radius: var(--radius); background: var(--bg); overflow: auto; overscroll-behavior: contain; }
+.viewer::backdrop { background: rgba(3, 10, 22, 0.88); }
+.viewer img { width: 100%; height: auto; }
+.viewer__bar { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 10px; padding: 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.viewer__bar button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-weight: 600; }
+.viewer__bar .viewer__close { border: 0; background: var(--grad); color: #fff; }
+body:has(.viewer[open]) { overflow: hidden; }
+/* Une seule affiche : on l'affiche en plus grand */
+.gallery button:only-child { grid-column: 1 / -1; max-width: 620px; }
+.gallery button:only-child img { max-height: 520px; }

@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "./Icon";
+
+type Item = { label: string; image: string; thumb?: string };
+
+/** Affiches et photos d'un compte : un clic les ouvre en grand, sans quitter la page. */
+export function Gallery({ items, owner }: { items: Item[]; owner: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const current = open === null ? null : items[open];
+
+  useEffect(() => {
+    if (open !== null && !dialog.current?.open) dialog.current?.showModal();
+  }, [open]);
+
+  const move = (step: number) => setOpen((i) => (i === null ? i : (i + step + items.length) % items.length));
+
+  return (
+    <>
+      <div className="gallery">
+        {items.map((c, i) => (
+          <button type="button" key={c.image} onClick={() => setOpen(i)} aria-label={`Agrandir : ${c.label}`}>
+            <img src={c.thumb ?? c.image} alt={`${owner} : ${c.label}`} loading="lazy" />
+            <span>{c.label}</span>
+            <em>Voir en grand</em>
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        className="viewer"
+        aria-label={current?.label}
+        onClose={() => setOpen(null)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
+      >
+        {current && (
+          <>
+            <div className="viewer__bar">
+              <button type="button" className="viewer__close" onClick={() => dialog.current?.close()}>
+                <Icon name="close" size={20} /> Fermer
+              </button>
+              {items.length > 1 && (
+                <button type="button" onClick={() => move(1)}>
+                  Suivante <Icon name="arrow" size={18} />
+                </button>
+              )}
+            </div>
+            <img src={current.image} alt={`${owner} : ${current.label}`} />
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}

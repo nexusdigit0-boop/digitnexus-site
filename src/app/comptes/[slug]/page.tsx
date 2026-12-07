@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { Growth } from "@/components/Accounts";
 import { BackBar } from "@/components/BackBar";
 import { Comments } from "@/components/Comments";
+import { Gallery } from "@/components/Gallery";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { LikeButton } from "@/components/LikeButton";
 import { NetworkIcon } from "@/components/NetworkIcon";
@@ -71,6 +72,31 @@ export default async function AccountPage({ params }: Props) {
       <section className="section">
         <div className="container project">
           <div className="project__main">
+            {a.cover && <img className="profile__cover" src={a.cover} alt={`Photo de couverture de ${a.name}`} width={851} height={315} />}
+
+            <div className="profile__block">
+              <h2>Publications</h2>
+              {a.captures && a.captures.length > 0 ? (
+                <Gallery items={a.captures} owner={a.name} />
+              ) : (
+                <p className="profile__soon">La sélection de publications arrive bientôt. En attendant, voyez-les directement sur la page {net.name}.</p>
+              )}
+            </div>
+
+            {(a.intro || a.category) && (
+              <div className="profile__block">
+                <h2>La page en bref</h2>
+                <div className="profile__card">
+                  {a.intro && <blockquote>{a.intro}</blockquote>}
+                  <dl>
+                    {a.category && (<><dt>Activité</dt><dd>{a.category}</dd></>)}
+                    {a.place && (<><dt>Lieu</dt><dd>{a.place}</dd></>)}
+                    <dt>Réseau</dt><dd>{net.name}</dd>
+                  </dl>
+                </div>
+              </div>
+            )}
+
             <div className="profile__block">
               <h2>Ce que propose {a.name}</h2>
               <div className="feature-grid">
@@ -90,22 +116,6 @@ export default async function AccountPage({ params }: Props) {
                 </ol>
               </div>
             )}
-
-            <div className="profile__block">
-              <h2>Publications</h2>
-              {a.captures && a.captures.length > 0 ? (
-                <div className="gallery">
-                  {a.captures.map((c) => (
-                    <a key={c.image} href={c.image} target="_blank" rel="noopener">
-                      <img src={c.image} alt={`${a.name} : ${c.label}`} loading="lazy" />
-                      <span>{c.label}</span>
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p className="profile__soon">La sélection de publications arrive bientôt. En attendant, voyez-les directement sur la page {net.name}.</p>
-              )}
-            </div>
 
             {a.videos && a.videos.length > 0 && (
               <div className="profile__block">
