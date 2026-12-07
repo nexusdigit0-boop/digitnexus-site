@@ -1,13 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/lib/services";
-import { projects } from "@/lib/projects";
+import { accounts } from "@/lib/accounts";
 import { heroVideo, images } from "@/lib/images";
 import { HeroVideo } from "@/components/HeroVideo";
 import { clients, community, communityLink, homeFaq, stats, whatsappLink } from "@/lib/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { ServiceCard } from "@/components/ServiceCard";
-import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
 import { ContactSection } from "@/components/ContactSection";
 import { SectionHeading } from "@/components/ui";
@@ -272,14 +271,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= RÉALISATIONS ================= */}
+      {/* ================= COMPTES ================= */}
       <section className="section">
         <div className="container">
-          <SectionHeading center eyebrow="Réalisations" title="Nos dernières créations" />
-          <div className="work-grid">
-            {projects.slice(0, 6).map((p, i) => (
-              <WorkCard key={p.title} project={p} delay={(i % 3) + 1} />
+          <SectionHeading center eyebrow="Ils sont visibles avec nous" title="Des pages que nous animons" />
+          <div className="logo-row" data-reveal>
+            {accounts.map((a) => (
+              <Link key={a.slug} href={`/comptes/${a.slug}/`}>
+                {a.logo && <img src={a.logo} alt="" width={72} height={72} loading="lazy" />}
+                <span>{a.name}</span>
+              </Link>
             ))}
+            <a className="logo-row__you" href={whatsappLink("Bonjour Digit Nexus, je veux que mon entreprise soit visible sur votre site.")} target="_blank" rel="noopener">
+              <Icon name="rocket" size={30} />
+              <span>Votre entreprise ici</span>
+            </a>
           </div>
           <div className="center">
             <Link className="btn btn--outline" href="/realisations/">

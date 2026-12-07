@@ -6,7 +6,7 @@ import { designProjects } from "./designProjects";
  * ============================================================================
  *  Pour AJOUTER un travail : copiez un bloc { ... } dans la liste `projects`
  *  et choisissez sa `section` :
- *     "developpement" | "design" | "campagnes" | "videos" | "ia"
+ *     "developpement" | "design" | "videos" | "ia"
  *
  *  • Une image (flyer, affiche, capture de campagne) :
  *      image: "/images/mes-photos/mon-flyer.jpg",
@@ -16,13 +16,12 @@ import { designProjects } from "./designProjects";
  *  • Une vidéo YouTube (recommandé pour les grosses vidéos) : l'identifiant
  *      qui suit « v= » dans l'adresse :
  *      youtube: "dQw4w9WgXcQ",
- *  • Une campagne : précisez la plateforme, ex. platform: "Facebook / Meta Ads"
  *
  *  Publiez uniquement VOS travaux, et ceux de vos clients avec leur accord.
  * ============================================================================
  */
 
-export type SectionId = "developpement" | "design" | "reseaux" | "campagnes" | "videos" | "ia";
+export type SectionId = "developpement" | "design" | "reseaux" | "videos" | "ia";
 
 export type Project = {
   title: string;
@@ -70,14 +69,6 @@ export const sections: {
     icon: "chart",
     short: "Comptes gérés et croissance.",
     intro: "Des pages que nous créons et animons. Entrez et regardez par vous-même.",
-  },
-  {
-    id: "campagnes",
-    title: "Campagnes",
-    icon: "megaphone",
-    short: "Réseaux sociaux, Facebook et Meta Business.",
-    intro: "Les campagnes que nous menons sur les réseaux sociaux : animation de communauté, Facebook et Meta Business.",
-    note: "D'autres campagnes (Facebook Ads, Instagram, Meta Business Suite) seront publiées ici, avec l'accord des clients concernés.",
   },
   {
     id: "videos",
@@ -134,32 +125,6 @@ export const projects: Project[] = [
     image: p.cover,
     link: `/projets/${p.slug}/`,
   })),
-
-  // ---------------------------------------------------------------- CAMPAGNES
-  {
-    title: "Annonce « Réunion communauté »",
-    section: "campagnes",
-    category: "Communauté",
-    platform: "Réseaux sociaux",
-    description: "Invitation aux réunions en ligne de la communauté Digit Nexus.",
-    image: "/images/realisations/reunion-communaute.webp",
-  },
-  {
-    title: "Série « Nouvelle semaine »",
-    section: "campagnes",
-    category: "Engagement",
-    platform: "Réseaux sociaux",
-    description: "Publication hebdomadaire d'engagement : business, réseaux sociaux, IA, contenu et opportunités.",
-    image: "/images/realisations/nouvelle-semaine.webp",
-  },
-  {
-    title: "Série « Récap de la semaine »",
-    section: "campagnes",
-    category: "Engagement",
-    platform: "Réseaux sociaux",
-    description: "Bilan de fin de semaine et invitation aux nouveaux membres à se présenter.",
-    image: "/images/realisations/recap-semaine.webp",
-  },
 
   // ------------------------------------------------------------------- VIDÉOS
   // Exemple à copier (retirez les // ) :

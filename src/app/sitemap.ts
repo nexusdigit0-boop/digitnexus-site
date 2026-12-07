@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { posts } from "@/lib/blog";
 import { designProjects } from "@/lib/designProjects";
+import { accounts } from "@/lib/accounts";
 
 export const dynamic = "force-static";
 
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((p) => ({ url: `${site.url}${p.path}`, lastModified: now, priority: p.priority })),
     ...services.map((s) => ({ url: `${site.url}/services/${s.slug}/`, lastModified: now, priority: 0.85 })),
+    ...accounts.map((a) => ({ url: `${site.url}/comptes/${a.slug}/`, lastModified: now, priority: 0.6 })),
     ...designProjects.map((p) => ({ url: `${site.url}/projets/${p.slug}/`, lastModified: now, priority: 0.6 })),
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: new Date(p.date), priority: 0.6 })),
   ];

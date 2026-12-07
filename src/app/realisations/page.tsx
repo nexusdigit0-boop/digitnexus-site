@@ -6,7 +6,7 @@ import { Portfolio } from "./Portfolio";
 export const metadata: Metadata = {
   title: "Réalisations : sites web, logos, publicités",
   description:
-    "Nos travaux : sites web, logos, affiches, campagnes sur les réseaux sociaux et projets de marque. Aimez, commentez ou demandez le même.",
+    "Nos travaux : sites web, logos, affiches, pages sur les réseaux sociaux et projets de marque. Aimez, commentez ou demandez le même.",
   alternates: { canonical: "/realisations/" },
 };
 
@@ -16,7 +16,7 @@ export default function RealisationsPage() {
       <PageHero
         eyebrow="Réalisations"
         title={<>Des créations qui <span className="text-grad">marquent les esprits</span></>}
-        text="Développement, design, campagnes, vidéos et intelligence artificielle : choisissez une section pour découvrir nos travaux."
+        text="Développement, design, réseaux sociaux, vidéos et intelligence artificielle : choisissez une section pour découvrir nos travaux."
         photo={images.realisationsHero}
       />
       <section className="section">

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { accounts, monthLabel, type Account } from "@/lib/accounts";
+import { accountKey, accounts, monthLabel, type Account } from "@/lib/accounts";
 import { networks } from "@/lib/social";
-import { slugify } from "@/lib/reactions";
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Reactions } from "./Reactions";
@@ -10,7 +9,7 @@ import { NetworkIcon } from "./NetworkIcon";
 const nf = (n: number) => n.toLocaleString("fr-FR");
 
 /** Courbe simple de l'évolution des abonnés. */
-function Growth({ history }: { history: Account["history"] }) {
+export function Growth({ history }: { history: Account["history"] }) {
   if (history.length < 2) return null;
   const max = Math.max(...history.map((h) => h.followers), 1);
   const pts = history.map((h, i) => [(i / (history.length - 1)) * 300, 100 - (h.followers / max) * 90]);
@@ -47,7 +46,7 @@ function AccountCard({ a }: { a: Account }) {
           <span className="account__net" style={{ color: net.color === "#111827" ? "inherit" : net.color }}><NetworkIcon id={a.network} size={15} /> {net.name}</span>
         </div>
       </header>
-      {a.about && <p className="account__about">{a.about}</p>}
+      <p className="account__about">{a.about}{a.place ? ` · ${a.place}` : ""}</p>
       {last && (
         <p className="account__total">
           <strong>{nf(last.followers)}</strong> abonnés
@@ -55,27 +54,18 @@ function AccountCard({ a }: { a: Account }) {
         </p>
       )}
       <Growth history={a.history} />
-      {a.captures && (
-        <div className="account__captures">
-          {a.captures.map((c) => (
-            <a key={c.image} href={c.image} target="_blank" rel="noopener">
-              <img src={c.image} alt={`${a.name} — ${c.label}`} loading="lazy" />
-              <small>{c.label}</small>
-            </a>
-          ))}
-        </div>
-      )}
       <div className="account__actions">
-        {a.url && <a className="btn btn--primary" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> Entrer sur la page {net.name}</a>}
-        </div>
-      <Reactions slug={slugify(`${a.network} ${a.name}`)} title={`${a.name} (${net.name})`} url={`${site.url}/realisations/#reseaux`} />
+        <Link className="btn btn--primary" href={`/comptes/${a.slug}/`}>Découvrir le compte <Icon name="arrow" size={16} /></Link>
+        {a.url && <a className="btn btn--outline" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> {net.name}</a>}
+      </div>
+      <Reactions slug={accountKey(a)} title={`${a.name} (${net.name})`} url={`${site.url}/comptes/${a.slug}/`} />
     </article>
   );
 }
 
 export function Accounts() {
   if (accounts.length > 0)
-    return <div className="accounts">{accounts.map((a) => <AccountCard key={a.network + a.name} a={a} />)}</div>;
+    return <div className="accounts">{accounts.map((a) => <AccountCard key={a.slug} a={a} />)}</div>;
   return (
     <div className="section-empty">
       <div className="net-row">

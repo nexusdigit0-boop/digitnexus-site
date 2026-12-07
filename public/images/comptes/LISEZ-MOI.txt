@@ -1,0 +1,1 @@
+Un dossier par compte. Déposez-y les images, vidéos et PDF, puis déclarez-les dans src/lib/accounts.ts.

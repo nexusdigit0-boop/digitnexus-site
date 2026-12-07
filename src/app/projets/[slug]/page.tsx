@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { designProjects, getDesignProject } from "@/lib/designProjects";
 import { site, whatsappLink } from "@/lib/site";
@@ -7,6 +6,7 @@ import { orderLink } from "@/lib/reactions";
 import { Comments } from "@/components/Comments";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { LikeButton } from "@/components/LikeButton";
+import { BackBar } from "@/components/BackBar";
 import { ProjectCards } from "@/components/ProjectCards";
 import { OpinionForm } from "@/components/OpinionForm";
 import { Carousel } from "./Carousel";
@@ -33,15 +33,14 @@ export default async function ProjectPage({ params }: Props) {
   const p = getDesignProject((await params).slug);
   if (!p) notFound();
   const url = `${site.url}/projets/${p.slug}/`;
+  const next = designProjects[(designProjects.indexOf(p) + 1) % designProjects.length];
 
   return (
     <>
+      <BackBar back="/realisations/#design" label="Retour aux projets" next={{ href: `/projets/${next.slug}/`, name: next.title }} />
       <section className="page-hero project-hero">
         <div className="hero__glow" aria-hidden="true" />
         <div className="container page-hero__inner">
-          <nav className="breadcrumb" aria-label="Fil d'Ariane">
-            <Link href="/realisations/#design">Réalisations · Design</Link> / <span>{p.title}</span>
-          </nav>
           <span className="pill"><b>{p.concept ? "Projet concept" : "Projet"}</b> {p.tag}</span>
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
