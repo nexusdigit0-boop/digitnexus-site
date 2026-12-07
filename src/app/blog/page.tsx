@@ -15,7 +15,6 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="Blog"
         title={<>Conseils pour <span className="text-grad">grandir en ligne</span></>}
         text="Des idées pratiques sur le marketing digital, les réseaux sociaux, les sites web, l'IA et l'entrepreneuriat."
         photo={images.blogHero}

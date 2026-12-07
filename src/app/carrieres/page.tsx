@@ -23,7 +23,6 @@ export default function CareersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Carrières"
         title={<>Rejoignez <span className="text-grad">l&apos;aventure</span> Digit Nexus</>}
         text="Nous sommes toujours intéressés par des talents motivés : marketeurs, designers, développeurs et commerciaux."
         photo={images.accueilPlateforme}

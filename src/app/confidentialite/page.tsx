@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Informations" title="Politique de confidentialité" text="Vos données vous appartiennent. Voici comment nous les traitons." />
+      <PageHero title="Politique de confidentialité" text="Vos données vous appartiennent. Voici comment nous les traitons." />
       <section className="section">
         <div className="container prose">
           <h2>Données collectées</h2>

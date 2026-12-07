@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function LegalPage() {
   return (
     <>
-      <PageHero eyebrow="Informations" title="Mentions légales" text="Informations légales et politique de confidentialité." />
+      <PageHero title="Mentions légales" text="Informations légales et politique de confidentialité." />
       <section className="section">
         <div className="container prose">
           <h2>Éditeur du site</h2>

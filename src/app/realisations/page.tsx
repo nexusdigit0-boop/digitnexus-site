@@ -14,7 +14,6 @@ export default function RealisationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Réalisations"
         title={<>Des créations qui <span className="text-grad">marquent les esprits</span></>}
         text="Développement, design, réseaux sociaux, vidéos et intelligence artificielle : choisissez une section pour découvrir nos travaux."
         photo={images.realisationsHero}

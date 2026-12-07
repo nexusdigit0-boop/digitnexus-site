@@ -25,7 +25,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Nos services"
         title={<>Par quoi <span className="text-grad">commencer</span> ?</>}
         text="Partez de ce que vous voulez obtenir."
         photo={images.services["visibilite-360"]}

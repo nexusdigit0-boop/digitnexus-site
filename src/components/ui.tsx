@@ -28,12 +28,10 @@ export function SectionHeading({
 }
 
 export function PageHero({
-  eyebrow,
   title,
   text,
   photo,
 }: {
-  eyebrow: string;
   title: ReactNode;
   text: string;
   /** Photo de fond optionnelle (voir src/lib/images.ts). */
@@ -44,9 +42,6 @@ export function PageHero({
       {photo && <Image className="section__bg" src={photo.src} alt="" fill priority sizes="100vw" />}
       <div className="hero__glow" aria-hidden="true" />
       <div className="container page-hero__inner">
-        <span className="pill" data-reveal>
-          {eyebrow}
-        </span>
         <h1 data-reveal>{title}</h1>
         <p data-reveal>{text}</p>
       </div>

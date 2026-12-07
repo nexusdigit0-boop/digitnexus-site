@@ -39,7 +39,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="À propos"
         title={<>Votre <span className="text-grad">partenaire digital</span> en Afrique</>}
         text="Une agence digitale camerounaise menée par des ingénieurs."
         photo={images.aproposHero}

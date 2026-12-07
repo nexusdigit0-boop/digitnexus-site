@@ -76,9 +76,6 @@ export default async function ServicePage({ params }: Props) {
             <nav className="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
               <Link href="/">Accueil</Link> / <Link href="/services/">Services</Link> / <span>{service.title}</span>
             </nav>
-            <span className="pill" data-reveal>
-              <b>{service.number}</b> {service.title}
-            </span>
             <h1 data-reveal>{detail.headline}</h1>
             <p data-reveal>{detail.purpose}</p>
             <div className="service-hero__actions" data-reveal>

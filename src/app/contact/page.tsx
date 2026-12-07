@@ -16,7 +16,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title={<>Construisons quelque chose de <span className="text-grad">grand ensemble</span></>}
         text="Partagez quelques informations sur votre projet. Nous revenons vers vous pour une consultation gratuite et une proposition adaptée."
         photo={images.bandeauAction}
