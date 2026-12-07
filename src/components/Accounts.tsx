@@ -41,7 +41,7 @@ function AccountCard({ a }: { a: Account }) {
   return (
     <article className="account">
       <header>
-        {a.logo ? <img className="account__logo" src={a.logo} alt="" /> : <span className="account__logo" style={{ background: net.color }}><NetworkIcon id={a.network} /></span>}
+        {a.logo ? <img className="account__logo" src={a.logo} alt={`Logo ${a.name}`} width={64} height={64} loading="lazy" /> : <span className="account__logo" style={{ background: net.color }}><NetworkIcon id={a.network} /></span>}
         <div>
           <h3>{a.name}</h3>
           <span className="account__net" style={{ color: net.color === "#111827" ? "inherit" : net.color }}><NetworkIcon id={a.network} size={15} /> {net.name}</span>
@@ -66,7 +66,7 @@ function AccountCard({ a }: { a: Account }) {
         </div>
       )}
       <div className="account__actions">
-        {a.url && <a className="btn btn--primary" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> Voir la page {net.name}</a>}
+        {a.url && <a className="btn btn--primary" href={a.url} target="_blank" rel="noopener"><NetworkIcon id={a.network} size={18} /> Entrer sur la page {net.name}</a>}
         </div>
       <Reactions slug={slugify(`${a.network} ${a.name}`)} title={`${a.name} (${net.name})`} url={`${site.url}/realisations/#reseaux`} />
     </article>

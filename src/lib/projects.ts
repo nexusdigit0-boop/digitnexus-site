@@ -69,7 +69,7 @@ export const sections: {
     title: "Réseaux sociaux",
     icon: "chart",
     short: "Comptes gérés et croissance.",
-    intro: "Les comptes que nous faisons grandir, mois après mois.",
+    intro: "Des pages que nous créons et animons. Entrez et regardez par vous-même.",
   },
   {
     id: "campagnes",

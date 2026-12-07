@@ -42,6 +42,22 @@ export const accounts: Account[] = [
     url: "https://www.facebook.com/share/1Ld5XwJ5yp/",
     history: [], // ajoutez ici les relevés d'abonnés : { month: "2026-12", followers: 0 }
   },
+  {
+    name: "Immigration marketers",
+    network: "facebook",
+    logo: "/images/mes-photos/logo-immigration-marketers.webp",
+    about: "Agence de voyages · « Votre voyage est notre préoccupation »",
+    url: "https://www.facebook.com/share/1FdAgCDBGo/",
+    history: [],
+  },
+  {
+    name: "Cotritech Le Mbenguiste",
+    network: "facebook",
+    // logo: "/images/mes-photos/logo-cotritech.webp",   ← à ajouter quand le logo sera fourni
+    about: "École de langues, formations, visas pour l'Allemagne et billets d'avion · Douala",
+    url: "https://www.facebook.com/profile.php?id=61580255896352",
+    history: [],
+  },
 ];
 
 export const monthLabel = (m: string) =>

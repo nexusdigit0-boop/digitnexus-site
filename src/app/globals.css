@@ -1270,3 +1270,5 @@ h1, h2, h3, h4, .btn, .pill b, .section-tab strong { font-family: var(--font-pop
 /* Fluidité : pas de flou recalculé à chaque image de la vidéo */
 .hero--photo .hcard { backdrop-filter: none; background: rgba(15, 36, 68, 0.92); }
 .hero--photo .hero__glow { animation: none; }
+/* Logos des comptes : entiers, sur fond blanc */
+img.account__logo { width: 64px; height: 64px; object-fit: contain; padding: 3px; background: #fff; border: 1px solid var(--line); }
