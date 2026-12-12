@@ -44,6 +44,9 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/dropshipping/">Dropshipping</Link>
+            </li>
+            <li>
               <Link href="/carrieres/">Carrières</Link>
             </li>
           </ul>

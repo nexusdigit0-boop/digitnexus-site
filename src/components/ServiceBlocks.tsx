@@ -173,7 +173,10 @@ function Training() {
           />
           <p className="section-note">Les revenus dépendent de votre travail et de votre marché : aucun montant n&apos;est promis.</p>
           <div className="center">
-            <Link className="btn btn--outline" href="/blog/reseaux-sociaux-clients/">
+            <Link className="btn btn--primary" href="/dropshipping/">
+              Le dropshipping vous intéresse ? <Icon name="arrow" size={18} />
+            </Link>
+            <Link className="btn btn--outline" href="/blog/reseaux-sociaux-clients/" style={{ marginLeft: 12 }}>
               Lire gratuitement : transformer ses abonnés en clients <Icon name="arrow" size={18} />
             </Link>
           </div>

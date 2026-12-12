@@ -33,6 +33,7 @@ export function GET() {
     `- [À propos](${site.url}/a-propos/)`,
     `- [Services](${site.url}/services/)`,
     `- [Réalisations](${site.url}/realisations/)`,
+    `- [Dropshipping : vendre sans stock](${site.url}/dropshipping/)`,
     `- [Blog](${site.url}/blog/)`,
     `- [Contact et devis gratuit](${site.url}/contact/)`,
     "",

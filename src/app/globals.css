@@ -1355,3 +1355,17 @@ body:has(.viewer[open]) { overflow: hidden; }
 .ai-steps li { width: calc((100% - 36px) / 3); }
 @media (max-width: 1080px) { .ai-steps li { width: calc((100% - 18px) / 2); } }
 @media (max-width: 640px) { .ai-steps li { width: 100%; } }
+
+/* ---------- Page Dropshipping ---------- */
+.values--three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .values--three { grid-template-columns: 1fr; } }
+.react-row { display: grid; justify-items: center; gap: 8px; margin-bottom: 26px; }
+.compare tbody th { width: 28%; white-space: nowrap; }
+@media (max-width: 760px) { .compare tbody th { width: auto; white-space: normal; } }
+
+.drop-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+.steps:has(.drop-photo)::before { display: none; }
+.steps:has(.drop-photo) { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.steps:has(.drop-photo) .step { text-align: left; }
+.steps:has(.drop-photo) .step .drop-photo { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) { .steps:has(.drop-photo) { grid-template-columns: 1fr; } }

@@ -6,9 +6,9 @@ import { sendMessage, submitVia } from "@/lib/send";
 import { supabaseEnabled } from "@/lib/supabase";
 import { SendButtons } from "./SendButtons";
 
-const nexts = ["Juste donner mon avis", "Je veux ce produit", "Parler du projet avec vous"];
+const defaultNexts = ["Juste donner mon avis", "Je veux ce produit", "Parler du projet avec vous"];
 
-function Choices({ legend, name, options, value, onChange }: { legend: string; name: string; options: string[]; value: string; onChange: (v: string) => void }) {
+export function Choices({ legend, name, options, value, onChange }: { legend: string; name: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <fieldset className="choices">
       <legend>{legend}</legend>
@@ -28,7 +28,7 @@ type Target = { slug: string; title: string; url: string };
  * Apprécier, suggérer, commander ou demander à en parler (WhatsApp ou Gmail).
  * Avec la base de données, le visiteur peut aussi publier un commentaire (validé avant affichage).
  */
-export function OpinionForm({ slug, title, url }: Target) {
+export function OpinionForm({ slug, title, url, nexts = defaultNexts }: Target & { nexts?: string[] }) {
   const id = useId();
   const [opinion, setOpinion] = useState("");
   const [next, setNext] = useState(nexts[0]);
