@@ -269,3 +269,22 @@ export function allCredits(): SiteImage[] {
   const seen = new Set<string>();
   return list.filter((i) => i.credit && !seen.has(i.src) && seen.add(i.src));
 }
+
+/** Texte alternatif d'une image dans la langue demandée (traductions : src/lib/imagesEn.ts). */
+import { altEn } from "./imagesEn";
+import type { Lang } from "./i18n";
+export const imgAlt = (img: { src: string; alt: string }, lang: Lang) => (lang === "en" ? altEn[img.alt] ?? img.alt : img.alt);
+
+/** Textes de la vidéo d'accueil en anglais (même ordre que `heroVideo.chapters`). */
+const chaptersEn = [
+  ["Digital strategy", "A plan before you spend"],
+  ["Social media & advertising", "Be seen by the right people"],
+  ["Logo & design", "A brand people recognise"],
+  ["Websites & shops", "Your address online"],
+  ["Sales & Mobile Money", "Get paid where your customers are"],
+  ["Training", "Learn to do it yourself"],
+  ["Support", "From idea to launch"],
+  ["Digit Nexus", "One team for all of this"],
+];
+export const heroVideoFor = (lang: Lang) =>
+  lang === "en" ? { ...heroVideo, chapters: heroVideo.chapters.map((c, i) => ({ ...c, title: chaptersEn[i][0], text: chaptersEn[i][1] })) } : heroVideo;

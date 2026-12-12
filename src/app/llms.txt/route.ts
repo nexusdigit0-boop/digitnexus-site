@@ -43,6 +43,9 @@ export function GET() {
     "## Questions fréquentes",
     ...homeFaq.map((f) => `- ${f.q} ${f.a}`),
     "",
+    "## English version",
+    `The whole site is also available in English under ${site.url}/en/ (for example ${site.url}/en/services/ and ${site.url}/en/about/). Digit Nexus is a digital agency in Cameroon: websites, social media, advertising, logo design, training and dropshipping.`,
+    "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

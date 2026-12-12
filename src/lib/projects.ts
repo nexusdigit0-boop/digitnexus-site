@@ -1,4 +1,4 @@
-import { designProjects } from "./designProjects";
+import { designProjects, localizeDesignProject } from "./designProjects";
 
 /**
  * ============================================================================
@@ -153,3 +153,49 @@ export const projects: Project[] = [
 ];
 
 export const sectionTitle = (id: SectionId) => sections.find((s) => s.id === id)!.title;
+
+/* ===================== Anglais ===================== */
+type Lang = "fr" | "en";
+
+const sectionsEn: Record<SectionId, { title: string; short: string; intro: string }> = {
+  developpement: { title: "Development", short: "Websites, platform and applications.", intro: "The digital products we design and build, online or under construction." },
+  design: { title: "Design", short: "Logos, flyers, posters and adverts.", intro: "Open a project, browse the designs and say “Like”." },
+  reseaux: { title: "Social media", short: "Managed accounts and growth.", intro: "Pages we create and run. Go in and see for yourself." },
+  videos: { title: "Videos", short: "Our videos, including those made with AI.", intro: "Promotional videos, short formats and creations made with artificial intelligence." },
+  ia: { title: "AI development", short: "How we build with AI.", intro: "Artificial intelligence speeds up our work; humans keep direction, control and quality." },
+};
+export const sectionsFor = (lang: Lang) => (lang === "en" ? sections.map((s) => ({ ...s, ...sectionsEn[s.id] })) : sections);
+
+const videoKindsEn = [
+  { title: "Short videos", text: "For TikTok, Reels and WhatsApp statuses." },
+  { title: "Filmed advert", text: "Present a product or a place." },
+  { title: "Editing with AI", text: "Texts, subtitles and effects." },
+  { title: "Channel and shows", text: "Interviews and regular advice." },
+];
+export const videoKindsFor = (lang: Lang) => (lang === "en" ? videoKinds.map((k, i) => ({ ...k, ...videoKindsEn[i] })) : videoKinds);
+
+const aiStepsEn = [
+  { title: "Understand the need", text: "Goals, users, budget: we write a clear specification before any line of code." },
+  { title: "Design and mock up", text: "Screens, journeys and visual identity, explored faster with AI tools then approved with you." },
+  { title: "Develop with AI", text: "AI assistants help write and document code; our engineers decide the architecture and review." },
+  { title: "Test and secure", text: "Checks on computer and mobile, performance, security and fixes before going live." },
+  { title: "Launch and monitor", text: "Deployment, audience and speed measurement, then continuous improvements." },
+];
+export const aiStepsFor = (lang: Lang) => (lang === "en" ? aiSteps : aiSteps).map((s, i) => (lang === "en" ? aiStepsEn[i] : s));
+
+const projectsEn: Record<string, { title?: string; category?: string; description?: string; status?: string }> = {
+  "Plateforme DigitNexus": { title: "DigitNexus platform", category: "Platform", description: "Online training, shop and dropshipping together: 17 mocked-up screens, database designed, development to come.", status: "In development" },
+  "Site web Digit Nexus": { title: "Digit Nexus website", category: "Website", description: "The site you are browsing: fast, mobile-friendly, light and dark theme, SEO and audience measurement.", status: "Live" },
+  "Présentation de nos services": { title: "Presentation of our services", category: "Editing", description: "Our animated montage that sums up everything we do in 20 seconds." },
+};
+
+/** Travail dans la langue demandée. Le titre français reste la clé pour les « J'aime » et les commentaires. */
+export function localizeProject(p: Project, lang: Lang): Project {
+  if (lang === "fr") return p;
+  const own = projectsEn[p.title];
+  if (own) return { ...p, ...own };
+  const d = designProjects.find((x) => p.link === `/projets/${x.slug}/`);
+  if (!d) return p;
+  const e = localizeDesignProject(d, "en");
+  return { ...p, title: e.title, category: e.tag, description: e.summary };
+}

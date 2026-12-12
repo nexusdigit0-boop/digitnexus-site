@@ -146,5 +146,80 @@ export const getAccount = (slug: string) => accounts.find((a) => a.slug === slug
 /** Identifiant des J'aime et commentaires d'un compte. */
 export const accountKey = (a: Account) => `compte-${a.slug}`;
 
-export const monthLabel = (m: string) =>
-  new Date(m + "-15T12:00:00").toLocaleDateString("fr-FR", { month: "short", year: "numeric" });
+export const monthLabel = (m: string, lang: "fr" | "en" = "fr") =>
+  new Date(m + "-15T12:00:00").toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { month: "short", year: "numeric" });
+
+/* ===================== Anglais ===================== */
+const accountsEn: Record<string, { category?: string; intro?: string; about: string; services: string[]; place?: string; captures?: string[] }> = {
+  "agence-transit": {
+    category: "Travel agency",
+    intro: "A travel agency: study, visit and work. We operate in the Schengen countries.",
+    about: "BourseAvenir: travel, study and work abroad.",
+    services: [
+      "Study and work in Germany",
+      "Language courses A1 to C2: 80,000 FCFA per level",
+      "TCF and TEF Canada: 40,000 FCFA",
+      "In person and online, 2 months per level",
+      "Visa procedures and applications",
+      "Study and visit trips",
+    ],
+    place: "Bonabéri, Douala",
+    captures: ["Study and work in Germany", "BLG-Engineering services"],
+  },
+  "immigration-marketers": {
+    category: "Travel agency",
+    intro: "Your journey is our concern.",
+    about: "Travel agency: “Your journey is our concern”.",
+    services: [
+      "Study and work in Germany",
+      "Language courses A1 to C2, in person and online",
+      "Free materials and exam preparation",
+      "Visa procedures and application preparation",
+      "Internship and work permit",
+    ],
+    captures: ["Training programme for Germany"],
+  },
+  "cotritech-le-mbenguiste": {
+    category: "Travel agency · Hotel · Ticket sales",
+    intro: "Your language school, professional training, visa procedures for Germany and airline ticket sales.",
+    about: "Language school, training, visas for Germany and airline tickets.",
+    services: [
+      "Language school",
+      "Professional training",
+      "Visa procedures for Germany",
+      "Airline ticket sales",
+      "Offices in Douala and Yaoundé",
+      "Offices in Dakar and Germany",
+    ],
+    place: "Douala and Yaoundé",
+    captures: ["Le Mbenguiste Institut: our offices"],
+  },
+  "man-shop": {
+    category: "Consignment store",
+    intro: "Kaidox, your network of multiple services and a modern men's clothing line in preparation. Trust, proximity and results.",
+    about: "Kaidox: multiple services and men's fashion, in preparation.",
+    services: ["Men's fashion (in preparation)", "Kaidox multiple services", "Shilajit Resin, 30 g jar"],
+    captures: ["Shilajit Resin, 30 g"],
+  },
+  "woman-shop": {
+    category: "Clothing (brand) · Ready-to-wear and accessories",
+    about: "Kaidox: ready-to-wear and accessories for women.",
+    services: ["Women's ready-to-wear", "Accessories"],
+  },
+};
+
+/** Compte dans la langue demandée (adresses, logos et images ne changent pas). */
+export function localizeAccount(a: Account, lang: "fr" | "en"): Account {
+  const e = accountsEn[a.slug];
+  if (lang === "fr" || !e) return a;
+  return {
+    ...a,
+    category: e.category ?? a.category,
+    intro: e.intro ?? a.intro,
+    about: e.about,
+    services: e.services,
+    place: e.place ?? a.place,
+    captures: a.captures?.map((c, i) => ({ ...c, label: e.captures?.[i] ?? c.label })),
+    news: a.news?.map((n) => n),
+  };
+}

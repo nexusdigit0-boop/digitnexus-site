@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     imageSizes: [240],
   },
   poweredByHeader: false,
+  // Deux layouts racine (français / anglais) : la page 404 est alors globale.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/Icon";
+import type { Lang } from "./i18n";
 
 export type Service = {
   slug: string;
@@ -159,4 +160,130 @@ export const services: Service[] = [
   },
 ];
 
-export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+
+type ServiceText = Omit<Service, "slug" | "number" | "icon">;
+
+/** Version anglaise : même ordre et mêmes adresses (slug), seuls les textes changent. */
+const servicesEn: Record<string, ServiceText> = {
+  "visibilite-360": {
+    title: "360° Visibility",
+    short: "Strategy, social media, ads and design: get seen and sell.",
+    intro: "One team for your plan, your social networks, your ads and your image.",
+    points: ["Digital strategy", "Social media and advertising", "Branding and design"],
+    deliverables: ["A clear plan", "Posts and ads", "Your logo and visuals"],
+    forWho: "Businesses, shop owners, creators and project owners.",
+    poles: [
+      {
+        id: "strategie",
+        title: "Digital strategy",
+        short: "A clear plan to find customers.",
+        points: ["Study of your market", "Target audience and message", "Publishing calendar", "Results tracking"],
+      },
+      {
+        id: "reseaux",
+        title: "Social media & advertising",
+        short: "We post, we run the ads, you get the customers.",
+        points: ["Management of your pages", "Visuals and short videos", "Facebook, Instagram and Google ads", "Replies to messages"],
+      },
+      {
+        id: "design",
+        title: "Branding & design",
+        short: "An image your customers recognise.",
+        points: ["Logo", "Colours and fonts", "Flyers and posters", "Cards and presentations"],
+      },
+    ],
+    seoTitle: "Community management and advertising in Cameroon",
+    seoDescription:
+      "Community management, Facebook, Instagram and Google ads, logo and visuals: get seen by your customers in Cameroon. Free quote.",
+  },
+  "sites-web": {
+    title: "Websites & e-commerce",
+    short: "Website, online shop, Mobile Money payment.",
+    intro: "A fast website that reassures and sells, visible on Google.",
+    points: [
+      "Showcase websites",
+      "E-commerce shops",
+      "Landing pages (lead capture pages)",
+      "Mobile Money and card integration",
+      "Search engine optimisation (SEO)",
+      "Maintenance, hosting and security",
+    ],
+    deliverables: [
+      "Mock-ups approved before development",
+      "Responsive site (phone, tablet, computer)",
+      "Launch with domain name and HTTPS",
+      "Training to get started",
+    ],
+    forWho: "Businesses, professionals, schools, shops and project owners.",
+    seoTitle: "Website creation in Cameroon",
+    seoDescription:
+      "Website, online shop and sales page creation in Cameroon, with Mobile Money payment and Google search optimisation. Free quote.",
+  },
+  monetisation: {
+    title: "Business & monetisation",
+    short: "Earn money from your audience.",
+    intro: "We turn your followers into buyers.",
+    points: [
+      "Profile audit (Instagram, TikTok, Facebook, YouTube)",
+      "Sales funnels",
+      "Digital products and subscriptions",
+      "Affiliate marketing",
+      "Brand partnerships",
+      "Return on investment optimisation",
+    ],
+    deliverables: [
+      "Audit report and earning opportunities",
+      "Offer and sales funnel set up",
+      "Sales tracking and adjustments",
+    ],
+    forWho: "Content creators, influencers, trainers, coaches and brands.",
+    seoTitle: "Earn money from your audience",
+    seoDescription:
+      "Monetise TikTok, Facebook, Instagram or YouTube in Cameroon: offer, sales funnel, digital products, affiliate marketing and Mobile Money.",
+  },
+  "formations-coaching": {
+    title: "Training & coaching",
+    short: "Learn digital skills.",
+    intro: "Practical training: social media, ads, e-commerce and AI.",
+    points: [
+      "Digital marketing",
+      "Content creation",
+      "Online advertising",
+      "E-commerce and dropshipping",
+      "AI tools for entrepreneurs",
+      "One-to-one coaching",
+    ],
+    deliverables: ["A programme suited to your level", "Hands-on sessions", "Training materials", "Follow-up after the training"],
+    forWho: "Students, entrepreneurs, sales and marketing teams.",
+    seoTitle: "Digital marketing training in Cameroon",
+    seoDescription:
+      "Practical training in Cameroon: WhatsApp Business, Facebook ads, video, complete digital marketing, from 15,000 to 75,000 FCFA.",
+  },
+  "accompagnement-business": {
+    title: "Support & networking",
+    short: "From idea to launch.",
+    intro: "We guide you and connect you with the right people.",
+    points: [
+      "Project structuring",
+      "Project follow-up and management",
+      "Business introductions",
+      "Entrepreneur community",
+      "Product and service launch",
+      "Follow-up of the first results",
+    ],
+    deliverables: ["Project roadmap", "Regular progress meetings", "Access to the Digit Nexus community"],
+    forWho: "Project owners, young companies and entrepreneurs about to launch.",
+    seoTitle: "Support for entrepreneurs in Cameroon",
+    seoDescription:
+      "From idea to launch in Cameroon: offer, margin, test, first customers and an entrepreneur community with Digit Nexus.",
+  },
+};
+
+/** Les services dans la langue demandée. */
+export function getServices(lang: Lang): Service[] {
+  if (lang === "fr") return services;
+  return services.map((s) => ({ ...s, ...servicesEn[s.slug] }));
+}
+
+export const getService = (slug: string, lang: Lang = "fr") => getServices(lang).find((s) => s.slug === slug);

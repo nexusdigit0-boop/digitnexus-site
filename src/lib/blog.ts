@@ -225,10 +225,211 @@ export const posts: Post[] = [
   },
 ];
 
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
-export const formatDate = (d: string) =>
-  new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+export const formatDate = (d: string, lang: "fr" | "en" = "fr") =>
+  new Date(d + "T12:00:00").toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
 export const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+type PostText = Pick<Post, "title" | "seoTitle" | "excerpt" | "category" | "sections" | "faq">;
+
+/** Version anglaise des articles : même adresse (slug), textes traduits. */
+const postsEn: Record<string, PostText> = {
+  "prix-site-web-cameroun": {
+    seoTitle: "How much a website costs in Cameroon",
+    title: "How much does a website cost in Cameroon? What drives the price",
+    excerpt: "Showcase site, shop or application: what pushes a quote up or down, and the costs to plan for afterwards.",
+    category: "Websites",
+    sections: [
+      {
+        title: "The type of website",
+        paragraphs: ["A showcase site presents your business. An online shop manages a catalogue, a basket and a payment. A web application manages accounts and data. Each level takes more work."],
+      },
+      {
+        title: "What changes the quote",
+        paragraphs: ["For the same scope, compare offers on these points:"],
+        list: ["The number of pages and languages", "Mobile Money or card payment", "Writing the texts and taking the photos", "A custom design or a template", "Training to edit the site yourself"],
+      },
+      {
+        title: "The costs that come back",
+        paragraphs: ["After launch, plan for the domain name every year, hosting, upkeep and the payment provider's commission on sales."],
+      },
+      {
+        title: "Comparing two quotes",
+        paragraphs: ["Ask what is included, who owns the domain and the code, the delivery time, the number of revisions and the total cost over one year."],
+      },
+    ],
+    faq: [
+      { q: "Can I pay in instalments?", a: "At Digit Nexus: 40% at the start, 60% on delivery." },
+      { q: "Is the quote paid?", a: "No, it is free." },
+    ],
+  },
+  "vendre-sur-whatsapp-cameroun": {
+    seoTitle: "Selling on WhatsApp in Cameroon",
+    title: "Selling on WhatsApp in Cameroon: from chat to Mobile Money payment",
+    excerpt: "Catalogue, quick replies, proof and payment: a simple method to sell on WhatsApp Business.",
+    category: "Online selling",
+    sections: [
+      {
+        title: "Switch to WhatsApp Business",
+        paragraphs: ["The Business version is free and adds a business profile, a catalogue, quick replies and labels to follow your customers."],
+      },
+      {
+        title: "Prepare the catalogue",
+        paragraphs: ["Each product has a sharp photo, a price, a short description and the delivery conditions."],
+      },
+      {
+        title: "Close the sale and get paid",
+        paragraphs: ["Summarise the order in writing, then give the payment method. Check that the money has arrived in your Mobile Money account before shipping: a screenshot is not enough."],
+      },
+      {
+        title: "Follow up without being a nuisance",
+        paragraphs: ["Use statuses for your new arrivals and only write to people who agreed to it."],
+      },
+    ],
+    faq: [
+      { q: "Do I need a website to sell?", a: "Not to start. A website becomes useful to be found on Google and to present a large catalogue." },
+    ],
+  },
+  "formation-marketing-digital-cameroun": {
+    seoTitle: "Choosing a digital marketing course",
+    title: "Digital marketing training in Cameroon: how to choose well",
+    excerpt: "The questions to ask before paying: programme, practice, trainer, follow-up and certificate.",
+    category: "Training",
+    sections: [
+      {
+        title: "Start from your goal",
+        paragraphs: ["Running your own page, finding a job or serving clients: the programme is not the same."],
+      },
+      {
+        title: "The questions to ask",
+        paragraphs: ["Before paying, ask about:"],
+        list: ["The share of practice on real accounts", "The number of hours and of learners per session", "Follow-up after the training", "What you will be able to do at the end"],
+      },
+      {
+        title: "Beware of promises",
+        paragraphs: ["No training guarantees an income. Prefer the one that makes you produce work you can show."],
+      },
+    ],
+    faq: [
+      { q: "What are Digit Nexus's prices?", a: "From 15,000 to 25,000 FCFA per module, and 75,000 FCFA for the 40-hour pack." },
+    ],
+  },
+  "site-web-entreprise-cameroun": {
+    seoTitle: "Why your business needs a website",
+    title: "Why your business needs a real website (and not just a Facebook page)",
+    excerpt:
+      "Social media is essential, but you do not own it. Here is what a professional website adds, and how to launch it well.",
+    category: "Websites",
+    sections: [
+      {
+        title: "You do not own social media",
+        paragraphs: [
+          "A Facebook page or an Instagram account is an excellent point of contact. But the rules change without warning: lower reach, suspended accounts, modified algorithms. Your visibility then depends on a company you have no control over.",
+          "A website is in your name. Your domain, your content, your contacts: you stay in charge of your online presence.",
+        ],
+      },
+      {
+        title: "Be found on Google at the right moment",
+        paragraphs: [
+          "When a customer looks for \"caterer in Douala\" or \"communication agency in Yaoundé\", they type it into Google. Without a well-built website, you simply do not appear in those results.",
+          "A site optimised for search (SEO) works for you day and night: it answers the searches of customers who already have a need.",
+        ],
+      },
+      {
+        title: "Build trust before the first call",
+        paragraphs: [
+          "Before buying, most customers check who you are. A clear, fast, professional site reassures: your services, your work, your contact details and your terms are in one place.",
+        ],
+        list: [
+          "One page per service, with what is included",
+          "Your work and, with their permission, your clients",
+          "A visible WhatsApp button and contact form",
+          "Your contact details and the area you serve",
+        ],
+      },
+      {
+        title: "Sell and get paid online",
+        paragraphs: [
+          "With an online shop and payment by Mobile Money or card, your customers can order at any hour. Even without a shop, a well-designed capture page turns visitors into contacts to call back.",
+        ],
+      },
+      {
+        title: "How to launch your site well",
+        paragraphs: ["A few simple rules make the difference between a site that sleeps and a site that earns:"],
+        list: [
+          "A domain name in your name (.com or .cm)",
+          "A fast site, designed for the phone first",
+          "Clear texts that speak about your customers' problems",
+          "A listing in Google Search Console and a Google Business Profile",
+          "Regular updates (projects, articles, offers)",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How much does a website cost?", a: "The price depends on the number of pages and the features (shop, payment, customer area). Ask for a free quote for an exact figure." },
+      { q: "Do I need a site if I already have a Facebook page?", a: "Yes: the two complement each other. Social media attracts attention, the site reassures, converts and gets you on Google." },
+    ],
+  },
+  "reseaux-sociaux-clients": {
+    seoTitle: "Turning followers into customers",
+    title: "Social media: 6 habits to turn your followers into customers",
+    excerpt:
+      "Posting every day is not enough. Here are the habits that take a page from \"pretty\" to \"profitable\".",
+    category: "Social media",
+    sections: [
+      {
+        title: "1. Know who you are talking to",
+        paragraphs: [
+          "A post aimed at everyone reaches no one. Define your ideal customer: their age, their city, their problems, what makes them buy. Every piece of content should speak to them directly.",
+        ],
+      },
+      {
+        title: "2. Show rather than tell",
+        paragraphs: [
+          "Before / after, behind the scenes, demonstrations, testimonials: concrete content inspires more trust than slogans. A short video shot on a phone is often worth more than a perfect poster.",
+        ],
+      },
+      {
+        title: "3. Give a clear action",
+        paragraphs: [
+          "Every post should say what to do next: \"Write to us on WhatsApp\", \"Book your place\", \"Discover the offer\". Without a call to action, interest fades.",
+        ],
+      },
+      {
+        title: "4. Reply fast",
+        paragraphs: [
+          "A message left unanswered for two days is often a lost sale. Organise yourself to reply quickly, with quick replies prepared in WhatsApp Business.",
+        ],
+      },
+      {
+        title: "5. Be regular rather than perfect",
+        paragraphs: [
+          "Three quality posts a week, kept up over time, beat ten posts in one month and then nothing. A simple editorial calendar helps enormously.",
+        ],
+      },
+      {
+        title: "6. Measure and adjust",
+        paragraphs: ["Each month, look at what really works:"],
+        list: [
+          "Which posts generate messages?",
+          "Which format (video, carousel, photo) reaches the most people?",
+          "How much does a lead cost when you run ads?",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How often should I post?", a: "Three quality posts a week are a good start for most businesses, plus regular stories." },
+      { q: "Do I need to run ads?", a: "It is not compulsory, but a well-targeted ad speeds up results a lot, even with a small budget." },
+    ],
+  },
+};
+
+/** Les articles dans la langue demandée. */
+export function getPosts(lang: "fr" | "en"): Post[] {
+  if (lang === "fr") return posts;
+  return posts.map((p) => ({ ...p, ...postsEn[p.slug] }));
+}
+
+export const getPost = (slug: string, lang: "fr" | "en" = "fr") => getPosts(lang).find((p) => p.slug === slug);

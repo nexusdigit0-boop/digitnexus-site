@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
+import { useLang } from "./LangProvider";
+import { pick } from "@/lib/i18n";
 
 type Item = { label: string; image: string; thumb?: string };
 
 /** Affiches et photos d'un compte : un clic les ouvre en grand, sans quitter la page. */
 export function Gallery({ items, owner }: { items: Item[]; owner: string }) {
+  const lang = useLang();
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const current = open === null ? null : items[open];
@@ -21,10 +24,10 @@ export function Gallery({ items, owner }: { items: Item[]; owner: string }) {
     <>
       <div className="gallery">
         {items.map((c, i) => (
-          <button type="button" key={c.image} onClick={() => setOpen(i)} aria-label={`Agrandir : ${c.label}`}>
+          <button type="button" key={c.image} onClick={() => setOpen(i)} aria-label={`${pick(lang, "Agrandir", "Enlarge")} : ${c.label}`}>
             <img src={c.thumb ?? c.image} alt={`${owner} : ${c.label}`} loading="lazy" />
             <span>{c.label}</span>
-            <em>Voir en grand</em>
+            <em>{pick(lang, "Voir en grand", "View larger")}</em>
           </button>
         ))}
       </div>
@@ -42,11 +45,11 @@ export function Gallery({ items, owner }: { items: Item[]; owner: string }) {
           <>
             <div className="viewer__bar">
               <button type="button" className="viewer__close" onClick={() => dialog.current?.close()}>
-                <Icon name="close" size={20} /> Fermer
+                <Icon name="close" size={20} /> {pick(lang, "Fermer", "Close")}
               </button>
               {items.length > 1 && (
                 <button type="button" onClick={() => move(1)}>
-                  Suivante <Icon name="arrow" size={18} />
+                  {pick(lang, "Suivante", "Next")} <Icon name="arrow" size={18} />
                 </button>
               )}
             </div>

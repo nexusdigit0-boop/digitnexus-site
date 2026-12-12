@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Service } from "@/lib/services";
-import { images } from "@/lib/images";
+import { images, imgAlt } from "@/lib/images";
+import { type Lang, pick, withLang } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
 export function ServiceCard({
@@ -9,18 +10,20 @@ export function ServiceCard({
   delay = 0,
   compact = false,
   withImage = false,
+  lang = "fr",
 }: {
   service: Service;
   delay?: number;
   compact?: boolean;
   withImage?: boolean;
+  lang?: Lang;
 }) {
   const img = images.services[service.slug];
   return (
-    <Link href={`/services/${service.slug}/`} className={`service-card ${withImage && img ? "service-card--media" : ""}`} data-reveal data-delay={delay}>
+    <Link href={withLang(lang, `/services/${service.slug}/`)} className={`service-card ${withImage && img ? "service-card--media" : ""}`} data-reveal data-delay={delay}>
       {withImage && img && (
         <div className="service-card__media">
-          <Image src={img.src} alt={img.alt} width={800} height={500} sizes="(max-width: 640px) 100vw, 33vw" />
+          <Image src={img.src} alt={imgAlt(img, lang)} width={800} height={500} sizes="(max-width: 640px) 100vw, 33vw" />
           <span className="service-card__icon service-card__icon--float">
             <Icon name={service.icon} size={24} />
           </span>
@@ -45,7 +48,7 @@ export function ServiceCard({
           </ul>
         )}
         <span className="service-card__link" style={compact ? { marginTop: 20 } : undefined}>
-          En savoir plus <Icon name="arrow" size={18} />
+          {pick(lang, "En savoir plus", "Learn more")} <Icon name="arrow" size={18} />
         </span>
       </div>
     </Link>

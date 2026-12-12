@@ -133,3 +133,67 @@ export const designProjects: DesignProject[] = [
 ];
 
 export const getDesignProject = (slug: string) => designProjects.find((p) => p.slug === slug);
+
+/* ===================== Anglais ===================== */
+type Lang = "fr" | "en";
+
+const projectsEn: Record<string, { title: string; tag: string; summary: string; brief: [string, string][]; story?: string[]; slides: string[] }> = {
+  "mboa-cafe": {
+    title: "Mboa Café",
+    tag: "Branding · Coffee",
+    summary: "A local coffee with an image that makes you want to sit down.",
+    brief: [["Need", "Stand out on the shelf and on social media."], ["Idea", "A coffee bean rising like the sun."], ["Result", "Logo, colours, packet, poster and social post."]],
+    story: [
+      "“Mboa” means “our home” in Douala. We started from there: a coffee you recognise the way you recognise home.",
+      "The brown recalls roasting, the orange a morning beginning. On the packet, the arch-shaped label stands out from afar, even on a crowded shelf.",
+    ],
+    slides: ["Logo", "Colours and fonts", "Poster", "Packet", "Social post"],
+  },
+  "nene-karite": {
+    title: "Néné Karité",
+    tag: "Branding · Beauty",
+    summary: "A shea butter presented with the gentleness it deserves.",
+    brief: [["Need", "Inspire trust at first glance."], ["Idea", "A golden drop and a leaf: the substance and nature."], ["Result", "Logo, colours, jar, poster and story."]],
+    story: [
+      "Many families have known shea for ever. The brand does not try to overdo it: it shows the skin, the texture and the light.",
+      "Warm tones, a calm typeface, a plain jar with a golden lid. Every item stays readable on a small phone screen.",
+    ],
+    slides: ["Logo", "Colours and fonts", "Poster", "Jar", "Story"],
+  },
+  "identite-digit-nexus": {
+    title: "Digit Nexus identity",
+    tag: "Logo & identity",
+    summary: "A logo, colours and materials that speak with one voice.",
+    brief: [["Need", "A recognisable brand."], ["Idea", "Two linked arrows: connection."], ["Result", "A complete system, light and dark."]],
+    slides: ["Round logo", "Horizontal logo", "Colours and font", "Business card", "Dark background version", "App icon"],
+  },
+  "communaute-digit-nexus": {
+    title: "Community visuals",
+    tag: "Social media",
+    summary: "A series of visuals to energise the community every week.",
+    brief: [["Need", "Keep the community active."], ["Idea", "Regular visual rendezvous."], ["Result", "A recognisable series."]],
+    slides: ["Good start to the week", "Community meeting", "New week", "Weekly recap"],
+  },
+  "affiches-publicitaires": {
+    title: "Advertising posters",
+    tag: "Flyers & adverts",
+    summary: "Posters that explain the offer at a glance.",
+    brief: [["Need", "Present the services quickly."], ["Idea", "A strong image, little text."], ["Result", "Three materials ready to publish."]],
+    slides: ["Trust us", "Visible, attractive and profitable", "Our services (story)"],
+  },
+};
+
+/** Projet design dans la langue demandée (les adresses et les images ne changent pas). */
+export function localizeDesignProject(p: DesignProject, lang: Lang): DesignProject {
+  const e = projectsEn[p.slug];
+  if (lang === "fr" || !e) return p;
+  return {
+    ...p,
+    title: e.title,
+    tag: e.tag,
+    summary: e.summary,
+    brief: e.brief.map(([title, text]) => ({ title, text })),
+    story: e.story ?? p.story,
+    slides: p.slides.map((s, i) => ({ ...s, label: e.slides[i] ?? s.label })),
+  };
+}

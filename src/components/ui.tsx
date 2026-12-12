@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { images, type SiteImage } from "@/lib/images";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
+import { type Lang, pick, withLang } from "@/lib/i18n";
 import { Icon, WhatsAppIcon } from "./Icon";
 
 export function SectionHeading({
@@ -50,10 +51,11 @@ export function PageHero({
 }
 
 export function CtaBand({
-  eyebrow = "Passons à l'action",
-  title = "Une question avant de vous décider ?",
-  text = "Écrivez-nous en quelques mots, le devis est gratuit.",
-}: { eyebrow?: string; title?: string; text?: string }) {
+  lang = "fr",
+  eyebrow = pick(lang, "Passons à l'action", "Let's get moving"),
+  title = pick(lang, "Une question avant de vous décider ?", "A question before you decide?"),
+  text = pick(lang, "Écrivez-nous en quelques mots, le devis est gratuit.", "Write to us in a few words, the quote is free."),
+}: { lang?: Lang; eyebrow?: string; title?: string; text?: string }) {
   return (
     <section className="section">
       <div className="container">
@@ -64,11 +66,11 @@ export function CtaBand({
           <h2>{title}</h2>
           <p>{text}</p>
           <div className="cta-band__actions">
-            <a className="btn btn--white" href={whatsappLink()} target="_blank" rel="noopener">
-              <WhatsAppIcon size={20} /> Discuter sur WhatsApp
+            <a className="btn btn--white" href={whatsappLinkFor(lang)} target="_blank" rel="noopener">
+              <WhatsAppIcon size={20} /> {pick(lang, "Discuter sur WhatsApp", "Chat on WhatsApp")}
             </a>
-            <Link className="btn btn--ghost-light" href="/contact/">
-              Demander un devis <Icon name="arrow" size={18} />
+            <Link className="btn btn--ghost-light" href={withLang(lang, "/contact/")}>
+              {pick(lang, "Demander un devis", "Request a quote")} <Icon name="arrow" size={18} />
             </Link>
           </div>
         </div>
@@ -77,11 +79,11 @@ export function CtaBand({
   );
 }
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ lang = "fr" }: { lang?: Lang }) {
   return (
-    <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener" aria-label="Discuter avec nous sur WhatsApp">
+    <a className="wa-float" href={whatsappLinkFor(lang)} target="_blank" rel="noopener" aria-label={pick(lang, "Discuter avec nous sur WhatsApp", "Chat with us on WhatsApp")}>
       <WhatsAppIcon size={26} />
-      <span>Discutons</span>
+      <span>{pick(lang, "Discutons", "Let's chat")}</span>
     </a>
   );
 }

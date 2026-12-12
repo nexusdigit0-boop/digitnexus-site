@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { images } from "@/lib/images";
 import type { Service } from "@/lib/services";
+import { type Lang, pick, withLang } from "@/lib/i18n";
+import { imgAlt } from "@/lib/images";
 import { Icon } from "./Icon";
 
 /** Les parties d'un grand service, chacune avec sa photo. */
-export function Poles({ poles }: { poles: NonNullable<Service["poles"]> }) {
+export function Poles({ poles, lang = "fr" }: { poles: NonNullable<Service["poles"]>; lang?: Lang }) {
   return (
     <section className="section">
       <div className="container poles">
@@ -15,7 +17,7 @@ export function Poles({ poles }: { poles: NonNullable<Service["poles"]> }) {
             <article className="pole" id={p.id} key={p.id} data-reveal>
               {img && (
                 <div className="pole__media">
-                  <Image src={img.src} alt={img.alt} width={960} height={640} sizes="(max-width: 860px) 100vw, 50vw" />
+                  <Image src={img.src} alt={imgAlt(img, lang)} width={960} height={640} sizes="(max-width: 860px) 100vw, 50vw" />
                 </div>
               )}
               <div className="pole__body">
@@ -28,8 +30,8 @@ export function Poles({ poles }: { poles: NonNullable<Service["poles"]> }) {
                   ))}
                 </ul>
                 {p.id === "design" && (
-                  <Link className="btn btn--primary" href="/realisations/#design" style={{ marginTop: 22 }}>
-                    Voir nos projets design <Icon name="arrow" size={18} />
+                  <Link className="btn btn--primary" href={`${withLang(lang, "/realisations/")}#design`} style={{ marginTop: 22 }}>
+                    {pick(lang, "Voir nos projets design", "See our design projects")} <Icon name="arrow" size={18} />
                   </Link>
                 )}
               </div>

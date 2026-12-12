@@ -1,3 +1,5 @@
+import type { Lang } from "./i18n";
+
 /**
  * Informations centrales de Digit Nexus.
  * Modifier ici = modifié sur tout le site (header, footer, SEO, contact…).
@@ -132,7 +134,91 @@ export const nav = [
   { label: "À propos", href: "/a-propos/" },
   { label: "Services", href: "/services/" },
   { label: "Réalisations", href: "/realisations/" },
-  { label: "Dropshipping", href: "/dropshipping/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
+
+/* ===================== Versions bilingues (FR / EN) ===================== */
+
+export const navLabels: Record<string, { fr: string; en: string }> = {
+  "/": { fr: "Accueil", en: "Home" },
+  "/a-propos/": { fr: "À propos", en: "About" },
+  "/services/": { fr: "Services", en: "Services" },
+  "/realisations/": { fr: "Réalisations", en: "Our work" },
+  "/dropshipping/": { fr: "Dropshipping", en: "Dropshipping" },
+  "/blog/": { fr: "Blog", en: "Blog" },
+  "/contact/": { fr: "Contact", en: "Contact" },
+};
+
+export const navFor = (lang: Lang) => nav.map((n) => ({ href: n.href, label: navLabels[n.href][lang] }));
+
+export const siteText = {
+  description: {
+    fr: site.description,
+    en: "Digit Nexus is a digital agency in Cameroon: website creation, digital strategy, social media, online advertising, branding, training and support for entrepreneurs in Africa.",
+  },
+  hero: {
+    fr: "Digit Nexus, agence digitale au Cameroun : création de sites web, réseaux sociaux, publicité en ligne, logo et formation. Devis gratuit.",
+    en: "Digit Nexus, digital agency in Cameroon: website creation, social media, online advertising, logo design and training. Free quote.",
+  },
+  areaServed: {
+    fr: site.areaServed,
+    en: ["Cameroon", "Douala", "Yaoundé", "Central Africa", "French-speaking Africa"],
+  },
+  country: { fr: "Cameroun", en: "Cameroon" },
+};
+
+export const statsFor = (lang: Lang) => {
+  const labels = {
+    fr: ["Grands services", "Étapes de méthode claires", "Solutions sur mesure", "Interlocuteur pour tout votre digital"],
+    en: ["Core services", "Clear steps in our method", "Tailor-made solutions", "One contact for all your digital needs"],
+  }[lang];
+  return stats.map((s, i) => ({ ...s, label: labels[i] }));
+};
+
+export const missionFor = (lang: Lang) =>
+  lang === "en"
+    ? { mission: "Help African entrepreneurs win with digital.", vision: "Be their number 1 digital partner." }
+    : mission;
+
+const techCategories: Record<string, string> = {
+  Données: "Data",
+  Hébergement: "Hosting",
+  Paiement: "Payment",
+  IA: "AI",
+};
+export const techStackFor = (lang: Lang) =>
+  techStack.map((t) => ({
+    name:
+      lang === "en"
+        ? ({ "Cartes bancaires": "Bank cards", "IA générative": "Generative AI", Automatisations: "Automation" } as Record<string, string>)[t.name] ?? t.name
+        : t.name,
+    category: lang === "en" ? techCategories[t.category] ?? t.category : t.category,
+  }));
+
+export const homeFaqFor = (lang: Lang) =>
+  lang === "en"
+    ? [
+        { q: "Where are you based?", a: "In Cameroon. We also work remotely anywhere in Africa." },
+        { q: "How much does it cost?", a: "It depends on the project. The quote is free." },
+        { q: "How do I pay?", a: "40% at the start, 60% on delivery." },
+        { q: "Will the website be mine?", a: "Yes, once you have paid in full." },
+        { q: "When can you start?", a: "Within a few days of the quote being approved." },
+      ]
+    : homeFaq;
+
+export const communityFor = (lang: Lang) =>
+  lang === "en"
+    ? { ...community, title: "Join the Digit Nexus community", text: "Meetings, advice and opportunities every week.", button: "Join the community" }
+    : community;
+
+export const communityLinkFor = (lang: Lang) =>
+  community.url ||
+  whatsappLink(
+    lang === "en"
+      ? "Hello Digit Nexus, I would like to join your community of entrepreneurs."
+      : "Bonjour Digit Nexus, je souhaite rejoindre votre communauté d'entrepreneurs.",
+  );
+
+export const whatsappLinkFor = (lang: Lang, message?: string) =>
+  whatsappLink(message ?? (lang === "en" ? "Hello Digit Nexus, I would like to discuss a project." : undefined));

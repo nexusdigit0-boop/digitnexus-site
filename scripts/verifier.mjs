@@ -24,6 +24,9 @@ for (const file of pages) {
   for (const k of [title, desc]) { if (seen.has(k)) errors.push(`${page} : titre ou description identique à ${seen.get(k)}`); seen.set(k, page); }
   if ((html.match(/<h1[ >]/g) ?? []).length !== 1) errors.push(`${page} : il faut exactement un titre principal (h1)`);
   if (!/rel="canonical"/.test(html)) errors.push(`${page} : adresse officielle (canonical) absente`);
+  const isEn = page === "/en/" || page.startsWith("/en/");
+  if (!new RegExp(`<html lang="${isEn ? "en" : "fr"}"`).test(html)) errors.push(`${page} : attribut lang incorrect`);
+  if (!/hreflang="fr"/i.test(html) || !/hreflang="en"/i.test(html)) errors.push(`${page} : liens hreflang fr/en absents`);
   if ((html.match(/<img [^>]*>/g) ?? []).some((i) => !/ alt=/.test(i))) errors.push(`${page} : image sans description (alt)`);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) if (!url.startsWith("//") && !exists(url)) errors.push(`${page} : lien cassé ${url}`);
 }

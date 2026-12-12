@@ -7,8 +7,11 @@
  * Le thème est appliqué avant l'affichage par le script de src/lib/theme.ts.
  */
 import { THEME_KEY } from "@/lib/theme";
+import { pick } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const lang = useLang();
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -24,7 +27,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   }
 
   return (
-    <button type="button" className={`theme-toggle ${className}`} onClick={toggle} aria-label="Changer de thème (clair / sombre)" title="Thème clair / sombre">
+    <button type="button" className={`theme-toggle ${className}`} onClick={toggle} aria-label={pick(lang, "Changer de thème (clair / sombre)", "Switch theme (light / dark)")} title={pick(lang, "Thème clair / sombre", "Light / dark theme")}>
       {/* Lune : affichée en thème clair */}
       <svg className="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />

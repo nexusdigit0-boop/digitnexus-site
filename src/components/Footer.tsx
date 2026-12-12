@@ -1,10 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { nav, site, whatsappLink } from "@/lib/site";
-import { services } from "@/lib/services";
+import { navFor, site, siteText, whatsappLinkFor } from "@/lib/site";
+import { getServices } from "@/lib/services";
+import { type Lang, pick, withLang } from "@/lib/i18n";
 import { Icon, WhatsAppIcon } from "./Icon";
 
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const nav = navFor(lang);
+  const services = getServices(lang);
   const socials = Object.entries(site.socials).filter(([, url]) => url);
   const year = new Date().getFullYear();
 
@@ -16,11 +19,14 @@ export function Footer() {
           {/* Version claire du logo, faite pour les fonds sombres */}
           <Image src="/images/logo-clair.webp" alt="Digit Nexus" width={438} height={121} className="footer__logo" />
           <p>
-            Plus qu&apos;une présence, une performance au service de votre croissance. Stratégie, création,
-            technologie et accompagnement pour entrepreneurs et entreprises.
+            {pick(
+              lang,
+              "Plus qu'une présence, une performance au service de votre croissance. Stratégie, création, technologie et accompagnement pour entrepreneurs et entreprises.",
+              "More than a presence, performance at the service of your growth. Strategy, creation, technology and support for entrepreneurs and businesses.",
+            )}
           </p>
-          <a className="footer__cta" href={whatsappLink()} target="_blank" rel="noopener">
-            <WhatsAppIcon size={18} /> Discutons de votre projet
+          <a className="footer__cta" href={whatsappLinkFor(lang)} target="_blank" rel="noopener">
+            <WhatsAppIcon size={18} /> {pick(lang, "Discutons de votre projet", "Let's talk about your project")}
           </a>
           {socials.length > 0 && (
             <ul className="footer__socials">
@@ -36,18 +42,15 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="footer__title">Navigation</h3>
+          <h3 className="footer__title">{pick(lang, "Navigation", "Navigation")}</h3>
           <ul className="footer__list">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={withLang(lang, item.href)}>{item.label}</Link>
               </li>
             ))}
             <li>
-              <Link href="/dropshipping/">Dropshipping</Link>
-            </li>
-            <li>
-              <Link href="/carrieres/">Carrières</Link>
+              <Link href={withLang(lang, "/carrieres/")}>{pick(lang, "Carrières", "Careers")}</Link>
             </li>
           </ul>
         </div>
@@ -57,7 +60,7 @@ export function Footer() {
           <ul className="footer__list">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}/`}>{s.title}</Link>
+                <Link href={withLang(lang, `/services/${s.slug}/`)}>{s.title}</Link>
               </li>
             ))}
           </ul>
@@ -67,7 +70,7 @@ export function Footer() {
           <h3 className="footer__title">Contact</h3>
           <ul className="footer__list footer__contact">
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener">
+              <a href={whatsappLinkFor(lang)} target="_blank" rel="noopener">
                 <WhatsAppIcon size={18} /> {site.phoneDisplay}
               </a>
             </li>
@@ -79,7 +82,7 @@ export function Footer() {
             <li>
               <span>
                 <Icon name="globe" size={18} /> {site.city ? `${site.city}, ` : ""}
-                {site.country}
+                {siteText.country[lang]}
               </span>
             </li>
             {site.hours && <li className="footer__muted">{site.hours}</li>}
@@ -89,11 +92,11 @@ export function Footer() {
 
       <div className="container footer__bottom">
         <p>
-          © {year} {site.legalName}. Tous droits réservés.
+          © {year} {site.legalName}. {pick(lang, "Tous droits réservés.", "All rights reserved.")}
         </p>
         <span style={{ display: "flex", gap: 20 }}>
-          <Link href="/mentions-legales/">Mentions légales</Link>
-          <Link href="/confidentialite/">Confidentialité</Link>
+          <Link href={withLang(lang, "/mentions-legales/")}>{pick(lang, "Mentions légales", "Legal notice")}</Link>
+          <Link href={withLang(lang, "/confidentialite/")}>{pick(lang, "Confidentialité", "Privacy")}</Link>
         </span>
       </div>
     </footer>

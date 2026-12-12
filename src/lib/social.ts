@@ -94,4 +94,47 @@ export const fullCourse: Offer = {
   price: "75 000 FCFA",
 };
 
-export const priceLabel = (price: string) => price || "Tarif sur demande";
+
+
+/* ===================== Anglais ===================== */
+type Lang = "fr" | "en";
+
+/** Texte anglais d'une offre, trouvé grâce à son titre français (qui sert aussi de clé pour les images). */
+const offersEn: Record<string, { title: string; text: string; duration?: string }> = {
+  "Chatbot WhatsApp": { title: "WhatsApp chatbot", text: "Answers your customers 24/7." },
+  "Système de vente WhatsApp": { title: "WhatsApp sales system", text: "Catalogue, orders, follow-ups." },
+  "Vendre sur WhatsApp Business": { title: "Selling on WhatsApp Business", text: "Statuses, catalogue, customers.", duration: "6 h" },
+  "Publicité Facebook": { title: "Facebook advertising", text: "Targeting by city and interests." },
+  "Page professionnelle": { title: "Professional page", text: "Creation, visuals and settings." },
+  "Meta Business Suite": { title: "Meta Business Suite", text: "Post, boost, analyse.", duration: "10 h" },
+  "Visuels et Reels": { title: "Visuals and Reels", text: "Ready to publish." },
+  "Gestion de compte": { title: "Account management", text: "We post and reply for you." },
+  "Gagner des abonnés": { title: "Gaining followers", text: "Content, hashtags, consistency.", duration: "8 h" },
+  "Vidéos avec l'IA": { title: "Videos with AI", text: "Short videos that hook viewers." },
+  "Créer des vidéos au téléphone": { title: "Creating videos on your phone", text: "Film, edit, publish.", duration: "10 h" },
+  "Chaîne et miniatures": { title: "Channel and thumbnails", text: "Complete branding." },
+  "Lancer sa chaîne": { title: "Launching your channel", text: "Topics, filming, publishing.", duration: "8 h" },
+  "Profil professionnel": { title: "Professional profile", text: "Profile and company page." },
+  "Trouver des contrats": { title: "Finding contracts", text: "Network and prospect.", duration: "6 h" },
+  "Pack Marketing digital complet": { title: "Complete digital marketing pack", text: "Social media, advertising, online selling and AI.", duration: "1 month · 40 h" },
+};
+
+const promisesEn: Record<NetworkId, string> = {
+  whatsapp: "Sell and reply on WhatsApp",
+  facebook: "Find customers with Facebook",
+  instagram: "An image that sells",
+  tiktok: "Go viral with short videos",
+  youtube: "Show off your expertise",
+  linkedin: "Professional contacts",
+};
+
+/** Titre, texte et durée d'une offre dans la langue demandée. */
+export const offerText = (o: Offer, lang: Lang) => (lang === "en" ? { ...{ title: o.title, text: o.text, duration: o.duration }, ...offersEn[o.title] } : { title: o.title, text: o.text, duration: o.duration });
+
+export const promiseText = (n: { id: NetworkId; promise: string }, lang: Lang) => (lang === "en" ? promisesEn[n.id] : n.promise);
+
+/** « 15 000 FCFA » → « 15,000 FCFA » en anglais. */
+export const formatPrice = (price: string, lang: Lang) => (lang === "en" ? price.replace(/(\d)\s(?=\d{3})/g, "$1,") : price);
+
+export const priceLabel = (price: string, lang: Lang = "fr") =>
+  price ? formatPrice(price, lang) : lang === "en" ? "Price on request" : "Tarif sur demande";

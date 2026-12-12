@@ -103,3 +103,95 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
 };
+
+/** Version anglaise : mêmes clés (slug), mêmes liens « next ». */
+const serviceDetailsEn: Record<string, ServiceDetail> = {
+  "visibilite-360": {
+    headline: "Be seen. Be recognised. Sell.",
+    purpose: "Make your business known to the right people, then get them to write to you.",
+    ideas: ["Nobody knows me", "Likes but no sales", "My ads bring nothing"],
+    formTitle: "What is holding back your visibility?",
+    faqTitle: "Before choosing a package",
+    faq: [
+      { q: "How much does a community manager cost in Cameroon?", a: "It depends on the number of pages and posts. We quote for free; the ad budget is paid separately, to Meta or Google." },
+      { q: "Can I take just one part?", a: "Yes: strategy, social media or design, your choice." },
+      { q: "How many posts per week?", a: "From 3 to 7, depending on the package." },
+      { q: "Do I own the logo files?", a: "Yes, once you have paid." },
+    ],
+    next: [
+      { slug: "sites-web", why: "to send your visitors to a page that sells" },
+      { slug: "formations-coaching", why: "to run your pages yourself afterwards" },
+    ],
+  },
+  "sites-web": {
+    headline: "A website that brings customers",
+    purpose: "Give you an address of your own, findable on Google, open day and night.",
+    ideas: ["I don't have a website yet", "My site is slow or outdated", "I want to get paid online"],
+    formTitle: "What website do you need?",
+    faqTitle: "Before you order",
+    faq: [
+      { q: "How much does a website cost in Cameroon?", a: "The price depends on the type of site, the number of pages and online payment. The quote is free and detailed." },
+      { q: "Will I be able to edit my site?", a: "Yes, we show you how." },
+      { q: "Who takes care of the domain name?", a: "We register it in your name and set it up." },
+      { q: "Will I be first on Google?", a: "Nobody can promise that. We lay good foundations, the content does the rest." },
+    ],
+    next: [
+      { slug: "visibilite-360", why: "to attract people to the site" },
+      { slug: "monetisation", why: "to build an offer that sells online" },
+    ],
+  },
+  monetisation: {
+    headline: "Earn from your audience",
+    purpose: "Turn the attention you receive into money received in your account.",
+    ideas: ["I have followers but no income", "I don't know what to sell", "My sales are irregular"],
+    formTitle: "Where do your earnings stand?",
+    faqTitle: "Your doubts about money",
+    faq: [
+      { q: "How do you make money with TikTok in Cameroon?", a: "By selling your own offer, a service or affiliate products, paid by Mobile Money, rather than counting on the platform's advertising." },
+      { q: "Do I need lots of followers?", a: "No. A small audience that trusts you buys more than a distracted crowd." },
+      { q: "Are the results guaranteed?", a: "No, and be wary of anyone who guarantees them." },
+      { q: "Who collects the money?", a: "You, directly into your accounts." },
+    ],
+    next: [
+      { slug: "sites-web", why: "for the sales page and payment" },
+      { slug: "visibilite-360", why: "to widen your audience" },
+    ],
+  },
+  "formations-coaching": {
+    headline: "Learn, then earn",
+    purpose: "Make you able to do it yourself, or to sell it to others.",
+    ideas: ["I'm a complete beginner", "I want to train my team", "I want to make it my career"],
+    formTitle: "What do you want to be able to do?",
+    faqTitle: "Before you enrol",
+    faq: [
+      { q: "What is the price of a digital marketing course?", a: "Our modules range from 15,000 to 25,000 FCFA; the full 40-hour pack is 75,000 FCFA." },
+      { q: "Online or in a classroom?", a: "Both are possible." },
+      { q: "What level do I need?", a: "None: we start from yours." },
+      { q: "Do we get a certificate?", a: "Yes, at the end of the training." },
+    ],
+    next: [
+      { slug: "monetisation", why: "to sell what you know how to do" },
+      { slug: "accompagnement-business", why: "to turn the skill into a business" },
+    ],
+  },
+  "accompagnement-business": {
+    headline: "From idea to launch",
+    purpose: "Avoid losing time and money between the idea and the first customers.",
+    ideas: ["I have an idea but no plan", "My project is stuck", "I'm looking for partners"],
+    formTitle: "Tell us about your project",
+    faqTitle: "Before we begin",
+    faq: [
+      { q: "How do you launch an online business in Cameroon?", a: "Choose a precise problem, a target customer and a price, test with a few people, then launch. We follow you at every step." },
+      { q: "At what stage should I come?", a: "At any time, even with just an idea." },
+      { q: "How long does it last?", a: "From a few sessions to several months." },
+      { q: "Do you find funding?", a: "We prepare your file. We do not promise any funding." },
+    ],
+    next: [
+      { slug: "visibilite-360", why: "to make your offer's launch a success" },
+      { slug: "formations-coaching", why: "to gain what you are missing" },
+    ],
+  },
+};
+
+export const getServiceDetail = (slug: string, lang: "fr" | "en" = "fr"): ServiceDetail =>
+  (lang === "en" ? serviceDetailsEn : serviceDetails)[slug];

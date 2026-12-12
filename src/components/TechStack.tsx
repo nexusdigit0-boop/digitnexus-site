@@ -1,21 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { techStack } from "@/lib/site";
-
-const categories = ["Tous", ...Array.from(new Set(techStack.map((t) => t.category)))];
+import { techStackFor } from "@/lib/site";
+import { pick } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 
 /** Grille des outils et technologies, filtrable par catégorie. */
 export function TechStack() {
-  const [active, setActive] = useState("Tous");
-  const list = active === "Tous" ? techStack : techStack.filter((t) => t.category === active);
+  const lang = useLang();
+  const all = pick(lang, "Tous", "All");
+  const techStack = techStackFor(lang);
+  const categories = [all, ...Array.from(new Set(techStack.map((t) => t.category)))];
+  const [active, setActive] = useState(all);
+  const list = active === all ? techStack : techStack.filter((t) => t.category === active);
   return (
     <>
-      <div className="filters" role="tablist" aria-label="Filtrer les technologies">
+      <div className="filters" role="tablist" aria-label={pick(lang, "Filtrer les technologies", "Filter technologies")}>
         {categories.map((c) => (
           <button key={c} role="tab" aria-selected={active === c} className={active === c ? "is-active" : undefined} onClick={() => setActive(c)}>
             {c}
-            <small>{c === "Tous" ? techStack.length : techStack.filter((t) => t.category === c).length}</small>
+            <small>{c === all ? techStack.length : techStack.filter((t) => t.category === c).length}</small>
           </button>
         ))}
       </div>

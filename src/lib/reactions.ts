@@ -14,5 +14,5 @@ export function projectTarget(p: Project) {
   };
 }
 
-export const orderLink = (title: string, url: string) =>
-  whatsappLink(`Bonjour Digit Nexus, je veux ce produit : ${title}.\n${url}`);
+export const orderLink = (title: string, url: string, lang: "fr" | "en" = "fr") =>
+  whatsappLink(lang === "en" ? `Hello Digit Nexus, I want this product: ${title}.\n${url}` : `Bonjour Digit Nexus, je veux ce produit : ${title}.\n${url}`);

@@ -1,6 +1,9 @@
 import { supabaseEnabled, supabaseHeaders as headers, supabaseUrl as url } from "./supabase";
 
+/** Valeurs enregistrées (toujours en français, pour regrouper les avis) ; l'affichage est traduit. */
 export const opinions = ["J'adore", "C'est bien", "À améliorer"];
+const opinionsEn: Record<string, string> = { "J'adore": "I love it", "C'est bien": "It's good", "À améliorer": "Could be better" };
+export const opinionLabel = (o: string, lang: "fr" | "en") => (lang === "en" ? opinionsEn[o] ?? o : o);
 
 export type Comment = { id: number; name: string; rating: string; message: string; created_at: string };
 

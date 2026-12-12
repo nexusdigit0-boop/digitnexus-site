@@ -1377,3 +1377,16 @@ body:has(.viewer[open]) { overflow: hidden; }
 .drop-banner__body h2 { margin: 0; }
 .drop-banner__body p { margin: 0 0 6px; }
 @media (max-width: 860px) { .drop-banner { grid-template-columns: 1fr; } .drop-banner__img { height: auto; min-height: 0; aspect-ratio: 16 / 9; } }
+
+/* ---------- Bouton de langue FR | EN ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.2s; }
+.lang-switch:hover { border-color: var(--teal); color: var(--text); }
+.lang-switch .is-current { color: var(--teal-600); }
+@media (min-width: 961px) {
+  .lang-switch--bar { display: none; }
+  .lang-switch--nav { margin-left: -6px; }
+}
+@media (max-width: 960px) {
+  .lang-switch--nav { display: none; }
+  .lang-switch--bar { height: 44px; }
+}

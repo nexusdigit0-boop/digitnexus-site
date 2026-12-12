@@ -1,12 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { projectTarget } from "@/lib/reactions";
+import { pick, withLang } from "@/lib/i18n";
+import { localizeProject } from "@/lib/projects";
+import { useLang } from "./LangProvider";
 import { Icon } from "./Icon";
 import { Reactions } from "./Reactions";
 
 export function WorkCard({
-  project,
+  project: frProject,
   delay = 0,
   reveal = true,
   onZoom,
@@ -17,6 +22,8 @@ export function WorkCard({
   /** Si fourni, un clic sur l'image l'ouvre en grand. */
   onZoom?: () => void;
 }) {
+  const lang = useLang();
+  const project = localizeProject(frProject, lang);
   const picture = project.image ? (
     <Image src={project.image} alt={project.title} width={800} height={600} loading="lazy" />
   ) : (
@@ -39,7 +46,7 @@ export function WorkCard({
             allowFullScreen
           />
         ) : onZoom && project.image ? (
-          <button type="button" className="work-card__zoom" onClick={onZoom} aria-label={`Agrandir : ${project.title}`}>
+          <button type="button" className="work-card__zoom" onClick={onZoom} aria-label={`${pick(lang, "Agrandir", "Enlarge")} : ${project.title}`}>
             {picture}
           </button>
         ) : (
@@ -53,11 +60,11 @@ export function WorkCard({
         <p>{project.description}</p>
         {project.platform && <span className="work-card__platform">{project.platform}</span>}
         {project.link && (
-          <Link className="service-card__link" href={project.link} style={{ marginTop: 14 }}>
-            Voir <Icon name="arrow" size={16} />
+          <Link className="service-card__link" href={withLang(lang, project.link)} style={{ marginTop: 14 }}>
+            {pick(lang, "Voir", "See")} <Icon name="arrow" size={16} />
           </Link>
         )}
-        <Reactions {...projectTarget(project)} />
+        <Reactions {...projectTarget(frProject)} title={project.title} />
       </div>
     </article>
   );
