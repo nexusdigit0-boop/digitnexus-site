@@ -138,6 +138,25 @@ export default function HomePage() {
       </section>
 
       {/* ================= QUI SOMMES-NOUS ================= */}
+      <section className="section drop-banner-wrap">
+        <div className="container">
+          <div className="drop-banner" data-reveal>
+            <Image className="drop-banner__img" src="/images/photos/drop-vendre.webp" alt="Jeune femme en tenue wax qui présente ses articles en appel vidéo" width={960} height={640} sizes="(max-width: 860px) 100vw, 45vw" />
+            <div className="drop-banner__body">
+              <span className="eyebrow">Nouveau</span>
+              <h2>Vendez sans acheter de stock</h2>
+              <p>Avec le dropshipping, le fournisseur envoie le produit à votre client et vous gardez votre marge. Apprenez, vendez ou fournissez avec nous.</p>
+              <div className="hero__actions">
+                <Link className="btn btn--primary" href="/dropshipping/">
+                  Découvrir le dropshipping <Icon name="arrow" size={18} />
+                </Link>
+                <Link className="btn btn--outline" href="/dropshipping/#inscription">Je m&apos;inscris</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container about">
           <div className="about__media">

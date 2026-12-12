@@ -132,6 +132,7 @@ export const nav = [
   { label: "À propos", href: "/a-propos/" },
   { label: "Services", href: "/services/" },
   { label: "Réalisations", href: "/realisations/" },
+  { label: "Dropshipping", href: "/dropshipping/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
