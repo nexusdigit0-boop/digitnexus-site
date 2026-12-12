@@ -17,16 +17,16 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Choisir", text: "Vous prenez un produit chez un fournisseur.", img: "marche-commerce", alt: "Étal de produits frais sur un marché" },
-  { title: "Vendre", text: "Vous le présentez sur WhatsApp ou les réseaux et vous trouvez le client.", img: "smartphone-contenu", alt: "Jeune femme qui présente ses produits sur son téléphone" },
-  { title: "Envoyer", text: "Le fournisseur livre le client : vous n'avez rien à stocker.", img: "douala-rue", alt: "Rue de Douala où circulent les livraisons" },
-  { title: "Gagner", text: "Vous gardez la différence entre le prix d'achat et le prix de vente.", img: "jeune-entrepreneur", alt: "Jeune entrepreneur qui suit ses commandes sur son ordinateur" },
+  { title: "Choisir", text: "Vous prenez un produit chez un fournisseur.", img: "drop-choisir", alt: "Sacs en tissu wax colorés exposés sur un marché africain" },
+  { title: "Vendre", text: "Vous le présentez sur WhatsApp ou les réseaux et vous trouvez le client.", img: "drop-vendre", alt: "Jeune femme en tenue wax qui présente ses articles en appel vidéo" },
+  { title: "Envoyer", text: "Le fournisseur livre le client : vous n'avez rien à stocker.", img: "drop-envoyer", alt: "Chariot chargé de colis sur une route africaine" },
+  { title: "Gagner", text: "Vous gardez la différence entre le prix d'achat et le prix de vente.", img: "drop-gagner", alt: "Vendeur souriant qui porte sa marchandise sur la tête" },
 ];
 
 const ways = [
-  { title: "Apprendre", text: "Une formation pratique : choisir un produit, calculer sa marge, vendre, gérer les commandes.", img: "etudiants-plein-air", alt: "Groupe de jeunes qui apprennent ensemble avec leurs ordinateurs" },
-  { title: "Vendre", text: "Une boutique à vous, avec des produits déjà prêts et des commandes suivies.", img: "offre-vente-whatsapp", alt: "Commerçante souriante dans sa boutique" },
-  { title: "Fournir", text: "Vous avez des produits ? Des vendeurs les présentent et vous les envoyez.", img: "equipe-afrique", alt: "Équipe de partenaires qui travaille ensemble" },
+  { title: "Apprendre", text: "Une formation pratique : choisir un produit, calculer sa marge, vendre, gérer les commandes.", img: "drop-apprendre", alt: "Jeune entrepreneure africaine qui appelle un fournisseur" },
+  { title: "Vendre", text: "Une boutique à vous, avec des produits déjà prêts et des commandes suivies.", img: "drop-boutique", alt: "Étals de tomates et de produits sur un marché africain" },
+  { title: "Fournir", text: "Vous avez des produits ? Des vendeurs les présentent et vous les envoyez.", img: "drop-fournir", alt: "Piles de tissus wax prêtes à être expédiées" },
 ];
 
 const rules = [
